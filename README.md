@@ -4,8 +4,6 @@ The Kindtech website: one page that shows every Kindtech project and how to get 
 
 [The site](https://kindte.ch) · [Questions and ideas](https://github.com/KindTechUK/uk-open-data/discussions) · [Contribute](https://github.com/KindTechUK/.github/blob/main/CONTRIBUTING.md)
 
-[Billy: Discussions is off on every Kindtech repo today. Turn it on in uk-open-data before this merges, or this link leads nowhere.]
-
 <img src="assets/analysis-need-map.png" width="480" alt="Map of south-east London boroughs. Lewisham and Greenwich are shaded by how many people a charity reached for every 100 in need.">
 
 People reached for each 100 in need, by local authority, as the site shows it.
