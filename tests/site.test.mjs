@@ -399,3 +399,17 @@ describe("6. The Contact form", () => {
     }
   });
 });
+
+// A command on a project page is the one in the project's README (rule 4 in AGENTS.md).
+describe("7. Commands on a project page", () => {
+  test("the open-foi page installs open-foi the way its README does", async () => {
+    const { page, close } = await openPage(browser, site.origin + "/open-tools/open-foi/", widths.desktop);
+    try {
+      const lines = (await page.getByRole("region", { name: "Try it" }).innerText()).split("\n");
+      // The open-foi README, as published on 30 November 2026.
+      assert.equal(lines[0], 'uv tool install "git+https://github.com/KindTechUK/open-foi"');
+    } finally {
+      await close();
+    }
+  });
+});

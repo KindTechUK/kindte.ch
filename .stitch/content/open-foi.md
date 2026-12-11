@@ -56,7 +56,7 @@ The JSON output works with Claude Code, jq and other tools.
 You need a tool called uv, and Python 3.11 or newer. These lines install open-foi, search for requests to one public body, and find the names of public bodies.
 
 ```
-uv pip install git+https://github.com/KindTechUK/open-foi
+uv tool install "git+https://github.com/KindTechUK/open-foi"
 foi search "NHS funding" --authority department_of_health_and_social_care
 foi authorities --search "police"
 ```
