@@ -1,0 +1,510 @@
+{
+  "name": "projects/11831542483353618723",
+  "projectId": "11831542483353618723",
+  "title": "Kindtech home: design-led tech",
+  "note": "The project for the whole redesign since 7 December 2026, when the owner chose design G from round three. Every page design is generated here so they share one look.",
+  "visibility": "PRIVATE",
+  "origin": "MCP",
+  "designSystem": {
+    "assetId": "34722c76b1764437a4a4be204bebf42f",
+    "name": "assets/34722c76b1764437a4a4be204bebf42f",
+    "displayName": "Luminous Craft",
+    "writtenBy": "Stitch, for design G. Its seed colours were changed by us on 8 December 2026; the rest is Stitch's.",
+    "colorMode": "LIGHT",
+    "primaryColor": "#f97316",
+    "secondaryColor": "#eaa100",
+    "tertiaryColor": "#e64570",
+    "neutralColor": "#8b7662",
+    "backgroundColor": "#fff8f4",
+    "headlineFont": "PLUS_JAKARTA_SANS",
+    "bodyFont": "INTER",
+    "roundness": "ROUND_EIGHT",
+    "source": ".stitch/DESIGN.md holds Stitch's type, shapes and text, Kindtech's Sunrise colours in section 2, and Kindtech's own rules in section 8",
+    "version": "2",
+    "coloursChanged": "8 December 2026: the owner chose the Sunrise palette. The seed colours were set to orange #f97316, gold #eaa100, rose #e64570 and a warm neutral #8b7662. Stitch then worked out its own shades from them: a cream page #fff8f4 and dark brown text #26190a. It did not keep the navy text #0b1c30 or the exact Sunrise shades it was sent, and there is no setting for them. Ask for navy text in each page request. The site's colours are in .stitch/DESIGN.md section 2, not in Stitch."
+  },
+  "screens": [
+    {
+      "page": "home",
+      "device": "DESKTOP",
+      "screenId": "3056c571a14642c288226c87469b308c",
+      "sourceScreen": "projects/11831542483353618723/screens/3056c571a14642c288226c87469b308c",
+      "title": "Kindtech Home Page",
+      "width": 2560,
+      "height": 8124,
+      "files": {
+        "png": ".stitch/designs/home-desktop.png",
+        "html": ".stitch/designs/home-desktop.html"
+      },
+      "words": ".stitch/content/home.md (third draft)",
+      "status": "the owner said on 7 December that it looks good for now; built on 7 December as src/pages/index.astro (desktop and phone width; not yet reviewed by the owner; not live)",
+      "checks": "7 December 2026. Words match the draft exactly; nothing invented. Headings in order (h1, h2, h3, h4). Smallest text 14px. 23 text colour pairs measured in Chrome, all pass WCAG AA. The gradient phrase in the headline cannot be measured by the tool; its three colours give 8.70, 5.98 and 6.00 to 1 against the page. The pictures in the tiles are simple stand-ins drawn by Stitch.",
+      "history": [
+        {
+          "screenId": "f002a70bb518454eb4eaf81493e3e305",
+          "what": "design G as the owner chose it, with Stitch's invented words"
+        },
+        {
+          "screenId": "34e02de2852e4c0c92f51dd41212c93b",
+          "what": "edit 1: the vision headline and lead; tilted product cards removed from the opening"
+        },
+        {
+          "screenId": "d9ec93849f75487294d5310a35a105fa",
+          "what": "edit 2: the 'What we make' showcase in three groups, real words"
+        },
+        {
+          "screenId": "42275f1efd6742fab963d262c75fef92",
+          "what": "edit 3: menu, 'Where to start', footer, no text under 14px"
+        },
+        {
+          "screenId": "c0aff669223e4c5eaccd0b6bc976467e",
+          "what": "edit 4: a picture in every tile, a more varied grid"
+        },
+        {
+          "screenId": "0c0786ac584f43f68a8863e1f91ebf58",
+          "what": "edit 5: large tiles filled, 'Where to start' centred"
+        },
+        {
+          "screenId": "3056c571a14642c288226c87469b308c",
+          "what": "edit 6: wordmark A in place of Stitch's square icon. Current."
+        }
+      ],
+      "builtAs": "src/pages/index.astro"
+    },
+    {
+      "page": "evidence",
+      "device": "DESKTOP",
+      "screenId": "b932ca98e7b140b5b9acb34e520734e8",
+      "sourceScreen": "projects/11831542483353618723/screens/b932ca98e7b140b5b9acb34e520734e8",
+      "title": "Kindtech Evidence Product Page",
+      "width": 2560,
+      "height": 11304,
+      "files": {
+        "png": ".stitch/designs/evidence-desktop.png",
+        "html": ".stitch/designs/evidence-desktop.html"
+      },
+      "words": ".stitch/content/evidence.md (first draft, not yet edited by the owner)",
+      "status": "the owner said on 7 December that it looks good for now; built on 7 December as src/pages/product/evidence.astro (desktop and phone width; not yet reviewed by the owner; not live). Made ahead of the Pillar and Project designs because the owner's direction of 7 December moved the big map, the big chart and the layered cards to this page.",
+      "checks": "7 December 2026. Words match the draft exactly. Headings in order (h1, h2, h3). Smallest text 14px. 30 text colour pairs measured in Chrome, all pass WCAG AA; the gradient phrase uses the same three colours as the home page headline (8.70, 5.98, 6.00 to 1).",
+      "standIns": "All maps and charts are drawn by Stitch as stand-ins for the five pictures in assets/. Place names, bands, legend words and the chart's figures are copied from those pictures (assets/analysis-deprivation-map.png, analysis-need-map.png, analysis-groups-chart.png). The shapes are not real geography; the captions describe the real pictures, which replace the stand-ins in the build.",
+      "knownFaults": "Stitch added axis marks at 10%, 30% and 50% to the chart; the real picture marks 0, 20, 40 and 60. In the '2 of 5' map the legend sits over part of the map.",
+      "history": [
+        {
+          "screenId": "9f4c78affe984c42972a1d0d325b4ede",
+          "what": "generated: opening with three layered product cards (a spreadsheet, a map, a chart)"
+        },
+        {
+          "screenId": "6c29c91c81af4aebb96d26d3ee73cce5",
+          "what": "edit 1: 'What you get'; analysis 1 as a big annotated map"
+        },
+        {
+          "screenId": "661de815e6ee4ed58dc4d29c0415d3f1",
+          "what": "edit 2: analysis 2; analysis 3 as a big chart with a callout"
+        },
+        {
+          "screenId": "3ebd09d463214bcc9db8c46a89918cd4",
+          "what": "edit 3: analyses 4 and 5, 'Three ways to run them', where it comes from, closing"
+        },
+        {
+          "screenId": "b932ca98e7b140b5b9acb34e520734e8",
+          "what": "edit 4: no text under 14px inside maps, chart and legends; larger maps. Current."
+        }
+      ],
+      "builtAs": "src/pages/product/evidence.astro"
+    },
+    {
+      "page": "open-tools",
+      "design": "pillar",
+      "device": "DESKTOP",
+      "screenId": "86a0f34a267c48f19690f1f25bb06f36",
+      "sourceScreen": "projects/11831542483353618723/screens/86a0f34a267c48f19690f1f25bb06f36",
+      "title": "Kindtech Open Tools Page",
+      "width": 2560,
+      "height": 4746,
+      "files": {
+        "png": ".stitch/designs/pillar-desktop.png",
+        "html": ".stitch/designs/pillar-desktop.html"
+      },
+      "words": ".stitch/content/open-tools.md (first draft, not yet edited by the owner)",
+      "status": "drawn on 8 December 2026 in the Sunrise colours. The owner reviewed it the same day and had every mention of the products taken out, so the page is about the tools only: first the \"Tools first, then products\" section, then the two product lines in the opening. The owner then approved it (\"looks good\", 8 December); built the same day as src/pages/open-tools/index.astro (desktop and phone width; not yet reviewed by the owner; not live). This is the Pillar design: Product and Research reuse it.",
+      "checks": "8 December 2026, after both cuts. Words match the draft exactly; nothing invented. Headings in order (h1, h2, h3 x4, h2). Smallest text 14px. 19 text colour pairs measured in Chrome, all pass WCAG AA. Compared with the screen before each edit: only the words asked for changed.",
+      "standIns": "The four drawings in the tool cards are simple stand-ins drawn by Stitch, with no words or numbers. In the build they are the gold drawings already used on the home page tiles.",
+      "history": [
+        {
+          "screenId": "9e5a51d3be7c44d49ba0ecc27286ffce",
+          "step": "generated: structure, opening, four cards with Stitch's own descriptions"
+        },
+        {
+          "screenId": "2cf08b387c184c8586d32501f588399d",
+          "step": "edit: the real words in the four cards"
+        },
+        {
+          "screenId": "72840da393ea4835bb22f7ba0d34fff7",
+          "step": "edit: the real words in the two lower sections; navy text, navy on orange buttons, gold and green status tags"
+        },
+        {
+          "screenId": "0f1724c3b0f24152a462446c9a729853",
+          "step": "edit: a drawing in each card, gold icon tiles and glows"
+        },
+        {
+          "screenId": "cf46332756204e85abcbca6d92ef51db",
+          "step": "edit, at the owner's request: the \"Tools first, then products\" section removed (\"don't think we need to mention this part - more showing the tools\")"
+        },
+        {
+          "screenId": "86a0f34a267c48f19690f1f25bb06f36",
+          "step": "edit, at the owner's request (\"yeah cut that and just focus on tools in this page\"): the opening no longer mentions the products. The lead is one sentence, and the small line lost its second sentence and the \"See the products\" link."
+        }
+      ],
+      "builtAs": "src/pages/open-tools/index.astro",
+      "alsoBuiltAs": {
+        "note": "Pages built from this design with no Stitch screen of their own. 8 December 2026, after the owner answered the points in the drafts. Not yet reviewed by the owner.",
+        "product": "src/pages/product/index.astro (three cards, three to a row on a wide screen)",
+        "research": "src/pages/research/index.astro (one card, full width, its drawing beside the words)"
+      },
+      "sharedParts": "src/layouts/Pillar.astro"
+    },
+    {
+      "page": "uk-open-data",
+      "design": "project",
+      "device": "DESKTOP",
+      "screenId": "afcfe3c364ac4e339b0fc002a4ac2376",
+      "sourceScreen": "projects/11831542483353618723/screens/afcfe3c364ac4e339b0fc002a4ac2376",
+      "title": "Kindtech UK Open Data Package Page",
+      "width": 2560,
+      "height": 5722,
+      "files": {
+        "png": ".stitch/designs/project-desktop.png",
+        "html": ".stitch/designs/project-desktop.html"
+      },
+      "words": ".stitch/content/uk-open-data.md (first draft, not yet edited by the owner)",
+      "status": "drawn on 8 December 2026 in the Sunrise colours. The owner approved it the same day (\"yes looks good\"), without the draft's \"Do not code?\" pointer to Kindtech Evidence. Built the same day as src/pages/open-tools/uk-open-data.astro (desktop and phone width; not yet reviewed by the owner; not live). This is the Project design: Analects, the skills, open-foi, Folio, the plugins and the use cases list reuse it.",
+      "checks": "8 December 2026. Words match the draft exactly, and the commands, case studies, links and licence match the uk-open-data README at commit d3afc4b; nothing invented. Headings in order (h1, h2, h3 x4, h2, h2, h2). Smallest text 14px. 23 text colour pairs measured in Chrome, all pass WCAG AA. The page loads nothing from another site. Compared with the screen before the last edit: only the picture changed.",
+      "standIns": "The picture in the opening is a patchwork of thirteen shapes drawn by Stitch, with no words or numbers. In the build it is the real map of Lewisham and Greenwich already used on the Evidence page, with its sources credited in text under the caption.",
+      "history": [
+        {
+          "screenId": "29defe27cd624a11a7f66adaec93e386",
+          "step": "generation: structure only. A first, longer request failed with \"Internal error encountered\" and made no screen; this shorter one timed out but had worked. Stitch filled the gaps with invented words."
+        },
+        {
+          "screenId": "1059b7d2455e4f83b9436a73d83b6cb5",
+          "step": "edit: the real words for the opening and the four \"What is in it\" cards"
+        },
+        {
+          "screenId": "6ea44b79d149418fbef27653595cbba0",
+          "step": "edit: the real commands, the five real case studies and the \"Help build it\" words; code block widened"
+        },
+        {
+          "screenId": "0a75e0d0945b48f2b257784a293755a3",
+          "step": "edit: navy text, gold icon tiles and glows, pale gold code block, and the AI-made UK map (with invented titles and figures inside it) replaced. The request timed out but had worked. Stitch made the new drawing as a separate screen (f337066550cc47eca64fc5ed0f04074b, \"Neighbourhood Patchwork Illustration\") and linked it in a way that did not load, so the frame was empty."
+        },
+        {
+          "screenId": "afcfe3c364ac4e339b0fc002a4ac2376",
+          "step": "edit: the drawing redrawn inside the page itself, so the frame shows it"
+        }
+      ],
+      "builtAs": "src/pages/open-tools/uk-open-data.astro",
+      "alsoBuiltAs": {
+        "note": "Pages built from this design with no Stitch screen of their own. 8 December 2026, after the owner agreed to stand-in pictures and to the sections that differ. Not yet reviewed by the owner.",
+        "analects": "src/pages/open-tools/analects.astro (adds \"The rules it keeps\"; the picture is the Home tile drawing)",
+        "open-foi": "src/pages/open-tools/open-foi.astro (\"Use it with care\" in place of \"See it used\"; the picture is the Home tile drawing)",
+        "skills": "not built: held back by the owner on 8 December 2026 (\"hold this page back till we have more\")",
+        "folio": "src/pages/product/folio.astro (numbered steps in place of commands; \"How it keeps a recording private\" in place of \"See it used\"; the picture is the Home tile drawing)",
+        "charity-ai-use-cases": "src/pages/research/charity-ai-use-cases.astro (no \"Try it\"; the picture is the Home tile drawing)",
+        "plugins": "not built: held back by the owner on 8 December 2026, with the skills page"
+      },
+      "sharedParts": "src/layouts/Project.astro with ProjectSection, FeatureCards, Commands, RowList, Panel and ProjectArt in src/components/"
+    },
+    {
+      "page": "contact",
+      "design": "contact",
+      "device": "DESKTOP",
+      "screenId": "ed546501260f4e8da9bae53d6ffef601",
+      "sourceScreen": "projects/11831542483353618723/screens/ed546501260f4e8da9bae53d6ffef601",
+      "title": "Kindtech Contact Page",
+      "width": 2560,
+      "height": 2582,
+      "files": {
+        "png": ".stitch/designs/contact-desktop.png",
+        "html": ".stitch/designs/contact-desktop.html"
+      },
+      "words": ".stitch/content/contact.md (the record of the draft; the built page holds the words now)",
+      "status": "drawn on 10 December 2026 in one generation. Approved by the owner on 11 December 2026 (\"looks good\"). Built that day. This is the Contact design. It shows the form page only: the plain text style for the privacy notice is still to be worked out when that page is built.",
+      "checks": "10 December 2026. Words match the draft exactly; nothing invented, no placeholder text, no picture. Headings in order (h1, h2, h2). Each box has its own label. Smallest text 14px. 11 text colour pairs measured in Chrome, all pass WCAG AA (the lowest is 5.87 to 1). Two things for the build to put right: the borders of the boxes are a see-through brown that gives about 2.3 to 1 against the white box, under the 3 to 1 a box edge needs, and the text typed into a box is 15px, where the forms guide asks for 16px or more.",
+      "otherScreens": [
+        {
+          "screenId": "6e632a1ade5748f09e02dece99531d83",
+          "what": "a second Contact screen, made by mistake. The first request timed out and no screen showed for some minutes, so a shorter request was sent; then both landed. It has fewer words (no hint, no privacy line, no text in the two panels). Not used. Left in Stitch: nothing is deleted there unless the owner says so."
+        }
+      ],
+      "builtAs": "src/pages/contact/index.astro (11 December 2026), with src/components/Field.astro for each box and src/pages/contact/sent.astro for the \"Message sent\" page, which has no design of its own and follows the not-found page. Where the built page differs from the design, and why, is at the top of the page file and at the foot of .stitch/content/contact.md. The id of the owner's Forminit form has been in contactForm.id in src/data/site.ts since 11 December 2026."
+    },
+    {
+      "page": "about",
+      "design": "about",
+      "device": "DESKTOP",
+      "screenId": "746281e6a8d6416e97492381dc6d5d34",
+      "sourceScreen": "projects/11831542483353618723/screens/746281e6a8d6416e97492381dc6d5d34",
+      "title": "Kindtech About Page",
+      "width": 2560,
+      "height": 4174,
+      "files": {
+        "png": ".stitch/designs/about-desktop.png",
+        "html": ".stitch/designs/about-desktop.html"
+      },
+      "words": ".stitch/content/about.md (the record of the draft; the built page holds the words now)",
+      "status": "drawn on 11 December 2026 in one generation. Approved by the owner the same day: \"About is good but don't say things like start from UK since we are focusing on the UK atm with no promise of international expansion\". Built that day. The picture was not changed in Stitch: it still shows \"Starting with the UK\", where the built page says \"Focused on the UK\", and \"under the Apache-2.0 licence\", which the built page leaves out (the owner, 11 December: \"we use a mixture of licenses in our github\").",
+      "standIns": "Both names are left out of the request, because Stitch is an outside service. The two cards read \"Name to come\" and \"A short introduction to come.\", each with a plain round shape where the photo goes, and the founding sentence reads \"Kindtech was started by two people who share an interest in AI for social good and in volunteering for charities.\" The built page uses the words in the draft, with the names.",
+      "checks": "11 December 2026. Words match the request exactly; nothing invented, no picture. Headings in order (h1; h2 with three h3; h2 with two h3; h2). 39 pieces of text. Two faults, both in parts the build does not take from Stitch (the site's own menu and footer are used): the footer text is 12px and 13px, under the 14px rule, and the menu's Contact button has white words on orange (2.8 to 1). Every other text colour passes WCAG AA (the lowest is 6.42 to 1).",
+      "otherScreens": [
+        {
+          "screenId": "823bc4593a074bd7a61ad8f8a41549f1",
+          "what": "a second About screen, with the same words in a narrower centred column and smaller text. The first request timed out and no screen showed for sixteen minutes, six more than the ten the notes then asked for, so the request was sent again. Both then showed, the first some 25 minutes after it was sent. Not used: the first keeps to the page width of the Contact design. Left in Stitch: nothing is deleted there unless the owner says so."
+        }
+      ],
+      "builtAs": "src/pages/about.astro (11 December 2026). Where the built page differs from the design, and why, is at the top of the page file: both names are in, \"Focused on the UK\" takes the place of \"Starting with the UK\", and the \"In the open\" card names no licence. Each person's introduction and photo are stand-ins, to be replaced before launch."
+    }
+  ],
+  "stitchNotes": "Long prompts fail in this project with 'Internal error encountered' (about 750 words failed three times; about 330 words worked). Make large changes as several short edits. A call that times out has usually still worked: list the screens and look for a new one before trying again. On 10 December a generation that timed out took more than five minutes to show in the list, longer than before: wait ten minutes before sending a request again, or the allowance is spent twice. On 11 December ten minutes was not enough: the first About request showed some 25 minutes after it was sent, minutes after a second had gone at sixteen. Wait thirty minutes. While waiting, the project's updateTime (get_project) shows whether Stitch has taken the request in.",
+  "round1": {
+    "note": "First round, 5 December 2026. A design system copied from today's page was attached to every design, so all four looked like today's page. Turned down by the owner. Kept as a record.",
+    "projectId": "14118021743396707326",
+    "projectTitle": "Kindtech website redesign",
+    "designSystem": {
+      "assetId": "7365a9b2d858438d8cf0aa64d8e5ddb1",
+      "displayName": "Kindtech",
+      "colorMode": "LIGHT",
+      "primaryColor": "#1c5cab",
+      "secondaryColor": "#52514e",
+      "tertiaryColor": "#ff6b35",
+      "neutralColor": "#76746c",
+      "backgroundColor": "#fbfaf7",
+      "headlineFont": "SOURCE_SERIF_4",
+      "bodyFont": "ATKINSON_HYPERLEGIBLE_NEXT",
+      "roundness": "ROUND_EIGHT",
+      "source": ".stitch/designs/round-1/DESIGN.round-1.md (full) and .stitch/designs/round-1/DESIGN.stitch.round-1.md (the text Stitch held)"
+    },
+    "screens": [
+      {
+        "page": "home",
+        "version": "v1",
+        "screenId": "8af2ad2343de4dd0944655897c99fff4",
+        "sourceScreen": "projects/14118021743396707326/screens/8af2ad2343de4dd0944655897c99fff4",
+        "title": "Kindtech Home Page",
+        "deviceType": "DESKTOP",
+        "width": 2560,
+        "height": 5146,
+        "files": {
+          "png": ".stitch/designs/round-1/home-v1.png",
+          "html": ".stitch/designs/round-1/home-v1.html"
+        },
+        "status": "turned down by the owner on 5 December as too close to today's page; kept as a record",
+        "preview": ".stitch/designs/round-1/previews/home-v1.png"
+      },
+      {
+        "page": "home",
+        "version": "a-product-first",
+        "screenId": "7c347fdba8a64ac396e26baecd35e01b",
+        "sourceScreen": "projects/14118021743396707326/screens/7c347fdba8a64ac396e26baecd35e01b",
+        "title": "Kindtech Home — A: Product Shown at Once",
+        "variantOf": "8af2ad2343de4dd0944655897c99fff4",
+        "deviceType": "DESKTOP",
+        "width": 2560,
+        "height": 5146,
+        "files": {
+          "png": ".stitch/designs/round-1/home-a-product-first.png",
+          "html": ".stitch/designs/round-1/home-a-product-first.html"
+        },
+        "status": "turned down by the owner on 5 December as too close to today's page; kept as a record",
+        "preview": ".stitch/designs/round-1/previews/home-a-product-first.png",
+        "knownFaults": "The picture beside the headline does not load in Stitch. The same map appears twice: beside the headline and in the Evidence band."
+      },
+      {
+        "page": "home",
+        "version": "b-editorial",
+        "screenId": "cd0308ea2d164f07b04695154c122952",
+        "sourceScreen": "projects/14118021743396707326/screens/cd0308ea2d164f07b04695154c122952",
+        "title": "Kindtech Home — B: Editorial & Document-like",
+        "variantOf": "8af2ad2343de4dd0944655897c99fff4",
+        "deviceType": "DESKTOP",
+        "width": 2560,
+        "height": 6446,
+        "files": {
+          "png": ".stitch/designs/round-1/home-b-editorial.png",
+          "html": ".stitch/designs/round-1/home-b-editorial.html"
+        },
+        "status": "turned down by the owner on 5 December as too close to today's page; kept as a record",
+        "preview": ".stitch/designs/round-1/previews/home-b-editorial.png",
+        "knownFaults": "The map picture does not load in Stitch."
+      },
+      {
+        "page": "home",
+        "version": "c-institutional",
+        "screenId": "700123c8d6f043058d6eb197a10fdcc6",
+        "sourceScreen": "projects/14118021743396707326/screens/700123c8d6f043058d6eb197a10fdcc6",
+        "title": "Kindtech Home — C: Established & Institutional",
+        "variantOf": "8af2ad2343de4dd0944655897c99fff4",
+        "deviceType": "DESKTOP",
+        "width": 2560,
+        "height": 4494,
+        "files": {
+          "png": ".stitch/designs/round-1/home-c-institutional.png",
+          "html": ".stitch/designs/round-1/home-c-institutional.html"
+        },
+        "status": "turned down by the owner on 5 December as too close to today's page; kept as a record",
+        "preview": ".stitch/designs/round-1/previews/home-c-institutional.png",
+        "knownFaults": "The map picture does not load in Stitch. Headings are set in the sans, not the serif."
+      }
+    ],
+    "previews": {
+      "note": "Not Stitch's own pictures. Each is Stitch's HTML drawn in Chrome at 1280 wide with assets/analysis-need-map.png in place of the picture, because the three variants point at a picture address that does not load.",
+      "sheet": ".stitch/designs/round-1/previews/home-directions.png"
+    },
+    "documents": [
+      {
+        "screenId": "1170161212925093217",
+        "title": "DESIGN.md",
+        "note": "the uploaded design document, not a page design"
+      }
+    ],
+    "images": [
+      {
+        "screenId": "7903d1eda9ef48e08ddee0c630868c31",
+        "note": "stand-in map Stitch drew for the home page; the real picture is assets/analysis-need-map.png"
+      }
+    ]
+  },
+  "round2": {
+    "note": "Second round of home page directions, 5 December 2026. Each is the first screen of its own Stitch project, with no design system supplied, so Stitch chose the look. Pictures of maps and charts are stand-ins drawn by Stitch; the real ones are in assets/.",
+    "sheet": ".stitch/designs/round-2/home-directions-round-2.png",
+    "checks": "All four: light backgrounds only, serif headlines, page text word for word, every picture loads, no text pair under WCAG AA when measured in Chrome. Smallest text: A 14px, B 12px, C 10px (labels inside the drawn map), D 14px.",
+    "directions": [
+      {
+        "key": "A",
+        "direction": "Warm and human",
+        "projectId": "1532310492593866104",
+        "projectTitle": "Kindtech home: warm and human",
+        "screenId": "4048949af54f4b159f457a9fc3144ad4",
+        "width": 2560,
+        "height": 8322,
+        "fonts": "Literata, Plus Jakarta Sans",
+        "files": {
+          "png": ".stitch/designs/round-2/home-warm-human.png",
+          "html": ".stitch/designs/round-2/home-warm-human.html"
+        },
+        "status": "picked by the owner on 5 December as the best of round two, with the comment that the look and feel was still the same as before; round three followed"
+      },
+      {
+        "key": "B",
+        "direction": "Bold and civic",
+        "projectId": "9009758650869088673",
+        "projectTitle": "Kindtech home: bold and civic",
+        "screenId": "f38302a55bf145f1aa509ce6cc4e5b22",
+        "width": 2560,
+        "height": 7918,
+        "fonts": "Source Serif, Inter",
+        "files": {
+          "png": ".stitch/designs/round-2/home-bold-civic.png",
+          "html": ".stitch/designs/round-2/home-bold-civic.html"
+        },
+        "status": "not chosen"
+      },
+      {
+        "key": "C",
+        "direction": "Polished product",
+        "projectId": "2628456190699378712",
+        "projectTitle": "Kindtech home: polished product",
+        "screenId": "314fe400204e45eabfe76e69c8aed6e7",
+        "width": 2560,
+        "height": 8418,
+        "fonts": "Newsreader, Plus Jakarta Sans",
+        "files": {
+          "png": ".stitch/designs/round-2/home-polished-product.png",
+          "html": ".stitch/designs/round-2/home-polished-product.html"
+        },
+        "status": "not chosen"
+      },
+      {
+        "key": "D",
+        "direction": "Stitch decides",
+        "projectId": "15783471295942091008",
+        "projectTitle": "Kindtech home: Stitch decides",
+        "screenId": "c5bcae463f0142a7be9e70d4e2c4a5ac",
+        "width": 2560,
+        "height": 8398,
+        "fonts": "Newsreader, Public Sans",
+        "files": {
+          "png": ".stitch/designs/round-2/home-stitch-decides.png",
+          "html": ".stitch/designs/round-2/home-stitch-decides.html"
+        },
+        "status": "not chosen"
+      }
+    ]
+  },
+  "round3": {
+    "note": "Third round of home page directions, 5 to 7 December 2026. The owner said round two still felt the same and asked whether Stitch had free rein. It had not: round two fixed every section and every word. Round three gives Stitch a short description of Kindtech and one feel, and nothing else, so the sections, layout, pictures, colours, type and wording are all Stitch's. The words and figures in these designs are invented placeholders and must not reach the site.",
+    "sheet": ".stitch/designs/round-3/home-directions-round-3.png",
+    "checks": "All four: light and bright, every picture loads. Measured contrast: E and H pass; F fails on white text over coral buttons (2.82 to 1, needs 4.5); G has gradient headline text that cannot be measured automatically. G skips a heading level (h1 then h3). Smallest text: E 12px, F 11px, G 11px, H 9px.",
+    "directions": [
+      {
+        "key": "E",
+        "direction": "Free rein",
+        "projectId": "15649300093843748943",
+        "projectTitle": "Kindtech home: free rein",
+        "width": 2560,
+        "height": 5630,
+        "fonts": "Newsreader, Plus Jakarta Sans, JetBrains Mono",
+        "files": {
+          "png": ".stitch/designs/round-3/home-free-rein.png",
+          "html": ".stitch/designs/round-3/home-free-rein.html"
+        },
+        "status": "not chosen",
+        "screenId": "6c230977ffeb47f4b1045fc4ee3f42e7"
+      },
+      {
+        "key": "F",
+        "direction": "Friendly and illustrated",
+        "projectId": "5174668125188533044",
+        "projectTitle": "Kindtech home: friendly and illustrated",
+        "screenId": "78900aa6aed341dfb7aaf62076410feb",
+        "width": 2560,
+        "height": 5740,
+        "fonts": "Outfit, Plus Jakarta Sans",
+        "files": {
+          "png": ".stitch/designs/round-3/home-friendly-illustrated.png",
+          "html": ".stitch/designs/round-3/home-friendly-illustrated.html"
+        },
+        "status": "not chosen"
+      },
+      {
+        "key": "G",
+        "direction": "Design-led tech",
+        "projectId": "11831542483353618723",
+        "projectTitle": "Kindtech home: design-led tech",
+        "screenId": "f002a70bb518454eb4eaf81493e3e305",
+        "width": 2560,
+        "height": 7406,
+        "fonts": "Plus Jakarta Sans, Inter",
+        "files": {
+          "png": ".stitch/designs/round-3/home-design-led-tech.png",
+          "html": ".stitch/designs/round-3/home-design-led-tech.html"
+        },
+        "status": "chosen by the owner on 7 December as the look for the site"
+      },
+      {
+        "key": "H",
+        "direction": "Data storytelling",
+        "projectId": "4752872104110008830",
+        "projectTitle": "Kindtech home: data storytelling",
+        "screenId": "f73dccd026a743e2946134825b7b0277",
+        "width": 2560,
+        "height": 6528,
+        "fonts": "Space Grotesk, Inter",
+        "files": {
+          "png": ".stitch/designs/round-3/home-data-storytelling.png",
+          "html": ".stitch/designs/round-3/home-data-storytelling.html"
+        },
+        "status": "not chosen"
+      }
+    ]
+  }
+}
