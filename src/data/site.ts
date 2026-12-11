@@ -96,12 +96,16 @@ export const contactForm = {
 /** Where the form posts to, once it has its id. */
 export const contactFormAction: string | undefined = contactForm.id ? `https://forminit.com/f/${contactForm.id}` : undefined;
 
-/** The top menu, in order. Contact is shown as the button. Blog joins when the first post exists. */
+/**
+  The top menu, in order. Every item is a plain link: Contact is not a button (the owner, 11 December 2026).
+  Blog joins when the first post exists, after Research.
+*/
 export const menu = [
   { label: "About", href: address.about },
   { label: "Open tools", href: address.openTools },
   { label: "Product", href: address.product },
   { label: "Research", href: address.research },
+  { label: "Contact", href: address.contact },
 ] as const;
 
 export const footerLinks = [

@@ -3,11 +3,14 @@
   The floating pill menu at the top of every page.
   On a phone the links fold behind a "Menu" button. If scripts are off, the
   links simply show under the name, so the menu always works.
+
+  Every item is a plain link, Contact among them. The designs draw Contact as an orange
+  button; the owner chose a normal link on 11 December 2026 (decision 10 in section 6 of
+  .stitch/SITE.md).
 */
 import MenuIcon from "@lucide/astro/icons/menu";
 import CloseIcon from "@lucide/astro/icons/x";
 import Wordmark from "./Wordmark.astro";
-import Button from "./Button.astro";
 import { address, menu } from "../data/site";
 
 const path = Astro.url.pathname;
@@ -43,7 +46,6 @@ const isInSection = (href: string) => path !== href && path.startsWith(href);
           ))
         }
       </ul>
-      <Button href={address.contact} shape="pill" class="contact" current={isThisPage(address.contact)}>Contact</Button>
     </div>
   </nav>
 </header>
@@ -205,16 +207,13 @@ const isInSection = (href: string) => path !== href && path.startsWith(href);
       display: flex;
       padding-inline: 0.25rem;
     }
-
-    .has-script.is-open :global(.contact) {
-      margin-top: 0.5rem;
-    }
   }
 
   @media (min-width: 48rem) {
+    /* The last link has 0.75rem of padding of its own, so its words end as far from the edge as the name starts. */
     .nav {
       flex-wrap: nowrap;
-      padding: 0.75rem 1rem 0.75rem 1.5rem;
+      padding: 0.75rem 0.75rem 0.75rem 1.5rem;
       border-radius: var(--radius-pill);
     }
 
@@ -225,16 +224,13 @@ const isInSection = (href: string) => path !== href && path.startsWith(href);
       padding-bottom: 0;
     }
 
+    /* The name on the left, the links on the right. */
     ul {
-      justify-content: center;
+      justify-content: flex-end;
       gap: 0 0.5rem;
     }
 
     li a {
-      min-height: 2.5rem;
-    }
-
-    .links :global(.contact) {
       min-height: 2.5rem;
     }
 

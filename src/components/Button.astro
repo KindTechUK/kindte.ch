@@ -11,13 +11,9 @@ interface Props {
   /** What a real button does. */
   type?: "submit" | "button";
   variant?: "primary" | "glass";
-  /** "pill" is the small rounded button in the menu. */
-  shape?: "block" | "pill";
   /** "lg" is the taller button that sends a form: 48px, with 16px words. */
   size?: "md" | "lg";
   arrow?: boolean;
-  /** True on the link to the page the reader is on. */
-  current?: boolean;
   class?: string;
 }
 
@@ -25,18 +21,16 @@ const {
   href,
   type = "submit",
   variant = "primary",
-  shape = "block",
   size = "md",
   arrow = false,
-  current = false,
   class: className,
 } = Astro.props;
-const classes = ["button", `button--${variant}`, `button--${shape}`, `button--${size}`, className];
+const classes = ["button", `button--${variant}`, `button--${size}`, className];
 ---
 
 {
   href ? (
-    <a href={href} class:list={classes} aria-current={current ? "page" : undefined}>
+    <a href={href} class:list={classes}>
       <span>
         <slot />
       </span>
@@ -59,7 +53,16 @@ const classes = ["button", `button--${variant}`, `button--${shape}`, `button--${
     justify-content: center;
     gap: 0.5rem;
     min-height: 2.75rem; /* a comfortable target for a finger */
+    max-width: 100%;
+    /*
+      The side padding grows with the reader's text size, but never past 8.75% of the window:
+      that is the full 1.75rem on a 320px phone at the usual text size, and it leaves room
+      for the words when the text is twice as large.
+    */
+    padding: 0.875rem min(1.75rem, 8.75vw);
     border: 0; /* a real button comes with an edge of its own */
+    border-radius: var(--radius-md);
+    text-align: center;
     cursor: pointer;
     font-family: var(--font-body);
     font-size: var(--text-label);
@@ -81,26 +84,9 @@ const classes = ["button", `button--${variant}`, `button--${shape}`, `button--${
     }
   }
 
-  /*
-    The side padding grows with the reader's text size, but never past 8.75% of the window:
-    that is the full 1.75rem on a 320px phone at the usual text size, and it leaves room
-    for the words when the text is twice as large.
-  */
-  .button--block {
-    max-width: 100%;
-    padding: 0.875rem min(1.75rem, 8.75vw);
-    border-radius: var(--radius-md);
-    text-align: center;
-  }
-
   /* A word too long for the button breaks, so the button never pushes the page sideways. */
-  .button--block span {
+  .button span {
     overflow-wrap: anywhere;
-  }
-
-  .button--pill {
-    padding: 0.5rem 1.25rem;
-    border-radius: var(--radius-pill);
   }
 
   .button--lg {
@@ -143,9 +129,5 @@ const classes = ["button", `button--${variant}`, `button--${shape}`, `button--${
 
   .button:focus-visible {
     border-radius: var(--radius-md);
-  }
-
-  .button--pill:focus-visible {
-    border-radius: var(--radius-pill);
   }
 </style>
