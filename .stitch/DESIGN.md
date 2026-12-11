@@ -235,6 +235,8 @@ Rounded: approachable, with geometric precision.
 - **Lists:** airy vertical stacks, 8px apart, with a clear leading icon.
 - **Floating navigation bar:** a pill-shaped glass bar centred at the top of the page.
 - **Bento tiles:** an uneven grid of cards with soft glows in their corners.
+- **Command output as a picture:** on the page of a command-line tool, the opening picture can be what the tool printed. It is text, in a small white window with three dots in its bar: the line that was typed in bold, then the output, at 14px in the reader's own fixed-width font. A long line wraps and keeps its indent, so nothing scrolls sideways. The words are copied from the project's README, unchanged, and the caption under the window says where they came from.
+- **Touch targets:** on a touch screen (`pointer: coarse`) a link or button that stands on its own is at least 44px tall and wide. A link inside a sentence keeps the height of its line.
 
 ## 8. Kindtech's rules on top
 
