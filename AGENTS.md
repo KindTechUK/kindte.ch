@@ -5,43 +5,102 @@ For anyone, person or agent, changing this repository. The shared
 and [AI policy](https://github.com/KindTechUK/.github/blob/main/AI_POLICY.md)
 apply here. This file adds what is specific to this repository.
 
-This is the Kindtech website, served by GitHub Pages at kindte.ch. It is one
-static page.
+This is the Kindtech website, served by GitHub Pages at kindte.ch. It is being
+rebuilt from one page into several. Until launch, two sites sit side by side:
+
+- **The live site**: `index.html`, `assets/` and `CNAME` at the root. Leave all
+  three exactly as they are. Launch replaces them in one reviewed step.
+- **The new site**: an Astro project. Source in `src/`, tests in `tests/`,
+  built into `dist/`.
+
+## Where things are decided
+
+| For | Read |
+| --- | --- |
+| The pages, their addresses, which designs are approved, standing decisions | `.stitch/SITE.md` |
+| The look, and the rules every page keeps (section 8) | `.stitch/DESIGN.md` |
+| The approved design of one page | `.stitch/designs/<page>-desktop.png` |
+| The design's values as CSS | `src/styles/tokens.css` |
+| Page addresses, the menu, outside addresses, the list of projects | `src/data/site.ts` |
 
 ## Rules
 
-1. No build step. The site is `index.html`, the pictures in `assets/` and the
-   `CNAME` file. Do not add a framework, a bundler or a package file.
-2. Nothing is loaded from another site: no analytics, no cookies, no fonts or
-   scripts from a CDN. Styles live in the one `<style>` block.
-3. Every outside address is listed in the comment at the top of `index.html`.
-   When you add or change a link, update that list in the same change. Do not
-   link to something that is not live yet.
-4. Write for a charity worker: plain words, short sentences, no jargon. Aim
-   for WCAG AA: real headings in order, text contrast of at least 4.5 to 1,
-   alt text on every picture, and a page that works with a keyboard and
-   without JavaScript.
-5. Say the same thing as the organisation page. The list of projects follows
-   `profile/README.md` in `KindTechUK/.github`. Change both together.
-   Names that are about to change are listed in the comment at the top of
-   `index.html`, with where each is used.
-6. No personal data about real people, and no personal email address. Any
-   picture of a result must use an invented charity's data and say so. Real
-   places and open data figures are fine, and the caption says which parts
-   are real.
-7. Do not rename or remove `CNAME`.
+1. Write for a charity worker: British English, plain words, short sentences.
+2. Meet WCAG AA: text contrast of at least 4.5 to 1, real headings in order,
+   alt text on every picture, a visible focus ring, and every link and button
+   usable with the keyboard alone. The smallest text is 14px. The page also
+   holds up under the reader's own settings: text at 200% with no sideways
+   scrolling, movement only inside `@media (prefers-reduced-motion:
+   no-preference)` and over within five seconds, and nothing that shows only
+   in the page's own colours, because Windows high-contrast mode replaces
+   them.
+3. Say what is live. Each project carries one status: "Use it today", "Early
+   version", "Opening soon" or "For people who code". A link goes only to
+   something a visitor can open today. A project whose page is still to be
+   built has `built: false` in `src/data/site.ts`, and its tile shows as plain
+   text.
+4. Real content only. Every figure, quote and claim comes from the owner or
+   from a Kindtech repository. A picture of a result has a caption saying which
+   parts are real and which are invented, and credits its data sources in text
+   under it.
+5. The list of projects in `src/data/site.ts` follows `profile/README.md` in
+   `KindTechUK/.github`. Change both together.
+6. The site counts no visitors and sets no cookies. Fonts, icons and pictures
+   are served from kindte.ch itself.
+7. `CNAME` keeps its name and its place.
 
-## Checks to run before pushing
+## Building a page
 
-Open `index.html` in a browser at phone width and at desktop width, and tab
-through it with the keyboard. Check that every address in the list at the top
-of the file opens.
+1. Start from a design that is ticked in section 4 of `.stitch/SITE.md`, and
+   work from its picture. Stitch's HTML stays out of the repository; where
+   you have it, it is there to read. Write the page by hand from the parts in
+   `src/components/`.
+2. Before writing a layout, a menu, a form or a script, read its guide:
+   `npx -y modern-web-guidance@latest search "<what it does>"`, then
+   `retrieve "<id>"`. `.stitch/DESIGN.md` wins where a guide differs from it:
+   the site is light only and its colours are fixed.
+3. Take every colour, size and space from `src/styles/tokens.css`. A value
+   that is missing goes into `.stitch/DESIGN.md` first, then into the tokens.
+4. Put the page in `src/pages/` at its address from `.stitch/SITE.md`. From
+   then on the page holds its own words, and its file in `.stitch/content/` is
+   a record of the draft.
+5. In `tests/site.test.mjs`, add the page to `pages` and take its address off
+   `notBuiltYet`. In `src/data/site.ts`, set `built: true` for a project page.
+6. The page is done when `npm test` passes, it matches its design side by side
+   at 1280 wide, it reads well at 390 wide, and you have tabbed through it.
+
+## Tests
+
+`npm test` builds the site, then checks the built pages as a browser gets
+them. It needs Google Chrome on the computer. The tests look only at built
+pages, never inside the code, and their expected values are written out from
+`.stitch/SITE.md`, `.stitch/DESIGN.md` and the page words.
+
+The checker (axe) cannot judge text that sits on a gradient. When you put
+text on a new tint or glow, work out the contrast against the tint at full
+strength.
+
+Check high-contrast mode by the colours the browser reports
+(`getComputedStyle`), in a page opened with `forcedColors: "active"` and no
+other setting. Headless Chrome on a Mac does not paint the replaced colours,
+and adding `reducedMotion` to the same page stops them being replaced.
+
+## Astro
+
+The site uses Astro 7. Read its current documentation before changing
+`astro.config.mjs` or adding an integration: version 7 differs from older
+versions in ways that are easy to get wrong from memory. Two that have
+already mattered:
+
+- The compiler stops on an unclosed tag. Older versions repaired it quietly.
+- `npm run preview` keeps running in the background when it is not started
+  from a terminal. Stop it with `npx astro preview stop`.
 
 ## Commits and pull requests
 
 - Conventional commit subjects (`feat:`, `fix:`, `docs:`, `chore:`). One
   change per pull request.
-- Do not add `Co-authored-by` or other tool trailers to commits. Say in the
+- Leave tool trailers such as `Co-authored-by` out of commits. Say in the
   pull request description which AI tools did a meaningful part of the work,
   or write "None".
 - Include a screenshot in the pull request for anything a person looks at.
