@@ -15,7 +15,7 @@ Sources: the vision in the owner's words (7 December 2026, in `home.md`), the ow
 The owner's answer, 11 December 2026, in the owner's words: "There are two ppl one is me Yanhong(Billy) Zhao and the other is Luis Chaves Rodriguez we started it based on mutual interest in advancing ai for social good space and voluntering for charities".
 
 Still for the owner to settle:
-- **The story in section 2 ("Why Kindtech exists").** The owner read the five built paragraphs on 11 December and said they do not "capture what we are about", and: "you can leave this copy to me as I will aim to sharpen it later". The owner will write it. Leave the paragraphs as they are until then, and do not offer a new draft unless asked.
+- **The story in section 2 ("Why Kindtech exists").** The owner read the first draft on 11 December and said it did not "capture what we are about", and: "you can leave this copy to me as I will aim to sharpen it later". Later that day the owner asked Claude to work on it and answered four questions. The second draft, made from those answers, is on the built page for the owner to correct.
 - **Each person's introduction and photo.** The owner asked on 9 December for a name, a short introduction and a photo for each person, with stand-ins for now. The names are in. The introductions and photos are stand-ins, and must be replaced before launch (rule 4 in `AGENTS.md`).
 - **Each person agrees to appear.** The owner named both people. Luis's own yes is still needed before the page goes live.
 - **The two lines marked [check] in section 2** (that Kindtech began in 2025 with the UK open data package, and the count of eight projects). Both were in the design the owner approved on 11 December, and the owner changed neither. Claude reads that as agreement; the owner did not speak of them by name.
@@ -40,11 +40,20 @@ No picture and no buttons.
 
 **Heading:** Why Kindtech exists
 
-Most charities cannot hire a data team. We build the tools a good one would use, keep them open, and make them work with the AI assistants people already have.
+Second draft, 11 December 2026, for the owner to correct. The owner said the first draft did not "capture what we are about", then chose "Ask me, then draft" and answered four questions, each by picking from lines Claude offered:
 
-Our aim is simple. A small charity should be able to answer its own questions, with its own data, without handing that data to anyone.
+1. What the first draft got wrong (all four picked): too much about data; AI is missing; wrong starting point (it opened with what charities lack, not with why the two started Kindtech); right facts, flat tone.
+2. Why Kindtech exists: "Volunteering showed the gap. Volunteering for charities, we kept seeing the same problems solved once and then lost. We started Kindtech to build the answers once, in the open, for everyone."
+3. What to say about AI (two picked of four): "AI for social good. We want AI put to work on social problems, not only on commercial ones." and "Learning in the open. Nobody yet knows what works. We research where AI meets social problems and share what we find, including what failed." Not picked: AI as the way in for staff who do not code; AI with care.
+4. The voice: personal, "told as the two of you speaking".
 
-Kindtech was started by Yanhong (Billy) Zhao and Luis Chaves Rodriguez, who share an interest in AI for social good and in volunteering for charities. **[check]** The owner's words of 11 December, put into one sentence. Say if a name should be written another way.
+We are Yanhong (Billy) Zhao and Luis Chaves Rodriguez. We started Kindtech because we share an interest in AI for social good, and in volunteering for charities. **[check]** The owner's words of 11 December, now in the first person. Say if a name should be written another way.
+
+Volunteering, we kept seeing the same problems solved once and then lost. So we set out to build the answers once, in the open, for everyone. **[check]** From answer 2.
+
+We want AI put to work on social problems, not only on commercial ones. Nobody yet knows what works, so we research where AI meets social problems and share what we find, including what failed. **[check]** From answer 3.
+
+(The first draft's two opening paragraphs are gone: "Most charities cannot hire a data team. We build the tools a good one would use, keep them open, and make them work with the AI assistants people already have." and "Our aim is simple. A small charity should be able to answer its own questions, with its own data, without handing that data to anyone.")
 
 Kindtech began in 2025 with one Python package of UK open data. **[check]** The first public code is dated June 2025. Say if Kindtech began earlier, or with something else.
 
