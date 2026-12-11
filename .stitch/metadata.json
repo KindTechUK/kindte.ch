@@ -262,9 +262,30 @@
         }
       ],
       "builtAs": "src/pages/about.astro (11 December 2026). Where the built page differs from the design, and why, is at the top of the page file: both names are in, \"Focused on the UK\" takes the place of \"Starting with the UK\", and the \"In the open\" card names no licence. Each person's introduction and photo are stand-ins, to be replaced before launch."
+    },
+    {
+      "page": "blog",
+      "design": "blog-index",
+      "device": "DESKTOP",
+      "screenId": "c29cd7c1fc7e414db99ad25bac1ec020",
+      "sourceScreen": "projects/11831542483353618723/screens/c29cd7c1fc7e414db99ad25bac1ec020",
+      "title": "Kindtech Blog Page",
+      "width": 2560,
+      "height": 3096,
+      "files": {
+        "png": ".stitch/designs/blog-index-desktop.png",
+        "html": ".stitch/designs/blog-index-desktop.html"
+      },
+      "words": ".stitch/content/blog.md (the record of the draft; the built page holds the words now)",
+      "status": "drawn on 11 December 2026. Approved by the owner the same day: \"yes it looks good\". Built that day. The picture was not changed in Stitch.",
+      "standIns": "No post exists yet, so the four cards hold stand-in words, as the owner chose on 11 December (\"Stand-ins\"): \"Post title to come\", \"Date to come · Author to come\" and \"One or two sentences about the post, to come.\" The wide card has a plain frame with an icon where a photo can go. Real posts take their place when the page is built.",
+      "checks": "11 December 2026. All 39 pieces of text match the request, in order; nothing invented, no picture, no date, name or number. Light only. Headings in order (h1; h2 with four h3; h2). The picture frame is 3 to 2. Every text colour passes WCAG AA (the lowest is 5.87 to 1, and the icon in the frame is 3.24 to 1 where 3 is needed); the menu's Contact button has dark words on orange (6.11 to 1). One fault, text under the 14px rule: the four tags are 11px, the four \"Date to come · Author to come\" lines are 13px, and the footer is 12px and 13px. The build does not carry it over: tags use `label-lg` (14px) and small text uses `body-md` (15px), as section 8 of `.stitch/DESIGN.md` says, and the site's own footer is used.",
+      "stitchSaid": "Stitch's own summary says it kept to the request: the menu and footer of the About screen, the wide card with a 3 to 2 frame, three cards with tags in two warm tints, the \"Work with us\" panel, and dark text on the orange buttons. It offered three next steps: \"Create a Blog post detail page\", \"Adjust the tag tint colours\" and \"Create a mobile version of the Blog page\".",
+      "requests": "Two, with the same words. The first, at about 14:00 UTC, timed out and showed no screen in 32 minutes, though the project's updateTime moved when it was sent. The second, at about 14:33 UTC, was held open and answered in 87 seconds with this screen. Half an hour later the screen could be fetched by its id but was in neither the list of screens nor the project's canvas.",
+      "builtAs": "src/pages/blog/index.astro, with src/components/PostCard.astro (11 December 2026). Where the built page differs from the design, and why, is at the top of the page file: Blog is not in the menu or the footer until a first post exists, the tags and date lines are 14px, the sentences in a card are in the softer text colour, and the gap above \"Latest posts\" is smaller (the owner, on the built page: \"the spacing a bit odd\"). The menu on every page now has Contact as a plain link, not a button (the owner, the same day). All four posts are stand-ins, to be replaced before launch."
     }
   ],
-  "stitchNotes": "Long prompts fail in this project with 'Internal error encountered' (about 750 words failed three times; about 330 words worked). Make large changes as several short edits. A call that times out has usually still worked: list the screens and look for a new one before trying again. On 10 December a generation that timed out took more than five minutes to show in the list, longer than before: wait ten minutes before sending a request again, or the allowance is spent twice. On 11 December ten minutes was not enough: the first About request showed some 25 minutes after it was sent, minutes after a second had gone at sixteen. Wait thirty minutes. While waiting, the project's updateTime (get_project) shows whether Stitch has taken the request in.",
+  "stitchNotes": "Long prompts fail in this project with 'Internal error encountered' (about 750 words failed three times; about 330 words worked). Make large changes as several short edits. A call that times out has usually still worked: list the screens and look for a new one before trying again. On 10 December a generation that timed out took more than five minutes to show in the list, longer than before: wait ten minutes before sending a request again, or the allowance is spent twice. On 11 December ten minutes was not enough: the first About request showed some 25 minutes after it was sent, minutes after a second had gone at sixteen. Wait thirty minutes. While waiting, the project's updateTime (get_project) shows whether Stitch has taken the request in. Also on 11 December, a Blog index request that timed out showed no screen in 32 minutes, though the project's updateTime had moved. The same request, sent again with the call held open for up to fifteen minutes, answered in 87 seconds with the new screen's id. A screen can exist without being listed: half an hour later get_screen returned it, but list_screens and the project's canvas did not have it. So read the answer for the screen id where you can, and fetch the screen by its id.",
   "round1": {
     "note": "First round, 5 December 2026. A design system copied from today's page was attached to every design, so all four looked like today's page. Turned down by the owner. Kept as a record.",
     "projectId": "14118021743396707326",

@@ -233,9 +233,10 @@ Rounded: approachable, with geometric precision.
 - **Tags:** pill-shaped, with a soft tint of leaf green, gold or peach behind dark text.
 - **Form fields:** white fill, 12px corners, a 3px deep orange (`#c2410c`) focus ring. The 1px border is `#8b7662`, 4.3 to 1 on white: the edge of a box must stand at least 3 to 1 against its fill, and Stitch's own border (about 2.3 to 1) does not. A label sits above each box. A box is at least 48px tall and the text typed into it at least 16px. An error shows only after the reader has used the box or pressed the button: a red edge (`#ba1a1a`, 6.5 to 1 on white) with an icon and words under the box, never colour alone.
 - **Lists:** airy vertical stacks, 8px apart, with a clear leading icon.
-- **Floating navigation bar:** a pill-shaped glass bar centred at the top of the page.
+- **Floating navigation bar:** a pill-shaped glass bar centred at the top of the page. The Kindtech name is at its left and the links at its right. Every item is a plain link, Contact among them: the bar holds no button (the owner, 11 December). The current page is underlined as well as coloured.
 - **Bento tiles:** an uneven grid of cards with soft glows in their corners.
 - **Command output as a picture:** on the page of a command-line tool, the opening picture can be what the tool printed. It is text, in a small white window with three dots in its bar: the line that was typed in bold, then the output, at 14px in the reader's own fixed-width font. A long line wraps and keeps its indent, so nothing scrolls sideways. The words are copied from the project's README, unchanged, and the caption under the window says where they came from.
+- **Post cards:** on the Blog each post is a card: a tag for its kind, the title, a small line with the date and the author, then one or two sentences. The newest post is a wide card with a frame for a photo, three wide to two tall, beside its words; in a narrow card the frame goes above the words. The other posts sit three to a row. The tag is pale gold (`#ffddaf`) for an event recap and soft peach (`#ffdbca`) for a thinking piece, with navy ink on both (13.3 to 1). The words say the kind, so the tint is never the only sign.
 - **Touch targets:** on a touch screen (`pointer: coarse`) a link or button that stands on its own is at least 44px tall and wide. A link inside a sentence keeps the height of its line.
 
 ## 8. Kindtech's rules on top
@@ -263,4 +264,5 @@ These come from the owner's decisions and are not Stitch's. They apply to every 
 - Keep each request short, about 300 words or fewer. Longer ones fail with "Internal error encountered". Build a page in stages: structure, then words section by section, then fixes.
 - A request that times out has usually still worked. List the screens and look for a new one before trying again. It can take 25 minutes to show (11 December): wait thirty before sending it again.
 - Ask for navy text (`#0b1c30`) and navy text on orange buttons in each request, and for no indigo, blue or mint. Stitch's design system would otherwise use dark brown text.
+- Stitch draws Contact in the menu as an orange button. On the site it is a plain link (the owner, 11 December). Ask for "Contact" as the last link in the menu, with no button there.
 - Stitch draws its own logo (a square icon). Ask for wordmark A: the word "Kindtech" in Plus Jakarta Sans bold over a 3px orange (`#f97316`) line as wide as the word.
