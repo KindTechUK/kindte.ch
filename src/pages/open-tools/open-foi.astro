@@ -5,8 +5,10 @@
   the draft. Every command and link is from the open-foi README.
 
   Where the page differs from the Project design, and why:
-  - The picture is the drawing from the Home tile, as a stand-in. The owner agreed to
-    stand-ins for now (8 December 2026).
+  - The picture is the start of what open-foi printed on 29 November 2026, as text, in
+    place of the design's stand-in drawing. The command and its output are copied from the
+    top of the open-foi README (as published on 30 November 2026). Keep them word for word,
+    and change them only when the README changes.
   - "Use it with care" takes the place of "See it used": no use of open-foi is on record,
     and the service it searches belongs to a charity. The owner agreed to it.
   - open-foi has no contributing guide of its own, so the page links to the shared one.
@@ -21,8 +23,9 @@ import Button from "../../components/Button.astro";
 import Commands from "../../components/Commands.astro";
 import FeatureCards from "../../components/FeatureCards.astro";
 import Panel from "../../components/Panel.astro";
-import ProjectArt from "../../components/ProjectArt.astro";
+import Figure from "../../components/Figure.astro";
 import ProjectSection from "../../components/ProjectSection.astro";
+import Transcript from "../../components/Transcript.astro";
 import { outside } from "../../data/site";
 
 const links = outside.openFoi;
@@ -67,7 +70,27 @@ const commands = [
     <Button href={links.code}>See the code on GitHub</Button>
     <Button href={links.howTo} variant="glass">Read how to use it</Button>
   </Fragment>
-  <ProjectArt slot="picture" id="open-foi" />
+  <Figure
+    slot="picture"
+    tone="plain"
+    caption="The start of what open-foi printed on 29 November 2026. Real requests to Essex Police, as listed on WhatDoTheyKnow."
+    sources="Source: WhatDoTheyKnow, run by mySociety. The run is in the open-foi README."
+  >
+    <Transcript
+      command='foi search "hate crime" --authority essex_police --max-pages 1 --format summary'
+      output={[
+        "Found 19 requests (25 events, 1 pages)",
+        "",
+        "  1. daily hate crime counts (race and religion), September 2025 to October 2026",
+        "     Authority: Essex Police | Status: waiting_response | Days: 0",
+        "     https://www.whatdotheyknow.com/request/daily_hate_crime_counts_race_and_2",
+        "",
+        "  2. East and Southeast Asian (ESEA) Hate Crimes/Incidents Data 2020-25",
+        "     Authority: Essex Police | Status: waiting_response | Days: 174",
+        "     https://www.whatdotheyknow.com/request/east_and_southeast_asian_esea_ha_54",
+      ]}
+    />
+  </Figure>
 
   <ProjectSection title="What it does">
     <FeatureCards items={does} />

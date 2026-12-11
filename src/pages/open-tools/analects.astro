@@ -5,8 +5,10 @@
   the draft. Every command, rule, example and link is from the Analects README and docs.
 
   Where the page differs from the Project design, and why:
-  - The picture is the drawing from the Home tile, as a stand-in. There is no real picture
-    of Analects yet. The owner agreed to stand-ins for now (8 December 2026).
+  - The picture is what Analects printed in the UK data centres example, as text, in place
+    of the design's stand-in drawing. The command, its output and the two sentences under it
+    are copied from the top of the Analects README (as published on 30 November 2026). Keep
+    them word for word, and change them only when the README changes.
   - "The rules it keeps" is a section the design does not have. The owner agreed to it.
   - The three datasets built with Analects are left out until they are published.
 */
@@ -20,9 +22,10 @@ import Button from "../../components/Button.astro";
 import Commands from "../../components/Commands.astro";
 import FeatureCards from "../../components/FeatureCards.astro";
 import Panel from "../../components/Panel.astro";
-import ProjectArt from "../../components/ProjectArt.astro";
+import Figure from "../../components/Figure.astro";
 import ProjectSection from "../../components/ProjectSection.astro";
 import RowList from "../../components/RowList.astro";
+import Transcript from "../../components/Transcript.astro";
 import { outside } from "../../data/site";
 
 const links = outside.analects;
@@ -83,7 +86,24 @@ const examples = [
     <Button href={links.docs}>Read the docs</Button>
     <Button href={links.code} variant="glass">See the code on GitHub</Button>
   </Fragment>
-  <ProjectArt slot="picture" id="analects" />
+  <Figure
+    slot="picture"
+    tone="plain"
+    caption="What Analects printed when a figure was not in its source. Real output, from the UK data centres example."
+    notes="Every headline reports a £3.9bn investment in the campus. The developer's own page does not say it, so Analects refuses to record it from that page."
+    sources="Source: the Analects README. The example runs on saved copies of the pages."
+  >
+    <Transcript
+      command="analects check sources/apatura/ravenscraig-the-project.txt --source https://consult.apatura.energy/ravenscraig/the-project ..."
+      output={[
+        "check https://consult.apatura.energy/ravenscraig/the-project  [management_statement]  refused 1  new 2",
+        "",
+        "refused — not staged — the document does not support this",
+        "  Ravenscraig capex=GBP 3.9bn",
+        "      this quote is not in the document. Re-read it and copy the exact words, or drop the claim.",
+      ]}
+    />
+  </Figure>
 
   <ProjectSection title="What it does">
     <FeatureCards items={does} />

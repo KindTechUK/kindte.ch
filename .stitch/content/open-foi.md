@@ -31,7 +31,7 @@ Kindtech (wordmark) · About · Open tools (current section) · Product · Resea
 
 **Buttons:** See the code on GitHub (https://github.com/KindTechUK/open-foi) · Read how to use it (https://github.com/KindTechUK/open-foi#quick-start)
 
-**Picture:** the gold drawing from the Home tile. Decoration only.
+**Picture:** the gold drawing from the Home tile, until 11 December. Since then: the start of what open-foi printed on 29 November 2026 for a search for "hate crime" requests to Essex Police, copied word for word from the top of the open-foi README as published on 30 November 2026. The example is the README's own; the owner has not yet said whether it is the one to lead the page with.
 
 ## 2. What it does
 

@@ -1,0 +1,90 @@
+---
+/*
+  What a command-line tool printed, as the picture on its page: the line that was typed, then
+  the tool's own output, word for word. It is text, so it stays sharp at any size and a screen
+  reader can read it.
+
+  A long line wraps, as it does in a narrow terminal, so nothing scrolls sideways. The part
+  that wraps starts level with the line's own first word: each line is its own block, pushed
+  in by as many characters as the line starts with spaces, and those spaces sit in a part
+  that cannot be a place to wrap. Without that, a long address after a run of spaces drops to
+  the next line and leaves an empty one behind.
+
+  Copy both parts from the project's README, unchanged (rule 4 in AGENTS.md). Put it in a
+  Figure, whose caption says what is real and where the output came from.
+*/
+interface Props {
+  /** The line that was typed, without the prompt sign. */
+  command: string;
+  /** What the tool printed, one line to an entry. An empty entry is an empty line. */
+  output: string[];
+}
+
+const { command, output } = Astro.props;
+
+const prompt = "$ ";
+/** Each line as its opening spaces (or the prompt) and the rest. */
+const rows = [
+  { lead: prompt, rest: command, typed: true },
+  ...output.map((line) => {
+    const rest = line.trimStart();
+    return { lead: line.slice(0, line.length - rest.length), rest, typed: false };
+  }),
+];
+---
+
+<div class="window">
+  <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  <p class="visually-hidden">The command that was typed, then what it printed:</p>
+  <pre><code>{rows.map((row, at) => <span class:list={["line", { typed: row.typed }]} style={`--lead: ${row.lead.length}`}>{row.lead && <span class="lead">{row.lead}</span>}{row.rest}{at < rows.length - 1 ? "\n" : ""}</span>)}</code></pre>
+</div>
+
+<style>
+  .window {
+    overflow: hidden;
+    border: 1px solid var(--a-frame-line);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+  }
+
+  /* The three dots of a window's title bar. Decoration only. */
+  .bar {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--a-frame-line);
+    background: var(--a-frame);
+  }
+
+  .bar span {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: var(--radius-pill);
+    background: var(--a-frame-line);
+  }
+
+  pre {
+    margin: 0;
+    padding: var(--space-4);
+    color: var(--color-ink);
+    font-size: var(--text-label);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* One character of a fixed-width font is 1ch wide, so the push matches the opening spaces. */
+  .line {
+    display: block;
+    padding-inline-start: calc(var(--lead) * 1ch);
+    text-indent: calc(var(--lead) * -1ch);
+  }
+
+  .lead {
+    white-space: pre;
+  }
+
+  .typed {
+    font-weight: 600;
+  }
+</style>

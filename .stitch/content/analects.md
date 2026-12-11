@@ -31,7 +31,7 @@ Kindtech (wordmark) · About · Open tools (current section) · Product · Resea
 
 **Buttons:** Read the docs (https://kindtechuk.github.io/analects/) · See the code on GitHub (https://github.com/KindTechUK/analects)
 
-**Picture:** the gold drawing from the Home tile. Decoration only.
+**Picture:** the gold drawing from the Home tile, until 11 December. Since then: what Analects printed in the UK data centres example (the command, its output and the two sentences under it), copied word for word from the top of the Analects README as published on 30 November 2026.
 
 ## 2. What it does
 
