@@ -287,6 +287,16 @@ code {
 }
 
 /*
+  On a touch screen a finger is less exact than a mouse pointer, so a link that stands on its own
+  is at least 44px tall there. A link inside a sentence keeps the height of its line.
+*/
+@media (pointer: coarse) {
+  .arrow-link {
+    min-block-size: 2.75rem;
+  }
+}
+
+/*
   Movement is only for readers who have not asked their device to reduce it. Each moving part
   opts in here or in its own component. Changes of colour are not movement and stay on.
 */
