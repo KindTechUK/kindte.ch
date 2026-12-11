@@ -55,7 +55,9 @@ Link: See the plugins on GitHub (https://github.com/KindTechUK/plugins), until t
 
 **Heading:** Tell us what you need
 
-If you work at a charity, tell us the question you cannot answer today, or the task that takes too long. Everything we make is open on GitHub.
+If you work at a charity, tell us the question you cannot answer today, or the task that takes too long. The code we publish is open on GitHub.
+
+(It said "Everything we make is open on GitHub" until 11 December. Some repositories are private, so decision 9 in section 6 of `SITE.md` rules that sentence out. Claude's new words, for the owner to read.)
 
 Links: Get in touch (Contact) · See the code on GitHub (https://github.com/KindTechUK)
 
