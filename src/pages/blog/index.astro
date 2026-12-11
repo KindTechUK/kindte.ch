@@ -1,0 +1,154 @@
+---
+/*
+  Blog. Design: .stitch/designs/blog-index-desktop.png (the Blog index design, approved
+  11 December 2026: "yes it looks good"). Words: drafted in .stitch/content/blog.md. This page
+  holds them now.
+
+  Stand-ins, to be replaced before launch (rule 4 in AGENTS.md): all four posts. No post exists
+  yet, so each card says what will go there and links nowhere (the owner, 11 December 2026:
+  "Stand-ins"). The blog goes live only once a first post is ready (.stitch/SITE.md, section 5).
+  Until then nothing on the site links to this page.
+
+  Where the page differs from the design, on purpose:
+  - Blog is not in the menu or the footer. It joins both when the first post exists.
+  - The tags and the line with the date and the author are 14px. The design draws them smaller,
+    under the 14px rule.
+  - The sentences in a card are in the softer text colour, as on the site's other cards.
+  - The gap above "Latest posts" is smaller. The owner, 11 December 2026, on the built page:
+    "the spacing a bit odd", then, asked which part, the gap above "Latest posts".
+*/
+import Base from "../../layouts/Base.astro";
+import Button from "../../components/Button.astro";
+import PostCard from "../../components/PostCard.astro";
+import { address } from "../../data/site";
+
+const lead = "Thinking pieces from Kindtech, and notes from events.";
+
+/* Newest first. The first is the wide card. Every one is a stand-in until there is a real post. */
+const standIn = {
+  title: "Post title to come",
+  date: "Date to come",
+  author: "Author to come",
+  summary: "One or two sentences about the post, to come.",
+};
+const posts = [
+  { kind: "Event recap", ...standIn },
+  { kind: "Thinking piece", ...standIn },
+  { kind: "Event recap", ...standIn },
+  { kind: "Thinking piece", ...standIn },
+] as const;
+---
+
+<Base title="Blog" description={lead}>
+  <section class="container opening">
+    <h1 class="headline-lg">Blog</h1>
+    <p class="body-lg soft">{lead}</p>
+  </section>
+
+  <section class="container section section--first">
+    <h2 class="headline-md">Latest posts</h2>
+    {/* role="list": Safari stops calling it a list once the bullets are taken off. */}
+    <ul class="posts" role="list">
+      {
+        posts.map((post, place) => (
+          <li class:list={{ newest: place === 0 }}>
+            <PostCard {...post} wide={place === 0} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container section">
+    <div class="closing glass">
+      <div class="closing__words">
+        <h2 class="headline-md">Work with us</h2>
+        <p class="body-lg soft">Tell us the question you cannot answer today, or the task that takes too long.</p>
+      </div>
+      <Button href={address.contact}>Get in touch</Button>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Opening */
+  .opening {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: var(--space-12);
+  }
+
+  .opening p {
+    max-width: var(--width-text);
+  }
+
+  /* Each section: its heading, then what goes under it */
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-16);
+  }
+
+  /* The posts follow the opening closely, as the form does on the Contact page. */
+  .section--first {
+    padding-top: var(--space-10);
+  }
+
+  /* The posts: the newest on a row of its own, then three to a row once each has room for its words. */
+  .posts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gutter);
+  }
+
+  /* The wide card reads its own width from here (PostCard.astro). */
+  .newest {
+    grid-column: 1 / -1;
+    container-type: inline-size;
+  }
+
+  /* The closing panel: the words, and the button beside them when there is room. */
+  .closing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding: var(--space-8) var(--space-6);
+    border-radius: var(--radius-xl);
+  }
+
+  .closing__words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1 1 24rem;
+    max-width: var(--width-text);
+  }
+
+  @media (min-width: 48rem) {
+    .opening {
+      padding-top: var(--space-16);
+    }
+
+    .section {
+      padding-top: var(--space-20);
+    }
+
+    .section--first {
+      padding-top: var(--space-12);
+    }
+
+    .closing {
+      padding: var(--space-12);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .posts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

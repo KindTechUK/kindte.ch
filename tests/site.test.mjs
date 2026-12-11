@@ -21,6 +21,7 @@ const pages = [
   { address: "/about/", heading: "About Kindtech" },
   { address: "/contact/", heading: "Get in touch" },
   { address: "/contact/sent/", heading: "Message sent" },
+  { address: "/blog/", heading: "Blog" },
 ];
 
 /** Shown for any address with no page. Built, so it follows the page rules too. */

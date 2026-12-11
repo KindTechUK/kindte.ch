@@ -1,0 +1,141 @@
+---
+/*
+  One post on the Blog page, as a glass card: a tag for its kind, the title, a small line with
+  the date and the author, then one or two sentences. Design: .stitch/designs/blog-index-desktop.png.
+
+  "wide" is the newest post. It has a frame for a photo, three wide to two tall. When the card
+  is wide enough the frame goes beside the words. The card's width is read from the element
+  around it, which must be a size container (see src/pages/blog/index.astro).
+
+  No post has a page of its own yet, so the card takes plain words and links nowhere, and the
+  frame holds an icon where the photo will go. When posts have pages, the title becomes the
+  link and the whole card its target, as on Tile.astro.
+*/
+import ImageIcon from "@lucide/astro/icons/image";
+
+interface Props {
+  kind: "Thinking piece" | "Event recap";
+  title: string;
+  /** The date as the reader sees it. */
+  date: string;
+  author: string;
+  /** One or two sentences about the post. */
+  summary: string;
+  wide?: boolean;
+  /** The heading level of the title. On the Blog page it sits under "Latest posts", so 3. */
+  level?: 2 | 3;
+}
+
+const { kind, title, date, author, summary, wide = false, level = 3 } = Astro.props;
+const tone = kind === "Event recap" ? "event" : "thinking";
+const Heading = `h${level}`;
+---
+
+<article class:list={["post", "glass", { "post--wide": wide }]}>
+  {
+    wide && (
+      <div class="media" aria-hidden="true">
+        <ImageIcon size={28} />
+      </div>
+    )
+  }
+  <header>
+    <span class:list={["kind", `kind--${tone}`]}>{kind}</span>
+    <Heading class="headline-sm">{title}</Heading>
+    <p class="byline">{date} · {author}</p>
+  </header>
+  <p class="summary">{summary}</p>
+</article>
+
+<style>
+  .post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-3);
+    height: 100%; /* cards in one row are as tall as the tallest */
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  /* The tag: the same shape as a status tag (StatusPill.astro). Colours: the --kind-* values in tokens.css. */
+  .kind {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%; /* with very large text the words wrap inside the tag */
+    margin-bottom: var(--space-1);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    color: var(--color-ink);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 500;
+  }
+
+  .kind--event {
+    background: var(--kind-event-bg);
+  }
+
+  .kind--thinking {
+    background: var(--kind-thinking-bg);
+  }
+
+  .byline {
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+  }
+
+  .summary {
+    color: var(--color-ink-soft);
+  }
+
+  /* Where the photo goes. A plain frame with an icon, until a post has a photo. */
+  .media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 3 / 2;
+    margin-bottom: var(--space-3);
+    border: 1px solid var(--color-line); /* an edge, so the frame is still there in high-contrast mode */
+    border-radius: var(--radius-md);
+    background: var(--color-surface-low);
+    color: var(--color-line-strong);
+  }
+
+  /*
+    The wide card with room: the frame on the left, the words beside it and level with its middle.
+    Sized by the card's own width, not the window's, so it holds wherever the card is put.
+  */
+  @container (min-width: 44rem) {
+    .post--wide {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: 1fr auto auto 1fr;
+      column-gap: var(--space-8);
+      padding: var(--space-8);
+    }
+
+    .post--wide .media {
+      grid-column: 1;
+      grid-row: 1 / -1;
+      align-self: center;
+      margin-bottom: 0;
+    }
+
+    .post--wide header {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .post--wide .summary {
+      grid-column: 2;
+      grid-row: 3;
+    }
+  }
+</style>

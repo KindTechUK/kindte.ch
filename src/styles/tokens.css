@@ -94,6 +94,10 @@
   --pill-plain-bg: #f3e8db; /* "For people who code" */
   --pill-plain-ink: #0b1c30;
 
+  /* Blog: the tag that says what kind of post it is. Navy ink on both, 13.3 to 1. */
+  --kind-event-bg: #ffddaf; /* "Event recap" */
+  --kind-thinking-bg: #ffdbca; /* "Thinking piece" */
+
   /* Chart series, in a fixed order: 1 "your people", 2 "residents" */
   --chart-1: #f97316;
   --chart-2: #335f9f;
