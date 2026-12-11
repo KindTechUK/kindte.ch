@@ -1,0 +1,94 @@
+---
+/*
+  Charity AI use cases. Design: .stitch/designs/project-desktop.png (the Project design,
+  approved 8 December 2026). The words live here now; .stitch/content/charity-ai-use-cases.md
+  is the record of the draft. Every example is from the list's README as published.
+
+  Where the page differs from the Project design, and why:
+  - The picture is the drawing from the Home tile, as a stand-in.
+  - There is no "Try it": a list has nothing to install.
+  The owner agreed to the draft on 8 December 2026 ("okay sounds good"): the page names
+  38 Degrees, Citizens Advice and Chayn, each in a line shortened from the list, and leaves
+  out the list's figure for Citizens Advice, whose source the page could not show beside it.
+*/
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import CircleQuestionMark from "@lucide/astro/icons/circle-question-mark";
+import Lightbulb from "@lucide/astro/icons/lightbulb";
+import ShieldExclamationPoint from "@lucide/astro/icons/shield-exclamation-point";
+import Wrench from "@lucide/astro/icons/wrench";
+import Project from "../../layouts/Project.astro";
+import Button from "../../components/Button.astro";
+import FeatureCards from "../../components/FeatureCards.astro";
+import Panel from "../../components/Panel.astro";
+import ProjectArt from "../../components/ProjectArt.astro";
+import ProjectSection from "../../components/ProjectSection.astro";
+import RowList from "../../components/RowList.astro";
+import { address, outside } from "../../data/site";
+
+const links = outside.useCases;
+
+const tells = [
+  { icon: CircleQuestionMark, title: "The problem", text: "What the charity was trying to do, in a line." },
+  { icon: Wrench, title: "What was built", text: "The tool or method, and which AI it used." },
+  { icon: Lightbulb, title: "What they learned", text: "What worked, and what needed a person’s care." },
+  {
+    icon: ShieldExclamationPoint,
+    title: "The risks",
+    text: "Where it could go wrong, such as made-up answers, bias, or personal data sent to an outside service.",
+  },
+];
+
+/* Each line is shortened from the list, which links to the charity's own account. */
+const examples = [
+  { name: "38 Degrees", text: "Sorted 40,000 survey answers about the NHS into themes, using Claude and ChatGPT." },
+  {
+    name: "Citizens Advice",
+    text: "Caddy, an assistant that finds answers for advisers in trusted sources. A supervisor checks each answer before the client hears it.",
+  },
+  {
+    name: "Chayn",
+    text: "A web tool that drafts takedown letters for people whose images were shared without their consent.",
+  },
+  { name: "Kindtech", text: "A way to try out a question-and-answer tool in under an hour, with no code." },
+];
+---
+
+<Project id="charity-ai-use-cases" lead="A list of real examples of charities using AI, and what they learned.">
+  <p slot="who" class="soft">
+    For charity staff who want to see what others have tried. You do not need to be technical.
+  </p>
+  <Fragment slot="actions">
+    <Button href={links.list}>Read the list on GitHub</Button>
+    <Button href={links.contributing} variant="glass">Add an example</Button>
+  </Fragment>
+  <ProjectArt slot="picture" id="charity-ai-use-cases" />
+
+  <ProjectSection title="What each example tells you">
+    <FeatureCards items={tells} />
+  </ProjectSection>
+
+  <ProjectSection title="The examples so far">
+    <RowList rows={examples} />
+    <a class="arrow-link" href={links.list}>
+      Read the full list on GitHub
+      <ArrowRight size={18} aria-hidden="true" />
+    </a>
+  </ProjectSection>
+
+  <Panel title="Add an example">
+    <p class="soft">
+      Know of a charity using AI well, or one that learned a hard lesson? Please add it. You do not need to be
+      technical.
+    </p>
+    <Fragment slot="links">
+      <a class="arrow-link" href={links.contributing}>
+        Read how to add an example
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+      <a class="arrow-link" href={address.contact}>
+        Get in touch
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+    </Fragment>
+  </Panel>
+</Project>

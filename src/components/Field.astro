@@ -1,0 +1,241 @@
+---
+/*
+  One box of a form: its label above it, an optional hint, the box, and the words shown when
+  the box is left empty or wrong. Rules: "Form fields" in .stitch/DESIGN.md, and the forms
+  guides in Modern Web Guidance.
+
+  The label says in words whether the box must be filled in ("needed"), so nothing rests on
+  a star or a colour. The error words show only after the reader has used the box or pressed
+  the button (:user-invalid). With scripts off that still works: the script at the foot only
+  tells screen readers what the eye already sees.
+*/
+import ErrorIcon from "@lucide/astro/icons/circle-exclamation-point";
+
+interface Props {
+  /** The box's id on the page. */
+  id: string;
+  /** The name the form service knows the box by. */
+  name: string;
+  label: string;
+  /** Shown in brackets after the label: "needed", or why the box may be left empty. */
+  note: string;
+  /** True when the reader must fill the box in. */
+  needed?: boolean;
+  type?: "text" | "email";
+  /** What the browser may fill in for the reader, such as "name" or "email". */
+  autocomplete?: string;
+  /** A line between the label and the box, where the browser's list of saved answers cannot cover it. */
+  hint?: string;
+  /** The words under the box when it is left empty or wrong. Give them for every box that can be wrong. */
+  error?: string;
+  /** True for a tall box that takes several lines. */
+  lines?: boolean;
+}
+
+const { id, name, label, note, needed = false, type = "text", autocomplete, hint, error, lines = false } = Astro.props;
+if ((needed || type === "email") && !error) {
+  throw new Error(`The box "${id}" can be left wrong, so it needs "error": the words to show when it is.`);
+}
+const hintId = hint ? `${id}-hint` : undefined;
+const errorId = error ? `${id}-error` : undefined;
+---
+
+<div class="field">
+  <label for={id}>{label} ({note})</label>
+  {
+    hint && (
+      <p class="field__hint" id={hintId}>
+        {hint}
+      </p>
+    )
+  }
+  {
+    lines ? (
+      <textarea id={id} name={name} required={needed} autocomplete={autocomplete} aria-describedby={hintId} data-error={errorId} rows="6" />
+    ) : (
+      <input
+        id={id}
+        name={name}
+        type={type}
+        required={needed}
+        autocomplete={autocomplete}
+        aria-describedby={hintId}
+        data-error={errorId}
+      />
+    )
+  }
+  {
+    error && (
+      <p class="field__error" id={errorId}>
+        <ErrorIcon size={18} aria-hidden="true" />
+        <span>
+          <span class="visually-hidden">Error: </span>
+          {error}
+        </span>
+      </p>
+    )
+  }
+</div>
+
+<script>
+  /*
+    Tells screen readers what the eye sees. For each box that has error words, this keeps
+    aria-invalid in step with :user-invalid, ties the words to the box only while they show,
+    and reads them out a moment after the reader leaves the box. After a press of the button
+    the browser moves to the first wrong box, and reading that box reads its words.
+    From the "required field feedback" guide in Modern Web Guidance.
+  */
+  type Box = HTMLInputElement | HTMLTextAreaElement;
+
+  const isBox = (target: EventTarget | null): target is Box =>
+    (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) && Boolean(target.dataset.error);
+  const boxes = [...document.querySelectorAll("[data-error]")].filter(isBox);
+
+  if (boxes.length > 0) {
+    const said = (node: Element | null | undefined) => (node?.textContent ?? "").replace(/\s+/g, " ").trim();
+
+    // One quiet voice for the whole page. A message that only appears is not read out reliably.
+    const voice = document.createElement("div");
+    voice.setAttribute("aria-live", "polite");
+    voice.className = "visually-hidden";
+    document.body.append(voice);
+
+    let waiting: number | undefined;
+    let lastSpoken: Box | undefined;
+    const spoken = new WeakSet<Box>();
+
+    const tie = (box: Box, shown: boolean) => {
+      const errorId = box.dataset.error ?? "";
+      const ids = (box.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((item) => item && item !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length > 0) box.setAttribute("aria-describedby", ids.join(" "));
+      else box.removeAttribute("aria-describedby");
+    };
+
+    const speak = (box: Box) => {
+      window.clearTimeout(waiting);
+      voice.textContent = "";
+      lastSpoken = box;
+      // Wait until the screen reader has read out the box the reader has moved to.
+      waiting = window.setTimeout(() => {
+        voice.textContent = `${said(box.labels?.[0])}: ${said(document.getElementById(box.dataset.error ?? ""))}`;
+      }, 500);
+    };
+
+    const update = (box: Box, readOut = false) => {
+      const wrong = box.matches(":user-invalid");
+      box.setAttribute("aria-invalid", String(wrong));
+      tie(box, wrong);
+      if (wrong && readOut && !spoken.has(box)) {
+        speak(box);
+        spoken.add(box);
+      }
+      if (!wrong) {
+        spoken.delete(box);
+        if (lastSpoken === box) {
+          window.clearTimeout(waiting);
+          voice.textContent = "";
+        }
+      }
+    };
+
+    // Firefox and Safari call an empty needed box wrong from the start. Say it is not, until the reader has used it.
+    boxes.forEach((box) => update(box));
+
+    document.addEventListener("blur", (event) => isBox(event.target) && update(event.target, true), true);
+    document.addEventListener("input", (event) => isBox(event.target) && update(event.target));
+    // A press of the button with a box wrong: the browser tells each wrong box, used or not.
+    document.addEventListener(
+      "invalid",
+      (event) => {
+        if (!isBox(event.target)) return;
+        spoken.add(event.target);
+        update(event.target);
+      },
+      true,
+    );
+  }
+</script>
+
+<style>
+  .field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    font-size: var(--text-title-md);
+    line-height: var(--leading-title-md);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+
+  .field__hint {
+    margin-top: var(--space-1);
+    color: var(--color-ink-soft);
+  }
+
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 3rem; /* 48px: a comfortable target for a finger */
+    margin-top: var(--space-2);
+    padding: 0.6875rem var(--space-4);
+    border: 1px solid var(--color-line-strong); /* 4.3 to 1 on white, so the edge of the box can be seen */
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: max(1rem, 1em); /* 16px at least: a phone zooms in on smaller text when the box is pressed */
+    line-height: 1.5;
+    /* When the browser jumps to a box that is wrong, its label and hint stay clear of the floating menu. */
+    scroll-margin-top: 4.5rem;
+  }
+
+  /* The message box grows with the message, up to a point, then scrolls. */
+  textarea {
+    min-height: 10.5rem;
+    max-height: 30rem;
+    resize: vertical;
+    field-sizing: content;
+  }
+
+  input:hover,
+  textarea:hover {
+    border-color: var(--color-ink);
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    border-radius: var(--radius-md);
+  }
+
+  /* Left empty or wrong, once the reader has used the box or pressed the button: a red edge, an icon and words. */
+  input:user-invalid,
+  textarea:user-invalid {
+    border-color: var(--color-error);
+    box-shadow: inset 0 0 0 1px var(--color-error); /* a thicker edge that moves nothing */
+  }
+
+  .field__error {
+    display: none;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    color: var(--color-error);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 500;
+  }
+
+  .field__error :global(svg) {
+    flex: none;
+    margin-top: 1px;
+  }
+
+  input:user-invalid + .field__error,
+  textarea:user-invalid + .field__error {
+    display: flex;
+  }
+</style>

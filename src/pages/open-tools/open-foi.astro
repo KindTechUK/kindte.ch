@@ -1,0 +1,121 @@
+---
+/*
+  open-foi. Design: .stitch/designs/project-desktop.png (the Project design, approved
+  8 December 2026). The words live here now; .stitch/content/open-foi.md is the record of
+  the draft. Every command and link is from the open-foi README.
+
+  Where the page differs from the Project design, and why:
+  - The picture is the drawing from the Home tile, as a stand-in. The owner agreed to
+    stand-ins for now (8 December 2026).
+  - "Use it with care" takes the place of "See it used": no use of open-foi is on record,
+    and the service it searches belongs to a charity. The owner agreed to it.
+  - open-foi has no contributing guide of its own, so the page links to the shared one.
+*/
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import Bot from "@lucide/astro/icons/bot";
+import Clock from "@lucide/astro/icons/clock";
+import Download from "@lucide/astro/icons/download";
+import ListFilter from "@lucide/astro/icons/list-filter";
+import Project from "../../layouts/Project.astro";
+import Button from "../../components/Button.astro";
+import Commands from "../../components/Commands.astro";
+import FeatureCards from "../../components/FeatureCards.astro";
+import Panel from "../../components/Panel.astro";
+import ProjectArt from "../../components/ProjectArt.astro";
+import ProjectSection from "../../components/ProjectSection.astro";
+import { outside } from "../../data/site";
+
+const links = outside.openFoi;
+
+const does = [
+  {
+    icon: ListFilter,
+    title: "Search with filters",
+    text: "Narrow a search by the status of a request, the public body it went to, the kind of file in the reply, or a tag.",
+  },
+  {
+    icon: Clock,
+    title: "The story of each request",
+    text: "Each request comes with its timeline: when it was sent, when it was answered, and the days in between.",
+  },
+  {
+    icon: Download,
+    title: "Save what you find",
+    text: "As JSON, CSV or plain text.",
+  },
+  {
+    icon: Bot,
+    title: "Works with an AI assistant",
+    text: "The JSON output works with Claude Code, jq and other tools.",
+  },
+];
+
+/* As in the open-foi README. */
+const commands = [
+  "uv pip install git+https://github.com/KindTechUK/open-foi",
+  'foi search "NHS funding" --authority department_of_health_and_social_care',
+  'foi authorities --search "police"',
+];
+---
+
+<Project
+  id="open-foi"
+  lead="Search Freedom of Information requests on WhatDoTheyKnow from the command line, and save what you find."
+>
+  <p slot="who" class="soft">For researchers and campaigners who code.</p>
+  <Fragment slot="actions">
+    <Button href={links.code}>See the code on GitHub</Button>
+    <Button href={links.howTo} variant="glass">Read how to use it</Button>
+  </Fragment>
+  <ProjectArt slot="picture" id="open-foi" />
+
+  <ProjectSection title="What it does">
+    <FeatureCards items={does} />
+  </ProjectSection>
+
+  <ProjectSection title="Try it" id="try-it">
+    <p class="soft">
+      You need a tool called uv, and Python 3.11 or newer. These lines install open-foi, search for requests to one
+      public body, and find the names of public bodies.
+    </p>
+    <Commands lines={commands} labelledby="try-it" />
+    <p class="soft">
+      Each result gives the address of the request on WhatDoTheyKnow. Open it in your browser to read the letters and
+      download any attachments.
+    </p>
+    <a class="arrow-link" href={links.howTo}>
+      Read how to use it
+      <ArrowRight size={18} aria-hidden="true" />
+    </a>
+  </ProjectSection>
+
+  <Panel title="Use it with care">
+    <p class="soft">
+      WhatDoTheyKnow is run by mySociety, a UK charity. open-foi reads only what is already public there, and waits a
+      second between requests so it does not strain the service. If you plan a large or frequent search, speak to
+      mySociety first.
+    </p>
+    <Fragment slot="links">
+      <a class="arrow-link" href={links.mySociety}>
+        About mySociety
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+    </Fragment>
+  </Panel>
+
+  <Panel title="Help build it">
+    <p class="soft">
+      open-foi is open source, under the Apache-2.0 licence. Tell us what broke or what is missing, or send a fix.
+    </p>
+    <Fragment slot="links">
+      <a class="arrow-link" href={links.issues}>
+        Report a problem on GitHub
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+      <a class="arrow-link" href={outside.contributing}>
+        Read the contributing guide
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+    </Fragment>
+  </Panel>
+</Project>

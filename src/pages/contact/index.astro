@@ -1,0 +1,191 @@
+---
+/*
+  Contact. Design: .stitch/designs/contact-desktop.png (the Contact design, approved 11 December 2026).
+  Words: drafted in .stitch/content/contact.md. This page holds them now.
+
+  The form posts straight to Forminit, which passes the message on by email (src/data/site.ts).
+  The page loads nothing from Forminit and sets no cookie, and the form sends with scripts off.
+  Once a message is sent, Forminit shows the visitor the "Message sent" page (sent.astro).
+
+  Where the page differs from the design, on purpose:
+  - The edge of each box is darker, so it can be seen (the design's is about 2.3 to 1).
+  - Text typed into a box is 16px, not 15px, so a phone does not zoom in on it.
+  - "We use it only to reply to you." sits above its box, not under it, where the browser's
+    list of saved addresses cannot cover it.
+  - Words show under a box that is left empty or wrong. The design shows the form unused.
+*/
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import Base from "../../layouts/Base.astro";
+import Button from "../../components/Button.astro";
+import Field from "../../components/Field.astro";
+import { address, contactForm, contactFormAction, outside } from "../../data/site";
+
+const lead = "Tell us the question you cannot answer today, or the task that takes too long.";
+const { boxes } = contactForm;
+
+if (!contactFormAction) {
+  console.warn("\nThe Contact form has no Forminit id yet, so it cannot send. Set contactForm.id in src/data/site.ts.\n");
+}
+---
+
+<Base title="Contact" description={`Get in touch with Kindtech. ${lead}`}>
+  <section class="container opening">
+    <h1 class="headline-lg">Get in touch</h1>
+    <p class="body-lg soft">{lead}</p>
+  </section>
+
+  <div class="container columns">
+    <form class="form glass" method="post" action={contactFormAction}>
+      <Field id="contact-name" name={boxes.name} label="Your name" note="needed" needed autocomplete="name" error="Enter your name." />
+      <Field
+        id="contact-email"
+        name={boxes.email}
+        type="email"
+        label="Your email address"
+        note="needed"
+        needed
+        autocomplete="email"
+        hint="We use it only to reply to you."
+        error="Enter an email address, such as name@example.org."
+      />
+      <Field
+        id="contact-organisation"
+        name={boxes.organisation}
+        label="Your organisation"
+        note="if you have one"
+        autocomplete="organization"
+      />
+      <Field id="contact-message" name={boxes.message} label="Your message" note="needed" needed lines error="Enter your message." />
+
+      {/* The spam trap. No person sees it or reaches it; a message that fills it in goes to the Spam folder. */}
+      <div class="trap" aria-hidden="true">
+        <label for="contact-leave-empty">Leave this box empty</label>
+        <input id="contact-leave-empty" name={boxes.trap} type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <p class="soft">
+        What you send goes to Kindtech by email and is used only to reply to you.
+        <a href={address.privacy}>Read the privacy notice</a>.
+      </p>
+
+      {!contactFormAction && <p class="not-connected">This form is not connected yet, so it cannot send a message.</p>}
+
+      <Button size="lg">Send message</Button>
+    </form>
+
+    <div class="ways">
+      <section class="way glass">
+        <h2 class="headline-sm">Want to help build the tools?</h2>
+        <p class="soft">Everything is open on GitHub. The contributing guide says where to start.</p>
+        <a class="arrow-link" href={outside.contributing}>
+          Read the contributing guide
+          <ArrowRight size={18} aria-hidden="true" />
+        </a>
+      </section>
+      <section class="way glass">
+        <h2 class="headline-sm">Found a security or privacy problem?</h2>
+        <p class="soft">Please report it privately.</p>
+        <a class="arrow-link" href={outside.security}>
+          How to report it
+          <ArrowRight size={18} aria-hidden="true" />
+        </a>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .opening {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: var(--space-12);
+  }
+
+  .opening p {
+    max-width: var(--width-text);
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--gutter);
+    padding-top: var(--space-10);
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+
+  .form > :global(.button) {
+    align-self: flex-start;
+  }
+
+  /* Off the page, not "display: none": the programs that send spam fill in a box they can find. */
+  .trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .not-connected {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font-weight: 600;
+  }
+
+  .ways {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gutter);
+  }
+
+  .way {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+
+  .way .arrow-link {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  @media (min-width: 48rem) {
+    .opening {
+      padding-top: var(--space-16);
+    }
+
+    .columns {
+      padding-top: var(--space-12);
+    }
+
+    .form,
+    .way {
+      padding: var(--space-8);
+    }
+  }
+
+  /* Side by side on a wide screen: the form on the left, the two other ways in on the right. */
+  @media (min-width: 64rem) {
+    .columns {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-8);
+    }
+  }
+</style>

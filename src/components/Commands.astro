@@ -1,0 +1,34 @@
+---
+/*
+  Lines to type at a command line, shown exactly as given, in the reader's own fixed-width font.
+  A line wider than the block does not wrap: the block scrolls sideways inside itself, and it
+  can be reached and scrolled with the keyboard. It is named by the heading it sits under.
+*/
+interface Props {
+  /** One command to a line. Copy them from the project's README. */
+  lines: string[];
+  /** The id of the heading above the block. */
+  labelledby: string;
+}
+
+const { lines, labelledby } = Astro.props;
+---
+
+<pre class="commands" role="region" aria-labelledby={labelledby} tabindex="0"><code set:text={lines.join("\n")} /></pre>
+
+<style>
+  .commands {
+    max-width: 100%;
+    margin: 0;
+    padding: var(--space-6);
+    overflow-x: auto;
+    border: 1px solid var(--a-frame-line);
+    border-radius: var(--radius-lg);
+    background: var(--a-frame);
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: 1.75;
+    white-space: pre;
+    tab-size: 2;
+  }
+</style>

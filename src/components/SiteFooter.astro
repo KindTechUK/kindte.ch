@@ -1,0 +1,103 @@
+---
+import Wordmark from "./Wordmark.astro";
+import { address, footerLinks } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div class="about">
+      <a class="brand" href={address.home} aria-label="Kindtech home">
+        <Wordmark height={1.625} />
+      </a>
+      <p>Kindtech's code is open source. Each repository says which licence it uses.</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <ul>
+        {
+          footerLinks.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-20);
+    background: var(--color-surface-low);
+    border-top: 1px solid color-mix(in srgb, var(--color-line) 45%, transparent);
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-block: var(--space-10);
+  }
+
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 34rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: none;
+  }
+
+  p {
+    color: var(--color-ink-soft);
+    font-size: var(--text-label);
+    line-height: 1.6;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-6);
+  }
+
+  li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-ink-soft);
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+
+  li a:hover {
+    color: var(--color-link);
+    text-decoration: underline;
+  }
+
+  @media (min-width: 48rem) {
+    .about {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-4);
+      max-width: none;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: var(--space-12);
+    }
+  }
+</style>

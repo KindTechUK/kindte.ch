@@ -1,0 +1,29 @@
+---
+/*
+  "Message sent": where Forminit sends a visitor once the Contact form has gone through.
+  Set in Forminit under Form Settings, Redirections. In no menu, and left out of search results.
+  It has no design of its own: it follows the not-found page.
+*/
+import Base from "../../layouts/Base.astro";
+import Button from "../../components/Button.astro";
+import { address } from "../../data/site";
+---
+
+<Base title="Message sent" description="Thank you. Your message to Kindtech is on its way." hidden>
+  <section class="container sent">
+    <h1 class="headline-lg">Message sent</h1>
+    <p class="body-lg soft">Thank you. Your message is on its way.</p>
+    <Button href={address.home} arrow>Go to the home page</Button>
+  </section>
+</Base>
+
+<style>
+  .sent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    padding-block: var(--space-20);
+    text-align: center;
+  }
+</style>

@@ -1,0 +1,942 @@
+---
+/*
+  Kindtech Evidence. Design: .stitch/designs/evidence-desktop.png (Stitch design G,
+  with the annotated map and big chart kept for this page).
+  The words live here now; .stitch/content/evidence.md is the record of the draft.
+
+  Pictures. Nothing here is invented that was not already invented, and said to be,
+  on today's page.
+  - The three maps are cut from today's pictures in assets/ (the map only), so each
+    title, key, note and list of sources is real text on the page:
+      deprivation-map.png   analysis-deprivation-map.png, the box 33,77 to 1407,1161
+      need-map.png          analysis-need-map.png, 33,77 to 1407,1195
+      need-map-close.png    analysis-need-map.png, 372,150 to 1292,886 (no place name cut in half)
+      provision-map.png     analysis-provision-map.png, 272,155 to 1415,1363 (the shapes, no scale bar)
+  - The two charts are rebuilt as text from the figures printed on today's pictures.
+  - The sources under each picture are the ones printed on today's picture. The data
+    licences ask for them, so they stay.
+
+  Where the page differs from the Stitch design, and why:
+  - The labels on map 1 point at "10 to 19", "fewer than 5" and "20 to 49". Stitch
+    drew "50 or more", but no neighbourhood on the real map is in that band. Each
+    label was checked against the colour under its point.
+  - The key sits under each map, not on it, so it hides nothing.
+  - Analyses 4 and 5 are full-width rows, not a pair: the real map is much taller
+    than the real chart, which left half a card empty.
+  - The chart axis is 0, 20, 40, 60, as on today's picture.
+  - "For people who code" is a neutral tag. The green tag is kept for "Use it today".
+*/
+import { Image } from "astro:assets";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import ClipboardCheck from "@lucide/astro/icons/clipboard-check";
+import Globe from "@lucide/astro/icons/globe";
+import ListChecks from "@lucide/astro/icons/list-checks";
+import MapIcon from "@lucide/astro/icons/map";
+import Quote from "@lucide/astro/icons/quote";
+import Sparkles from "@lucide/astro/icons/sparkles";
+import SquareTerminal from "@lucide/astro/icons/square-terminal";
+import Base from "../../layouts/Base.astro";
+import AnnotatedPicture from "../../components/AnnotatedPicture.astro";
+import BarChart from "../../components/BarChart.astro";
+import Button from "../../components/Button.astro";
+import Figure from "../../components/Figure.astro";
+import Legend from "../../components/Legend.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import StatusPill from "../../components/StatusPill.astro";
+import { address, outside, projectById } from "../../data/site";
+import deprivationMap from "../../assets/evidence/deprivation-map.png";
+import needMap from "../../assets/evidence/need-map.png";
+import needMapClose from "../../assets/evidence/need-map-close.png";
+import provisionMap from "../../assets/evidence/provision-map.png";
+
+const evidence = projectById("evidence");
+const skills = projectById("skills");
+const ukOpenData = projectById("uk-open-data");
+
+/* The shading on today's map pictures, read from the pictures themselves. */
+const shade = { palest: "#f3ece6", light: "#f5b596", mid: "#ec8253", dark: "#b04418", darkest: "#7f2d0c" };
+const shadeOfThree = { none: "#f3ece6", lower: "#f19c75", middle: "#c9521f", higher: "#7f2d0c" };
+
+/* The group chart's figures, as printed on assets/analysis-groups-chart.png. Invented figures. */
+const groupRows = [
+  { label: "Asian", values: [4.3, 15], note: "Reached less than their share" },
+  { label: "Black", values: [28.8, 24.5] },
+  { label: "Mixed", values: [7.8, 7.5] },
+  { label: "White", values: [53, 49] },
+  { label: "Other", values: [6, 4] },
+];
+const groupSeries = [
+  { name: "Your people", colour: 1 as const },
+  { name: "Residents", colour: 2 as const },
+];
+
+/* The distance chart's figures, as printed on assets/analysis-distance-chart.png. Invented places. */
+const distanceRows = [
+  { label: "Lowbridge", values: [79000] },
+  { label: "Highmoor", values: [63000] },
+  { label: "Castlewick", values: [46000] },
+  { label: "Kingsfen", values: [35000] },
+];
+
+const mapWidths = [480, 720, 960, 1374];
+const mapSizes = "(min-width: 64rem) 40rem, 100vw";
+---
+
+<Base
+  title="Kindtech Evidence"
+  description="Kindtech Evidence is a set of ready-made analyses. Give one a spreadsheet you already have, or a few totals, and see which places and groups you reach and which you miss."
+>
+  <section class="container hero">
+    <nav aria-label="Breadcrumb" class="path label">
+      <ol>
+        <li><a href={address.product}>Product</a></li>
+        <li aria-current="page">Kindtech Evidence</li>
+      </ol>
+    </nav>
+    <StatusPill status={evidence.status} />
+    <h1 class="display">Kindtech Evidence</h1>
+    <p class="hero__line headline-md">
+      See where you reach people, <span class="gradient-text">and where you don't.</span>
+    </p>
+    <p class="hero__lead body-lg soft">
+      Kindtech Evidence is a set of ready-made analyses. You give one a spreadsheet you already have, or a few totals,
+      and it sets them against UK open data, so you can see which places and groups you reach and which you miss.
+    </p>
+    <p class="hero__who label">For anyone with a spreadsheet.</p>
+    <div class="hero__actions">
+      <Button href="#analyses">See the five analyses</Button>
+      <Button href={address.contact} variant="glass">Get in touch</Button>
+    </div>
+
+    <figure class="stack">
+      <div class="stack__cards">
+        <div class="card card--give" aria-hidden="true">
+          <p class="card__label label">You give</p>
+          <div class="sheet">
+            {Array.from({ length: 24 }, (_, index) => <span class:list={{ "sheet__head": index < 4 }} />)}
+          </div>
+        </div>
+        <div class="card card--map">
+          <p class="card__label label">You get</p>
+          <Image
+            src={needMapClose}
+            alt="Map of south-east London boroughs, shaded by people an invented charity reached for each 100 in need. Lewisham is shaded as higher reach and Greenwich as lower reach."
+            widths={[400, 640, 920]}
+            sizes="(min-width: 48rem) 21rem, 90vw"
+            priority
+          />
+        </div>
+        <div class="card card--chart" aria-hidden="true">
+          <p class="card__label label">You get</p>
+          <div class="mini">
+            <div class="mini__plot">
+              {
+                groupRows.map((row) => (
+                  <div>
+                    <span class="mini--1" style={`width: ${(row.values[0] / 60) * 100}%`} />
+                    <span class="mini--2" style={`width: ${(row.values[1] / 60) * 100}%`} />
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="label soft">
+        People reached for each 100 in need, by local authority. Real boroughs and real need figures; the counts are
+        invented. <a href="#need-map">Sources are with the full map.</a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="container section" aria-labelledby="what-you-get">
+    <SectionHeading id="what-you-get" title="What you get" size="md" />
+    <ul class="gets">
+      <li class="get glass">
+        <span class="chip chip--1"><Quote size={20} aria-hidden="true" /></span>
+        <h3 class="title-md">Figures you can quote</h3>
+        <p class="soft">Each with its source, for a funding bid or a trustee report.</p>
+      </li>
+      <li class="get glass">
+        <span class="chip chip--2"><MapIcon size={20} aria-hidden="true" /></span>
+        <h3 class="title-md">A map or a chart</h3>
+        <p class="soft">You can save it as a picture. Areas are shaded. No dot is ever drawn for a person.</p>
+      </li>
+      <li class="get glass">
+        <span class="chip chip--3"><ListChecks size={20} aria-hidden="true" /></span>
+        <h3 class="title-md">The working</h3>
+        <p class="soft">Step by step, and every choice made for you, which you can change.</p>
+      </li>
+      <li class="get glass">
+        <span class="chip chip--1"><ClipboardCheck size={20} aria-hidden="true" /></span>
+        <h3 class="title-md">Checks only you can do</h3>
+        <p class="soft">Such as whether each row is one person, listed beside the figures.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="container section" aria-labelledby="analyses">
+    <SectionHeading
+      id="analyses"
+      title="The five analyses"
+      size="md"
+      lead="The first two maps are drawn on real places in south-east London, around Lewisham and Greenwich, with an invented charity's counts. The other three pictures use invented figures and made-up places."
+    />
+
+    <div class="analyses">
+      <article class="analysis analysis--side glass">
+        <div class="analysis__text">
+          <p class="count label">1 of 5</p>
+          <h3 class="headline-sm">Are we reaching people in the most deprived neighbourhoods?</h3>
+          <dl>
+            <dt>You give</dt>
+            <dd>The home postcodes of the people you helped, or a count for each neighbourhood.</dd>
+            <dt>You get</dt>
+            <dd>
+              How many live in the most deprived parts of England, and how your reach there compares with your reach
+              elsewhere.
+            </dd>
+          </dl>
+        </div>
+        <Figure
+          caption="People reached, by neighbourhood. Real neighbourhoods of Lewisham and Greenwich; the counts are invented."
+          notes="The lowest band includes zero, so a neighbourhood with a few people looks the same as one with none."
+          sources="Sources: English Indices of Deprivation 2025 (File 7), Ministry of Housing, Communities and Local Government. Boundaries: Office for National Statistics, Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2021."
+        >
+          <AnnotatedPicture
+            src={deprivationMap}
+            alt="Map of the neighbourhoods of Lewisham and Greenwich in London, shaded in five bands by how many people an invented charity reached in each, with the boroughs around them in grey and the Thames to the north. The lowest band, fewer than 5, includes neighbourhoods with nobody."
+            widths={mapWidths}
+            sizes={mapSizes}
+            callouts={[
+              { label: "10 to 19", target: [82.2, 11.7], anchor: [79.5, 4], side: "right" },
+              { label: "fewer than 5", target: [73.4, 57], anchor: [80, 63], side: "left" },
+              { label: "20 to 49", target: [32.6, 88.4], anchor: [27, 89.5], side: "right" },
+            ]}
+          />
+          <Legend
+            title="People reached"
+            items={[
+              { label: "fewer than 5", colour: shade.palest },
+              { label: "5 to 9", colour: shade.light },
+              { label: "10 to 19", colour: shade.mid },
+              { label: "20 to 49", colour: shade.dark },
+              { label: "50 or more", colour: shade.darkest },
+            ]}
+          />
+        </Figure>
+      </article>
+
+      <article class="analysis analysis--side analysis--flip glass">
+        <div class="analysis__text">
+          <p class="count label">2 of 5</p>
+          <h3 class="headline-sm">Where is need high and our presence low?</h3>
+          <dl>
+            <dt>You give</dt>
+            <dd>Home postcodes, or a count of people for each local authority.</dd>
+            <dt>You get</dt>
+            <dd>
+              The people you helped set against the people in need in each place, and a list of the places where need
+              is high and you reach few.
+            </dd>
+          </dl>
+        </div>
+        <Figure
+          id="need-map"
+          caption="People reached for each 100 in need, by local authority. Real boroughs and real need figures; the counts are invented."
+          notes="Local authorities with a count that can be shown are in three equal groups. The lowest band holds places with nobody and places with a hidden count. With fewer places than groups, the lowest place is in the lowest group and the highest in the highest."
+          sources="Sources: RM024 - Economic activity status by sex by age (NM_2124_1), Office for National Statistics, through Nomis; TS008 - Sex (NM_2028_1), Office for National Statistics, through Nomis. Boundaries: Office for National Statistics, Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2023."
+        >
+          <AnnotatedPicture
+            src={needMap}
+            alt="Map of six south-east London boroughs, shaded by people an invented charity reached for each 100 in need. Lewisham is shaded as higher reach and Greenwich as lower reach. Lambeth, Southwark, Bexley and Bromley have nobody or a hidden count."
+            widths={mapWidths}
+            sizes={mapSizes}
+          />
+          <Legend
+            title="People reached for each 100 in need"
+            items={[
+              { label: "None, or count hidden", colour: shadeOfThree.none },
+              { label: "Lower reach", colour: shadeOfThree.lower },
+              { label: "Middle reach", colour: shadeOfThree.middle },
+              { label: "Higher reach", colour: shadeOfThree.higher },
+            ]}
+          />
+        </Figure>
+      </article>
+
+      <article class="analysis analysis--full glass">
+        <div class="analysis__text">
+          <p class="count label">3 of 5</p>
+          <h3 class="headline-sm">Who do we reach less than their share of the people who live here?</h3>
+          <dl class="dl--columns">
+            <div>
+              <dt>You give</dt>
+              <dd>The group each person is in, by ethnic group or by sex, or a count for each group.</dd>
+            </div>
+            <div>
+              <dt>You get</dt>
+              <dd>
+                Each group's share of the people you helped beside its share of residents in the 2021 Census, and which
+                groups you reach less than you would expect.
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <Figure caption="Your people and the residents of your area, by group. Invented figures.">
+          <div class="chart-pad chart-pad--big">
+            <BarChart
+              caption="Your people and the residents of your area, by group"
+              rowHeading="Group"
+              series={groupSeries}
+              rows={groupRows}
+              max={66}
+              ticks={[0, 20, 40, 60]}
+              format="percent"
+            />
+          </div>
+        </Figure>
+      </article>
+
+      <article class="analysis analysis--side glass">
+        <div class="analysis__text">
+          <p class="count label">4 of 5</p>
+          <h3 class="headline-sm">Where is provision thin against need across a region?</h3>
+          <dl>
+            <dt>You give</dt>
+            <dd>Your sites or services, with what each provides, such as sessions a year.</dd>
+            <dt>You get</dt>
+            <dd>
+              What you provide in each local authority set against the people in need there, and the high-need places
+              with the least.
+            </dd>
+          </dl>
+        </div>
+        <Figure
+          tone="plain"
+          caption="Provision for each 1,000 people in need, by local authority. Made-up places with invented shapes; the figures are invented."
+          notes="Local authorities where you provide are in three equal groups. The lowest band holds places where you provide nothing."
+          sources="Sources: TS008 - Sex (NM_2028_1); Postcode to OA (2021) to LSOA to MSOA to LAD Best Fit Lookup in the UK. Invented places for demonstration. This is not a real map."
+        >
+          <div class="narrow-picture">
+            <AnnotatedPicture
+              src={provisionMap}
+              alt="Map of ten made-up local authorities with invented shapes, shaded by what an organisation provides for each 1,000 people in need. Three are shaded as lower, middle and higher provision. The other seven have none."
+              widths={[480, 720, 1143]}
+              sizes="(min-width: 40rem) 30rem, 100vw"
+            />
+          </div>
+          <Legend
+            title="Provision for each 1,000 people in need"
+            items={[
+              { label: "None", colour: shadeOfThree.none },
+              { label: "Lower provision", colour: shadeOfThree.lower },
+              { label: "Middle provision", colour: shadeOfThree.middle },
+              { label: "Higher provision", colour: shadeOfThree.higher },
+            ]}
+          />
+        </Figure>
+      </article>
+
+      <article class="analysis analysis--side analysis--flip glass">
+        <div class="analysis__text">
+          <p class="count label">5 of 5</p>
+          <h3 class="headline-sm">How far are people from our nearest site, and where would a new site help most?</h3>
+          <dl>
+            <dt>You give</dt>
+            <dd>Where your sites are. Do not use it for a site whose address is confidential.</dd>
+            <dt>You get</dt>
+            <dd>
+              The straight-line distance from each local authority to your nearest site, the share of people within
+              reach, and the places where the most people are beyond it.
+            </dd>
+          </dl>
+        </div>
+        <Figure caption="People in the places beyond reach of every site. Invented places.">
+          <div class="chart-pad">
+            <BarChart
+              caption="People in the places beyond reach of every site"
+              rowHeading="Place"
+              series={[{ name: "People", colour: 2 }]}
+              rows={distanceRows}
+              max={100000}
+              ticks={[0, 20000, 40000, 60000, 80000]}
+              format="number"
+            />
+          </div>
+        </Figure>
+      </article>
+    </div>
+
+    <p class="where soft">
+      These analyses cover England and Wales. The one about deprivation covers England only, because each nation
+      measures deprivation in its own way.
+    </p>
+  </section>
+
+  <section class="container section" aria-labelledby="ways">
+    <SectionHeading id="ways" title="Three ways to run them" size="md" />
+    <ul class="ways">
+      <li class="way glass">
+        <div class="way__top">
+          <span class="chip chip--2"><Globe size={20} aria-hidden="true" /></span>
+          <StatusPill status="Opening soon" />
+        </div>
+        <h3 class="title-lg">On a web page</h3>
+        <p class="soft">
+          For anyone with a spreadsheet. Choose a file, say which column is which and read the answer. No installation
+          and no account.
+        </p>
+      </li>
+      <li class="way glass">
+        <div class="way__top">
+          <span class="chip chip--1"><Sparkles size={20} aria-hidden="true" /></span>
+          <StatusPill status="Early version" />
+        </div>
+        <h3 class="title-lg">In your AI assistant</h3>
+        <p class="soft">
+          A first skill can be installed today. The connector that hands your assistant the figures opens with the page.
+          The assistant is given totals only, never your rows.
+        </p>
+        {/* The skills page is held back, so until it is built the link goes to the code. */}
+        <a class="arrow-link" href={skills.built ? skills.href : outside.plugins.code}>
+          {skills.built ? "About the skills" : "See the skills on GitHub"}
+          <ArrowRight size={18} aria-hidden="true" />
+        </a>
+      </li>
+      <li class="way glass">
+        <div class="way__top">
+          <span class="chip chip--3"><SquareTerminal size={20} aria-hidden="true" /></span>
+          <StatusPill status="For people who code" />
+        </div>
+        <h3 class="title-lg">On your own computer</h3>
+        <p class="soft">
+          The same analyses are in the open source package and its command line. Your spreadsheet stays on your
+          computer.
+        </p>
+        <a class="arrow-link" href={ukOpenData.href}>
+          About the UK open data package
+          <ArrowRight size={18} aria-hidden="true" />
+        </a>
+      </li>
+    </ul>
+
+    <p class="where soft">
+      These analyses follow work first done by <a href={outside.dataKindUk}>DataKind UK</a> volunteers with charities.
+    </p>
+  </section>
+
+  <section class="container section" aria-labelledby="closing">
+    <div class="closing glass">
+      <h2 id="closing" class="headline-md">Want to use it when it opens?</h2>
+      <p class="body-lg soft">Tell us the question you cannot answer with your data today.</p>
+      <Button href={address.contact}>Get in touch</Button>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Opening */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: var(--space-10);
+    text-align: center;
+  }
+
+  .path {
+    margin-bottom: var(--space-4);
+    color: var(--color-ink-soft);
+  }
+
+  .path ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+
+  .path li {
+    display: flex;
+    align-items: center;
+  }
+
+  .path li + li::before {
+    content: "›";
+    margin-right: var(--space-2);
+  }
+
+  .path a {
+    display: inline-block;
+    padding-block: 0.375rem;
+    color: inherit;
+  }
+
+  .path a:hover {
+    color: var(--color-link);
+  }
+
+  .hero h1 {
+    margin-top: var(--space-5);
+  }
+
+  .hero__line {
+    margin-top: var(--space-3);
+    font-family: var(--font-heading);
+    max-width: 52rem;
+  }
+
+  .hero__lead {
+    max-width: var(--width-text);
+    margin-top: var(--space-6);
+  }
+
+  .hero__who {
+    margin-top: var(--space-5);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+
+  /* The three layered cards: you give a spreadsheet, you get a map and a chart */
+  .stack {
+    width: 100%;
+    max-width: 62rem;
+    margin-top: var(--space-12);
+  }
+
+  .stack__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0 var(--space-3);
+  }
+
+  .card {
+    padding: var(--space-4);
+    border: 1px solid var(--color-line-soft);
+    border-radius: var(--radius-lg);
+    background: var(--glass-strong);
+    box-shadow: var(--shadow-card);
+    text-align: left;
+  }
+
+  .card__label {
+    margin-bottom: var(--space-3);
+    color: var(--color-ink-soft);
+  }
+
+  .card--map {
+    position: relative;
+    z-index: 2;
+    grid-column: 1 / -1;
+    order: -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 26rem;
+    box-shadow: var(--shadow-card-raised);
+  }
+
+  .card--map :global(img) {
+    width: 100%;
+    border: 1px solid color-mix(in srgb, var(--color-line) 55%, transparent);
+    border-radius: var(--radius-md);
+  }
+
+  .card--give,
+  .card--chart {
+    margin-top: -1.25rem;
+    padding-top: var(--space-8);
+  }
+
+  .card--give {
+    transform: rotate(-2deg);
+  }
+
+  .card--chart {
+    transform: rotate(2deg);
+  }
+
+  .stack figcaption {
+    max-width: var(--width-text);
+    margin: var(--space-6) auto 0;
+  }
+
+  /* A spreadsheet, drawn. Decoration: no words or numbers. */
+  .sheet {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .sheet span {
+    display: flex;
+    align-items: center;
+    height: 1.75rem;
+    padding-inline: 0.375rem;
+    border-right: 1px solid color-mix(in srgb, var(--color-line) 60%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-line) 60%, transparent);
+  }
+
+  .sheet span::before {
+    content: "";
+    width: 70%;
+    height: 0.375rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-highest);
+  }
+
+  .sheet span:nth-child(3n)::before {
+    width: 45%;
+  }
+
+  .sheet .sheet__head {
+    background: var(--color-surface-low);
+  }
+
+  .sheet .sheet__head::before {
+    background: var(--color-line);
+  }
+
+  .sheet span:nth-child(4n) {
+    border-right: 0;
+  }
+
+  .sheet span:nth-last-child(-n + 4) {
+    border-bottom: 0;
+  }
+
+  /* A small chart, drawn from the same figures as the full chart below. Decoration. */
+  .mini {
+    padding: var(--space-3);
+    border: 1px solid color-mix(in srgb, var(--color-line) 60%, transparent);
+    border-radius: var(--radius-sm);
+    background: var(--color-page);
+  }
+
+  .mini__plot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: var(--space-2);
+    border-left: 1px solid var(--color-line-strong);
+  }
+
+  .mini__plot div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .mini span {
+    height: 0.4375rem;
+    min-width: 0.5rem;
+    border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  }
+
+  .mini--1 {
+    background: var(--chart-1);
+  }
+
+  .mini--2 {
+    background: var(--chart-2);
+  }
+
+  /* Sections */
+  .section {
+    padding-top: var(--space-20);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+  }
+
+  .chip--1 {
+    background: var(--accent-1-chip);
+    color: var(--accent-1-chip-ink);
+  }
+
+  .chip--2 {
+    background: var(--accent-2-chip);
+    color: var(--accent-2-chip-ink);
+  }
+
+  .chip--3 {
+    background: var(--accent-3-chip);
+    color: var(--accent-3-chip-ink);
+  }
+
+  /* What you get */
+  .gets {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gutter);
+    margin-top: var(--space-10);
+  }
+
+  .get {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+
+  .get h3 {
+    margin-top: var(--space-3);
+  }
+
+  /* The five analyses */
+  .analyses {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    margin-top: var(--space-12);
+  }
+
+  .analysis {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+  }
+
+  .analysis__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .analysis__text > * {
+    max-width: 100%; /* so a long word in a heading breaks, not the page */
+  }
+
+  .count {
+    color: var(--color-primary-ink);
+    font-weight: 600;
+  }
+
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  dt {
+    margin-top: var(--space-3);
+    font-size: var(--text-title-md);
+    line-height: var(--leading-title-md);
+    font-weight: 600;
+  }
+
+  dl > dt:first-child,
+  dl > div > dt {
+    margin-top: 0;
+  }
+
+  dd {
+    color: var(--color-ink-soft);
+    max-width: 34rem;
+  }
+
+  .dl--columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4) var(--space-12);
+    width: 100%;
+  }
+
+  .dl--columns > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .chart-pad {
+    padding: var(--space-3) var(--space-2);
+  }
+
+  /* A made-up map does not need to be as large as a real one. */
+  .narrow-picture {
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+
+  .where {
+    max-width: 48rem;
+    margin: var(--space-8) auto 0;
+    text-align: center;
+  }
+
+  /* Three ways to run them */
+  .ways {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gutter);
+    margin-top: var(--space-10);
+  }
+
+  .way {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+
+  .way__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap; /* with very large text the status drops under the icon */
+    gap: var(--space-3);
+    width: 100%;
+    margin-bottom: var(--space-2);
+  }
+
+  .way .arrow-link {
+    margin-top: auto;
+    padding-top: var(--space-3);
+  }
+
+  /* Closing */
+  .closing {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    max-width: 56rem;
+    margin-inline: auto;
+    padding: var(--space-10) var(--space-6);
+    border-radius: var(--radius-xl);
+    text-align: center;
+  }
+
+  .closing :global(.button) {
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 40rem) {
+    .gets {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dl--columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      padding-top: var(--space-12);
+    }
+
+    /* Side by side, with the map card in front and the other two tucked behind it */
+    .stack__cards {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 0;
+    }
+
+    .card {
+      padding: var(--space-6);
+    }
+
+    .card--map {
+      grid-column: auto;
+      order: 0;
+      max-width: none;
+    }
+
+    .card--give,
+    .card--chart {
+      margin-top: 0;
+      margin-bottom: var(--space-4);
+      padding-top: var(--space-6);
+    }
+
+    /* the inner side of each tucked card is hidden, so its drawing keeps clear of it */
+    .card--give {
+      padding-right: var(--space-10);
+      transform: rotate(-3deg) translateX(1.25rem);
+    }
+
+    .card--chart {
+      padding-left: var(--space-10);
+      transform: rotate(3deg) translateX(-1.25rem);
+    }
+
+    .sheet span {
+      height: 2.125rem;
+    }
+
+    .mini__plot {
+      gap: 0.875rem;
+    }
+
+    .mini span {
+      height: 0.5625rem;
+    }
+
+    .section {
+      padding-top: var(--space-28);
+    }
+
+    .analysis {
+      gap: var(--space-8);
+      padding: var(--space-10);
+    }
+
+    .chart-pad--big {
+      padding: var(--space-6) var(--space-8) var(--space-4);
+    }
+
+    .ways {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .closing {
+      padding: var(--space-16) var(--space-10);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .gets {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* Text beside the map. "flip" puts the map on the left; the reading order stays text first. */
+    .analysis--side {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      align-items: start;
+      gap: var(--space-12);
+    }
+
+    .analysis--flip {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    }
+
+    .analysis--flip .analysis__text {
+      order: 2;
+    }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+/*
+  Research. Design: .stitch/designs/pillar-desktop.png (the Pillar design, approved 8 December 2026).
+  The words live here now; .stitch/content/research.md is the record of the draft.
+  This page is about the research only, as Open tools is about the tools only.
+
+  There is one topic so far, and the owner chose to show it as a single card for now
+  (8 December 2026). Where the page differs from the Pillar design: the one card runs the
+  full width, with its drawing beside the words. The design shows four cards, two to a row.
+*/
+import Pillar from "../../layouts/Pillar.astro";
+import Button from "../../components/Button.astro";
+import { address, outside } from "../../data/site";
+
+/* What the card says. The name and the status of the topic come from src/data/site.ts. */
+const words = {
+  "charity-ai-use-cases": {
+    about:
+      "A list of real examples of charities using AI, and what they learned. Each example sets out the problem, what was built, and the risks.",
+    who: "For charity staff who want to see what others have tried.",
+    link: "About the use cases",
+    until: { label: "Read the list on GitHub", href: outside.useCases.list },
+  },
+};
+---
+
+<Pillar
+  group="research"
+  lead="Research where AI meets social problems, shared as we go."
+  note="You do not need to be technical to read it, or to add to it."
+  listTitle="One topic so far"
+  words={words}
+  panelTitle="Add an example"
+>
+  <p slot="panel" class="soft">
+    Know of a charity using AI well, or one that learned a hard lesson? Please add it. You do not need to be technical.
+  </p>
+  <Fragment slot="actions">
+    <Button href={outside.useCases.contributing}>Read how to add an example</Button>
+    <Button href={address.contact} variant="glass">Get in touch</Button>
+  </Fragment>
+</Pillar>

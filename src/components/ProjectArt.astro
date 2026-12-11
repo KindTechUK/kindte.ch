@@ -1,0 +1,40 @@
+---
+/*
+  The picture on a project page until there is a real one: the project's drawing from its
+  Home tile, larger, in a tinted frame. Decoration only, so it has no caption and screen
+  readers pass over it. Swap it for a Figure with a real picture when the owner has one.
+*/
+import TileArt from "./TileArt.astro";
+
+interface Props {
+  /** The project's id in src/data/site.ts. */
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<div class="frame">
+  <TileArt id={id} />
+</div>
+
+<style>
+  /*
+    The frame keeps one shape at every width, and the drawing takes a share of its width.
+    Side by side with the words on a wide screen it is as tall as the picture frame in the
+    Project design. With very large text it stays in shape instead of growing tall and empty.
+  */
+  .frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 3 / 2;
+    padding: var(--space-4);
+    border: 1px solid var(--a-frame-line);
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--a-frame), rgba(255, 255, 255, 0.35));
+    overflow: hidden;
+    --art-width: min(72%, 23rem);
+    --art-height: auto;
+  }
+</style>

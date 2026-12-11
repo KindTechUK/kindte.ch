@@ -1,0 +1,249 @@
+---
+/*
+  The floating pill menu at the top of every page.
+  On a phone the links fold behind a "Menu" button. If scripts are off, the
+  links simply show under the name, so the menu always works.
+*/
+import MenuIcon from "@lucide/astro/icons/menu";
+import CloseIcon from "@lucide/astro/icons/x";
+import Wordmark from "./Wordmark.astro";
+import Button from "./Button.astro";
+import { address, menu } from "../data/site";
+
+const path = Astro.url.pathname;
+const isThisPage = (href: string) => path === href;
+const isInSection = (href: string) => path !== href && path.startsWith(href);
+---
+
+<header class="site-header" data-site-header>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href={address.home} aria-label="Kindtech home">
+      <Wordmark height={1.75} />
+    </a>
+
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-links" hidden>
+      <span class="menu-button__open"><MenuIcon size={20} aria-hidden="true" /></span>
+      <span class="menu-button__close"><CloseIcon size={20} aria-hidden="true" /></span>
+      <span>Menu</span>
+    </button>
+
+    <div class="links" id="menu-links">
+      <ul>
+        {
+          menu.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isThisPage(item.href) ? "page" : undefined}
+                class:list={{ "is-section": isInSection(item.href) }}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <Button href={address.contact} shape="pill" class="contact" current={isThisPage(address.contact)}>Contact</Button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  const button = header?.querySelector<HTMLButtonElement>(".menu-button");
+
+  if (header && button) {
+    header.classList.add("has-script");
+    button.hidden = false;
+
+    const setOpen = (open: boolean) => {
+      header.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+    };
+
+    button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
+
+    header.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 1rem;
+    z-index: 50;
+    max-width: var(--width-nav);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.625rem 0.75rem 0.625rem 1.25rem;
+    background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid color-mix(in srgb, var(--color-line) 30%, transparent);
+    border-radius: 1.75rem;
+    box-shadow: var(--shadow-nav);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: none;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    width: 100%;
+    padding-bottom: 0.25rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.25rem;
+    flex: 1;
+  }
+
+  li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-pill);
+    color: var(--color-ink-soft);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  li a:hover {
+    color: var(--color-link);
+  }
+
+  /* Underlined as well as coloured, so the mark does not rest on colour alone (WCAG 1.4.1). */
+  li a[aria-current="page"],
+  li a.is-section {
+    color: var(--color-link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-label);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .menu-button[hidden] {
+    display: none;
+  }
+
+  .menu-button__close,
+  .is-open .menu-button__open {
+    display: none;
+  }
+
+  .is-open .menu-button__close {
+    display: inline-flex;
+  }
+
+  .menu-button__open {
+    display: inline-flex;
+  }
+
+  /* Phone width with scripts on: the links fold away until "Menu" is pressed. */
+  @media (max-width: 47.99rem) {
+    .has-script .links {
+      display: none;
+    }
+
+    .has-script.is-open .links {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0.25rem 0.25rem 0.5rem 0;
+    }
+
+    .has-script.is-open ul {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .has-script.is-open li a {
+      display: flex;
+      padding-inline: 0.25rem;
+    }
+
+    .has-script.is-open :global(.contact) {
+      margin-top: 0.5rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .nav {
+      flex-wrap: nowrap;
+      padding: 0.75rem 1rem 0.75rem 1.5rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .links {
+      width: auto;
+      flex: 1;
+      flex-wrap: nowrap;
+      padding-bottom: 0;
+    }
+
+    ul {
+      justify-content: center;
+      gap: 0 0.5rem;
+    }
+
+    li a {
+      min-height: 2.5rem;
+    }
+
+    .links :global(.contact) {
+      min-height: 2.5rem;
+    }
+
+    .brand {
+      min-height: 2.5rem;
+    }
+
+    .menu-button {
+      display: none;
+    }
+  }
+</style>

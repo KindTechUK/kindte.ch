@@ -1,0 +1,151 @@
+---
+/*
+  Folio. Design: .stitch/designs/project-desktop.png (the Project design, approved
+  8 December 2026). The words live here now; .stitch/content/folio.md is the record of the
+  draft. Every step and claim is from the Folio README and docs as published.
+
+  Where the page differs from the Project design, and why:
+  - The picture is the drawing from the Home tile, as a stand-in, until there is a screenshot.
+  - "Try it" has numbered steps where other project pages have commands: Folio is an app.
+  - "How it keeps a recording private" takes the place of "See it used".
+  - The first button goes to the install guide, not the download, which is a page of nine
+    files on GitHub. The guide says which to pick.
+  The owner agreed to the draft on 8 December 2026 ("okay sounds good").
+*/
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import AudioLines from "@lucide/astro/icons/audio-lines";
+import FileDown from "@lucide/astro/icons/file-down";
+import PencilLine from "@lucide/astro/icons/pencil-line";
+import Users from "@lucide/astro/icons/users";
+import Project from "../../layouts/Project.astro";
+import Button from "../../components/Button.astro";
+import FeatureCards from "../../components/FeatureCards.astro";
+import Panel from "../../components/Panel.astro";
+import ProjectArt from "../../components/ProjectArt.astro";
+import ProjectSection from "../../components/ProjectSection.astro";
+import RowList from "../../components/RowList.astro";
+import { outside } from "../../data/site";
+
+const links = outside.folio;
+
+const does = [
+  {
+    icon: AudioLines,
+    title: "Turns a recording into text",
+    text: "Open an audio file, or record in the app and watch the words appear a few seconds behind the speakers. It works in English.",
+  },
+  {
+    icon: PencilLine,
+    title: "You check the draft",
+    text: "The transcript is a draft made by a machine. Play the recording back with each word lit up as it is spoken, and correct what is wrong.",
+  },
+  {
+    icon: Users,
+    title: "Says who spoke",
+    text: "If you ask it to, Folio labels each speaker. You give the labels their real names.",
+  },
+  {
+    icon: FileDown,
+    title: "Saves it your way",
+    text: "Export to Word, JSON or plain text. Every export says it is a machine draft. One click deletes a transcript and its recording.",
+  },
+];
+
+const privacy = [
+  { name: "No connection", text: "Folio cannot connect to the internet. It works in aeroplane mode." },
+  { name: "Nothing reported", text: "No tracking, no crash reports and no automatic updates." },
+  {
+    name: "Kept on your computer",
+    text: "Recordings and transcripts are saved on your own computer, and nowhere else.",
+  },
+  {
+    name: "Open to check",
+    text: "The docs hold a pack for the person who looks after data protection, with where the data goes and how to test it yourself.",
+  },
+];
+
+/* As in the Folio README, "Try it". */
+const steps = [
+  "Download the installer for your computer.",
+  "From the same page, download the Parakeet model pack, about 480 MB, and unzip it.",
+  "Open Folio, go to Models, and import the unzipped folder.",
+  "Open an audio file and transcribe it.",
+];
+---
+
+<Project
+  id="folio"
+  lead="A transcription app that runs entirely on your own computer. An interview or a meeting becomes text, and the recording never leaves your machine."
+>
+  <p slot="who" class="soft">
+    For anyone who records conversations. There is no account, and no charge by the hour.
+  </p>
+  <Fragment slot="actions">
+    <Button href={links.install}>Read the install guide</Button>
+    <Button href={links.downloads} variant="glass">See the downloads on GitHub</Button>
+  </Fragment>
+  <ProjectArt slot="picture" id="folio" />
+
+  <ProjectSection title="What it does">
+    <FeatureCards items={does} />
+  </ProjectSection>
+
+  <ProjectSection title="How it keeps a recording private">
+    <RowList rows={privacy} />
+    <a class="arrow-link" href={links.privacy}>
+      Read about privacy and security
+      <ArrowRight size={18} aria-hidden="true" />
+    </a>
+  </ProjectSection>
+
+  <ProjectSection title="Try it">
+    <p class="soft">
+      Folio runs on a Mac with Apple Silicon, on Windows and on Linux. There is no version for Intel Macs yet.
+    </p>
+    <RowList numbered={steps} />
+    <p class="soft">
+      The installers are not signed yet, so your computer warns you the first time you open Folio. The install guide
+      says what to do.
+    </p>
+    {/* Both links, so the page that step 1 and step 2 speak of is one press away. */}
+    <div class="links">
+      <a class="arrow-link" href={links.install}>
+        Read the install guide
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+      <a class="arrow-link" href={links.downloads}>
+        See the downloads on GitHub
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+    </div>
+  </ProjectSection>
+
+  <Panel title="Help build it">
+    <p class="soft">
+      Folio is open source, under the Apache-2.0 licence. Tell us what broke or what is missing, or send a fix.
+    </p>
+    <Fragment slot="links">
+      <a class="arrow-link" href={links.contributing}>
+        Read the contributing guide
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+      <a class="arrow-link" href={links.code}>
+        See the code on GitHub
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+    </Fragment>
+  </Panel>
+</Project>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+  }
+
+  .links .arrow-link {
+    max-width: 100%;
+    color: var(--a-link);
+  }
+</style>

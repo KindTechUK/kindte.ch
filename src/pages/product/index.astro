@@ -1,0 +1,56 @@
+---
+/*
+  Product. Design: .stitch/designs/pillar-desktop.png (the Pillar design, approved 8 December 2026).
+  The words live here now; .stitch/content/product.md is the record of the draft.
+  This page is about the products only, as Open tools is about the tools only.
+
+  The owner settled on 8 December 2026: Folio is an "Early version", and so are the plugins.
+  Where the page differs from the Pillar design: three cards go three to a row on a wide
+  screen, so none is left on a row of its own. The design shows four cards, two to a row.
+*/
+import Pillar from "../../layouts/Pillar.astro";
+import Button from "../../components/Button.astro";
+import { address, outside } from "../../data/site";
+
+/* What each card says. The name and the status of each product come from src/data/site.ts. */
+const words = {
+  evidence: {
+    about:
+      "Ready-made analyses that show where you reach people, and where you don’t. You give one a spreadsheet you already have, or a few totals, and it sets them against UK open data.",
+    who: "For anyone with a spreadsheet.",
+    link: "About Kindtech Evidence",
+  },
+  folio: {
+    about:
+      "A transcription app that runs entirely on your own computer. An interview or a meeting becomes text, and the recording never leaves your machine.",
+    who: "For anyone who records conversations.",
+    link: "About Folio",
+    until: { label: "Read the Folio docs", href: outside.folio.docs },
+  },
+  plugins: {
+    about:
+      "Our skills, packaged to add to an assistant in one step. One plugin can be installed today, and its first skill is a draft.",
+    who: "For anyone who uses an AI assistant.",
+    link: "About the plugins",
+    until: { label: "See the plugins on GitHub", href: outside.plugins.code },
+  },
+};
+---
+
+<Pillar
+  group="product"
+  lead="Products that fit how the third sector works."
+  note="No code needed. Two are early versions. One is not open yet."
+  listTitle="Three products so far"
+  words={words}
+  panelTitle="Tell us what you need"
+>
+  <p slot="panel" class="soft">
+    If you work at a charity, tell us the question you cannot answer today, or the task that takes too long. Everything
+    we make is open on GitHub.
+  </p>
+  <Fragment slot="actions">
+    <Button href={address.contact}>Get in touch</Button>
+    <Button href={outside.github} variant="glass">See the code on GitHub</Button>
+  </Fragment>
+</Pillar>

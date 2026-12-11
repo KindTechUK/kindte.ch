@@ -1,0 +1,202 @@
+/*
+  Design tokens for kindte.ch.
+  Source: .stitch/DESIGN.md (Stitch's "Luminous Craft" design system, with
+  Kindtech's own colours from its section 2 and rules from its section 8).
+  Change a value there first, then here.
+*/
+:root {
+  color-scheme: light; /* light only: DESIGN.md rule 1 */
+
+  /* Surfaces */
+  --color-page: #fff8f0;
+  --color-surface: #ffffff;
+  --color-surface-low: #fdf0e3;
+  --color-surface-mid: #fae6d3;
+  --color-surface-high: #f6dcc4;
+  --color-surface-highest: #f1d2b6;
+
+  /* Text */
+  --color-ink: #0b1c30;
+  --color-ink-soft: #52483f;
+
+  /* Lines */
+  --color-line: #e5d3c0;
+  --color-line-strong: #8b7662;
+  --color-line-soft: rgba(229, 211, 192, 0.5);
+  --color-hairline: rgba(60, 30, 0, 0.06);
+
+  /* Forms: an error is shown with an icon and words as well as this colour. 6.5 to 1 on white. */
+  --color-error: #ba1a1a;
+
+  /* Primary: buttons, links, focus */
+  --color-primary: #f97316; /* button fill: the orange of the wordmark's line */
+  --color-primary-hover: #fb8a3a;
+  --color-on-primary: #0b1c30; /* text on a button: the wordmark's navy. White fails on this orange. */
+  --color-link: #b5390b; /* links and the current menu item */
+  --color-primary-ink: #9a3412; /* text on the primary tint */
+  --color-primary-tint: #ffe2d0;
+  --color-primary-tint-strong: #ffc29c;
+  --color-focus: #c2410c;
+
+  /* The few headline words that carry a gradient. Each stop passes 3 to 1 on the page. */
+  --gradient-text: linear-gradient(90deg, #c2410c, #dc4c0a, #e11d48);
+
+  /*
+    Three accents, one for each kind of work: 1 open tools (gold), 2 product (orange), 3 research (rose).
+    tint, tint-strong, mid and solid are fills. deep, chip-ink and link are safe as text.
+  */
+  --accent-1-tint: #fff1c9;
+  --accent-1-tint-strong: #ffdc82;
+  --accent-1-mid: #f6b619;
+  --accent-1-solid: #eaa100;
+  --accent-1-deep: #7a4a00;
+  --accent-1-chip: #ffe9ad;
+  --accent-1-chip-ink: #6b4100;
+  --accent-1-link: #7a4a00;
+  --accent-1-frame: rgba(255, 241, 201, 0.4);
+  --accent-1-frame-line: rgba(255, 220, 130, 0.6);
+  --accent-1-glow: rgba(255, 234, 184, 0.8);
+  --accent-1-glow-soft: rgba(255, 234, 184, 0.65);
+
+  --accent-2-tint: #ffe0cc;
+  --accent-2-tint-strong: #ffbe96;
+  --accent-2-mid: #ff9148;
+  --accent-2-solid: #f97316;
+  --accent-2-deep: #9a3412;
+  --accent-2-chip: #ffe0cc;
+  --accent-2-chip-ink: #7c2d12;
+  --accent-2-link: #9a3412;
+  --accent-2-frame: rgba(255, 224, 204, 0.4);
+  --accent-2-frame-line: rgba(255, 190, 150, 0.6);
+  --accent-2-glow: rgba(255, 217, 194, 0.8);
+  --accent-2-glow-soft: rgba(255, 217, 194, 0.65);
+
+  --accent-3-tint: #ffe1e8;
+  --accent-3-tint-strong: #ffb5c5;
+  --accent-3-mid: #f6708f;
+  --accent-3-solid: #e64570;
+  --accent-3-deep: #9f1239;
+  --accent-3-chip: #ffd9e2;
+  --accent-3-chip-ink: #881337;
+  --accent-3-link: #9f1239;
+  --accent-3-frame: rgba(255, 225, 232, 0.4);
+  --accent-3-frame-line: rgba(255, 181, 197, 0.6);
+  --accent-3-glow: rgba(255, 214, 224, 0.75);
+  --accent-3-glow-soft: rgba(255, 214, 224, 0.6);
+
+  /* Status tags: solid tints, so the text contrast is the same on every background */
+  --pill-live-bg: #dcf2d6; /* "Use it today" */
+  --pill-live-ink: #1f5121;
+  --pill-early-bg: #fff0c2; /* "Early version" */
+  --pill-early-ink: #6b4100;
+  --pill-soon-bg: #ffe3d3; /* "Opening soon" */
+  --pill-soon-ink: #7c2d12;
+  --pill-plain-bg: #f3e8db; /* "For people who code" */
+  --pill-plain-ink: #0b1c30;
+
+  /* Chart series, in a fixed order: 1 "your people", 2 "residents" */
+  --chart-1: #f97316;
+  --chart-2: #335f9f;
+
+  /* The soft washes of colour behind every page */
+  --glow-1: rgba(255, 226, 160, 0.6);
+  --glow-2: rgba(255, 214, 190, 0.75);
+  --glow-3: rgba(255, 206, 219, 0.45);
+  --glow-4: rgba(255, 224, 190, 0.6);
+
+  /* The colour in card and button shadows, as red, green, blue */
+  --shadow-tint: 201, 86, 18;
+
+  /* Type families */
+  --font-heading: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Commands and code: the reader's own fixed-width font, so nothing is downloaded. */
+  --font-code: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /*
+    Type scale. Sizes are in rem so a visitor's own text size setting is kept
+    (16px = 1rem). Nothing is smaller than 14px: DESIGN.md rule 4, so Stitch's
+    label-md, label-sm and body-sm are left out.
+  */
+  --text-display: 4rem; /* 64px */
+  --leading-display: 1.094; /* 70px */
+  --tracking-display: -0.03em;
+
+  --text-display-phone: 2.5rem; /* 40px */
+  --leading-display-phone: 1.15; /* 46px */
+  --tracking-display-phone: -0.025em;
+
+  --text-headline-lg: 3rem; /* 48px */
+  --leading-headline-lg: 1.125; /* 54px */
+  --text-headline-lg-phone: 2rem; /* 32px */
+  --leading-headline-lg-phone: 1.1875; /* 38px */
+
+  --text-headline-md: 2rem; /* 32px */
+  --leading-headline-md: 1.25; /* 40px */
+
+  --text-headline-sm: 1.5rem; /* 24px */
+  --leading-headline-sm: 1.333; /* 32px */
+
+  --text-title-lg: 1.25rem; /* 20px */
+  --leading-title-lg: 1.4; /* 28px */
+
+  --text-title-md: 1rem; /* 16px */
+  --leading-title-md: 1.5;
+
+  --text-body-lg: 1.125rem; /* 18px */
+  --leading-body-lg: 1.556; /* 28px */
+
+  --text-body: 0.9375rem; /* 15px */
+  --leading-body: 1.6; /* 24px */
+
+  --text-label: 0.875rem; /* 14px: the smallest text on the site */
+  --leading-label: 1.43; /* 20px */
+
+  /* Corners */
+  --radius-sm: 0.5rem; /* 8px: small controls */
+  --radius-md: 0.75rem; /* 12px: buttons, picture frames */
+  --radius-lg: 1rem; /* 16px: cards and tiles */
+  --radius-xl: 1.5rem; /* 24px: large panels */
+  --radius-pill: 9999px;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-28: 7rem;
+
+  /* Page width */
+  --width-page: 80rem; /* 1280px */
+  --width-nav: 64rem; /* 1024px */
+  --width-text: 42rem; /* a comfortable line of text */
+  --gutter: 1.5rem;
+  --margin-page: 2rem;
+  --margin-page-phone: 1rem;
+
+  /* Glass and depth */
+  --glass: rgba(255, 255, 255, 0.78);
+  --glass-strong: rgba(255, 255, 255, 0.88);
+  --blur-glass: 16px;
+  --shadow-card: 0 4px 12px -2px rgba(15, 23, 42, 0.04), 0 16px 32px -8px rgba(var(--shadow-tint), 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  --shadow-card-raised: 0 12px 28px -6px rgba(15, 23, 42, 0.06), 0 28px 56px -12px rgba(var(--shadow-tint), 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+  --shadow-button: 0 4px 14px -2px rgba(var(--shadow-tint), 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+  --shadow-button-hover: 0 8px 22px -4px rgba(var(--shadow-tint), 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+  --shadow-nav: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.06);
+
+  /* Focus ring: 3px, visible on every surface */
+  --focus-ring: 3px solid var(--color-focus);
+  --focus-offset: 3px;
+
+  /* Phone width starts below this. Kept here as a note: CSS cannot use it in a media query. */
+  --breakpoint-phone: 48rem; /* 768px */
+}

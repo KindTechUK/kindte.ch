@@ -1,0 +1,44 @@
+---
+/*
+  Wordmark A: the name over the orange line (.stitch/brand/wordmark-a-underline.svg).
+  The letters are outlines, so it looks the same before the fonts load.
+  It is decoration here: the link around it carries the name for screen readers.
+*/
+import raw from "../assets/brand/wordmark.svg?raw";
+
+interface Props {
+  /** Height in rem. */
+  height?: number;
+}
+
+const { height = 1.75 } = Astro.props;
+
+/* Change the opening <svg> tag only: the shapes inside keep their own sizes. */
+const svg = raw
+  .replace(/<svg [^>]*>/, (tag) =>
+    tag
+      .replace(/\s(width|height|role|aria-label)="[^"]*"/g, "")
+      .replace("<svg ", '<svg aria-hidden="true" focusable="false" '),
+  )
+  .replace(/<title>.*?<\/title>/, "");
+---
+
+<span class="wordmark" style={`--wordmark-height: ${height}rem`} set:html={svg} />
+
+<style>
+  .wordmark {
+    display: inline-flex;
+  }
+
+  .wordmark :global(svg) {
+    height: var(--wordmark-height);
+    width: auto;
+  }
+
+  /* The shapes carry their own navy and orange. On a dark high-contrast theme navy cannot be seen. */
+  @media (forced-colors: active) {
+    .wordmark :global(svg *) {
+      fill: CanvasText;
+    }
+  }
+</style>

@@ -1,0 +1,281 @@
+---
+/*
+  About. Design: .stitch/designs/about-desktop.png (the About design, approved 11 December 2026:
+  "About is good"). Words: drafted in .stitch/content/about.md. This page holds them now.
+
+  Where the page differs from the design, on purpose:
+  - The design has no names: its cards read "Name to come" and its story says "two people",
+    because the request to Stitch, an outside service, left the names out. The page has both.
+  - "Focused on the UK" takes the place of the design's "Starting with the UK". The owner,
+    11 December 2026: Kindtech is focused on the UK, with no promise of going wider. Do not
+    write "starting with the UK", or anything else that hints at other countries to come.
+  - "In the open" names no licence. The design says "Everything we make is open source, under
+    the Apache-2.0 licence". The owner, 11 December 2026: "we use a mixture of licenses in our
+    github". A project's own page names its licence; this page speaks for all of them, so it
+    says only that each project names its own (decision 9 in section 6 of .stitch/SITE.md).
+
+  Stand-ins, to be replaced before launch (rule 4 in AGENTS.md): each person's introduction
+  and photo. Each person must agree to appear before the page goes live.
+
+  The five paragraphs under "Why Kindtech exists" are the owner's to rewrite. The owner,
+  11 December 2026: they do not capture "what we are about", and "you can leave this copy to
+  me as I will aim to sharpen it later". Leave them as they are until the owner sends new words.
+*/
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import { address, outside, projects } from "../data/site";
+
+const lead =
+  "Kindtech is a collective. We publish open source tools, build products that fit how the third sector works, and research where AI meets social problems.";
+
+/* The story below says "eight projects". Stop the build when the list of projects no longer agrees. */
+if (projects.length !== 8) {
+  throw new Error(
+    `The About page says Kindtech has grown to eight projects, but src/data/site.ts lists ${projects.length}. Change the sentence in src/pages/about.astro, then this check.`,
+  );
+}
+
+const ways = [
+  {
+    title: "In the open",
+    text: "We publish our work as open source, and each project says which licence it uses. Anyone can read it, check it and build on it.",
+  },
+  {
+    title: "Focused on the UK",
+    text: "Our data and our examples are about the UK: its boundaries, its statistics and its charities.",
+  },
+  {
+    title: "With the people who use it",
+    text: "You do not need to write code to help. Charity staff add examples, ask questions and tell us what is missing.",
+  },
+];
+
+/*
+  The people, in the order the owner gave them. Each introduction is a stand-in until the owner
+  supplies the real one, and so is the plain shape where the photo goes. A real photo is an
+  Image with alt text that names the person.
+*/
+const people = [
+  { name: "Yanhong (Billy) Zhao", introduction: "A short introduction to come." },
+  { name: "Luis Chaves Rodriguez", introduction: "A short introduction to come." },
+];
+---
+
+<Base title="About" description={lead}>
+  <section class="container opening">
+    <h1 class="display">About Kindtech</h1>
+    <p class="body-lg soft">{lead}</p>
+  </section>
+
+  <section class="container section">
+    <h2 class="headline-md">Why Kindtech exists</h2>
+    <div class="story">
+      <p class="body-lg soft">
+        Most charities cannot hire a data team. We build the tools a good one would use, keep them open, and make them work with the
+        AI assistants people already have.
+      </p>
+      <p class="body-lg soft">
+        Our aim is simple. A small charity should be able to answer its own questions, with its own data, without handing that data to
+        anyone.
+      </p>
+      <p class="body-lg soft">
+        Kindtech was started by Yanhong (Billy) Zhao and Luis Chaves Rodriguez, who share an interest in AI for social good and in
+        volunteering for charities.
+      </p>
+      <p class="body-lg soft">
+        Kindtech began in 2025 with one Python package of UK open data. Since then it has grown to eight projects: open tools, products
+        and research.
+      </p>
+      <p class="body-lg soft">Some of our analyses follow work first done by DataKind UK volunteers with charities.</p>
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2 class="headline-md">How we work</h2>
+    {/* role="list": Safari stops calling it a list once the bullets are taken off. */}
+    <ul class="ways" role="list">
+      {
+        ways.map(({ title, text }) => (
+          <li class="way glass">
+            <h3 class="headline-sm">{title}</h3>
+            <p class="soft">{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container section">
+    <h2 class="headline-md">The people behind Kindtech</h2>
+    <ul class="people" role="list">
+      {
+        people.map(({ name, introduction }) => (
+          <li class="person glass">
+            <span class="person__photo" aria-hidden="true" />
+            <div class="person__words">
+              <h3 class="headline-sm">{name}</h3>
+              <p class="soft">{introduction}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container section">
+    <div class="closing">
+      <h2 class="headline-md">Work with us</h2>
+      <p class="body-lg soft">Tell us the question you cannot answer today, or the task that takes too long.</p>
+      <div class="closing__actions">
+        <Button href={address.contact}>Get in touch</Button>
+        <a class="closing__link" href={outside.github}>See the code on GitHub</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Opening */
+  .opening {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-top: var(--space-12);
+  }
+
+  .opening p {
+    max-width: var(--width-text);
+  }
+
+  /* Each section: its heading, then what goes under it */
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-20);
+  }
+
+  /* The story is one column, no wider than a comfortable line of text. */
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: var(--width-text);
+  }
+
+  /* How we work: three cards */
+  .ways,
+  .people {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gutter);
+  }
+
+  .way {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+
+  /* The people: a card each, with the photo beside the words */
+  .person {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+
+  /* Where the photo goes. A plain shape with no face, until there is a real photo. */
+  .person__photo {
+    flex: none;
+    width: var(--space-16);
+    height: var(--space-16);
+    border: 1px solid var(--color-line); /* an edge, so the shape is still there in high-contrast mode */
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-mid);
+  }
+
+  .person__words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0; /* a long name wraps before it pushes the card wider */
+  }
+
+  /* The closing panel, as on the pillar pages */
+  .closing {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-8) var(--space-6);
+    border: 1px solid var(--color-line-soft);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(20rem 16rem at 100% 0%, var(--accent-2-glow-soft), transparent 70%),
+      var(--glass);
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    backdrop-filter: blur(var(--blur-glass));
+    box-shadow: var(--shadow-card);
+  }
+
+  .closing p {
+    max-width: var(--width-text);
+  }
+
+  .closing__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-4);
+  }
+
+  /* As tall as the button beside it, so it is as easy to press. */
+  .closing__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  @media (min-width: 48rem) {
+    .opening {
+      padding-top: var(--space-16);
+    }
+
+    .section {
+      padding-top: var(--space-28);
+    }
+
+    .people {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .person {
+      gap: var(--space-6);
+    }
+
+    .person__photo {
+      width: var(--space-20);
+      height: var(--space-20);
+    }
+
+    .closing {
+      padding: var(--space-12);
+    }
+  }
+
+  /* Three cards side by side once each has room for its words. */
+  @media (min-width: 60rem) {
+    .ways {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

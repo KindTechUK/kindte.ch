@@ -1,0 +1,155 @@
+---
+/*
+  UK open data package. Design: .stitch/designs/project-desktop.png (the Project design,
+  approved 8 December 2026). The words live here now; .stitch/content/uk-open-data.md is
+  the record of the draft. Every command, case study and link is from the package's README.
+
+  Where the page differs from the Stitch design, and why:
+  - The picture is the real map already shown on the Evidence page, not Stitch's drawing.
+    It keeps its key, and its sources in text under the caption: the data licences ask for them.
+  - Commands are set in the reader's own fixed-width font. The site downloads no code font.
+  - The draft's "Do not code?" pointer to Kindtech Evidence is left out, as in the design.
+*/
+import { Image } from "astro:assets";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import ChartColumn from "@lucide/astro/icons/chart-column";
+import Database from "@lucide/astro/icons/database";
+import SquareTerminal from "@lucide/astro/icons/square-terminal";
+import Waypoints from "@lucide/astro/icons/waypoints";
+import Project from "../../layouts/Project.astro";
+import Button from "../../components/Button.astro";
+import Commands from "../../components/Commands.astro";
+import FeatureCards from "../../components/FeatureCards.astro";
+import Figure from "../../components/Figure.astro";
+import Legend from "../../components/Legend.astro";
+import Panel from "../../components/Panel.astro";
+import ProjectSection from "../../components/ProjectSection.astro";
+import RowList from "../../components/RowList.astro";
+import { outside } from "../../data/site";
+import reachMap from "../../assets/evidence/deprivation-map.png";
+
+const links = outside.ukOpenData;
+
+/* The shading on the map picture, read from the picture itself. The same key as on the Evidence page. */
+const reachKey = [
+  { label: "fewer than 5", colour: "#f3ece6" },
+  { label: "5 to 9", colour: "#f5b596" },
+  { label: "10 to 19", colour: "#ec8253" },
+  { label: "20 to 49", colour: "#b04418" },
+  { label: "50 or more", colour: "#7f2d0c" },
+];
+
+const contents = [
+  {
+    icon: Database,
+    title: "Public data",
+    text: "Area boundaries, official statistics, postcodes and deprivation indices for all four nations. Every dataset shares one area code, so they join to each other and to your own data.",
+  },
+  {
+    icon: ChartColumn,
+    title: "Ready-made analyses",
+    text: "Five questions a charity asks of its own data, such as “Are we reaching people in the most deprived neighbourhoods?”. Each gives totals, the working, the sources and what a person must check.",
+  },
+  {
+    icon: SquareTerminal,
+    title: "A command line",
+    text: "Run an analysis on a spreadsheet without writing any Python.",
+  },
+  {
+    icon: Waypoints,
+    title: "A connector for AI assistants",
+    text: "The same analyses and data, offered to an assistant such as Claude or ChatGPT. The assistant sees totals, never rows.",
+  },
+];
+
+/* As in the package's README. */
+const commands = [
+  "uv tool install --with pandas uk-open-data",
+  "uk-open-data analysis list",
+  "uk-open-data postcodes download",
+  'uk-open-data analysis run reach-deprivation clients.csv --column postcode="Client postcode"',
+];
+
+const caseStudies = [
+  { name: "Smart Works", text: "Women’s unemployment set against where the service reaches." },
+  { name: "Citizens Advice Lewisham", text: "Deprivation set against who uses the service." },
+  { name: "Sobus", text: "Mental health referrals of ethnic minority residents in Hammersmith and Fulham." },
+  { name: "Starlight", text: "Play in hospitals set against need across health regions." },
+  { name: "Material Focus", text: "Travel time to the nearest recycling point." },
+];
+---
+
+<Project
+  id="uk-open-data"
+  lead="UK public data in one Python package. Load it, join it to your own data, and get figures you can check."
+>
+  <p slot="who" class="soft">For people who code. It is called <code>uk-open-data</code>.</p>
+  <Fragment slot="actions">
+    <Button href={links.docs}>Read the docs</Button>
+    <Button href={links.code} variant="glass">See the code on GitHub</Button>
+  </Fragment>
+  <Figure
+    slot="picture"
+    caption="People reached, by neighbourhood, drawn by this package. Real neighbourhoods of Lewisham and Greenwich; the counts are invented."
+    sources="Sources: English Indices of Deprivation 2025 (File 7), Ministry of Housing, Communities and Local Government. Boundaries: Office for National Statistics, Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2021."
+  >
+    <Image
+      src={reachMap}
+      alt="Map of the neighbourhoods of Lewisham and Greenwich in London, shaded in five bands by how many people an invented charity reached in each, with the boroughs around them in grey and the Thames to the north."
+      widths={[480, 720, 960, 1374]}
+      sizes="(min-width: 64rem) 36rem, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <Legend title="People reached" items={reachKey} />
+  </Figure>
+
+  <ProjectSection title="What is in it">
+    <FeatureCards items={contents} />
+  </ProjectSection>
+
+  <ProjectSection title="Try it" id="try-it">
+    <p class="soft">
+      You need a tool called uv. These lines install the command, list the five analyses and run one on a spreadsheet of
+      your own.
+    </p>
+    <Commands lines={commands} labelledby="try-it" />
+    <p class="soft">
+      Put your own file in place of <code>clients.csv</code>. The third line fetches a table of postcodes once, so they
+      are looked up on your computer and none are sent out.
+    </p>
+    <a class="arrow-link" href={links.guide}>
+      Read the full guide
+      <ArrowRight size={18} aria-hidden="true" />
+    </a>
+  </ProjectSection>
+
+  <ProjectSection title="See it used">
+    <p class="soft">
+      Five worked case studies follow projects that DataKind UK volunteers did with charities. Each runs in the browser
+      with nothing to install.
+    </p>
+    <RowList rows={caseStudies} />
+    <a class="arrow-link" href={links.caseStudies}>
+      Read the case studies
+      <ArrowRight size={18} aria-hidden="true" />
+    </a>
+  </ProjectSection>
+
+  <Panel title="Help build it">
+    <p class="soft">
+      The most useful contributions are a new data source or a worked analysis. Students and researchers are welcome. The
+      licence is Apache-2.0.
+    </p>
+    <Fragment slot="links">
+      <a class="arrow-link" href={links.addDataSource}>
+        How to add a data source
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+      <a class="arrow-link" href={links.addAnalysis}>
+        How to add an analysis
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+    </Fragment>
+  </Panel>
+</Project>

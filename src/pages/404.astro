@@ -1,0 +1,25 @@
+---
+/* Shown for any address that has no page, including pages still to be built. */
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import { address } from "../data/site";
+---
+
+<Base title="Page not found" description="We could not find that page on the Kindtech website.">
+  <section class="container not-found">
+    <h1 class="headline-lg">We could not find that page.</h1>
+    <p class="body-lg soft">It may have moved, or we may not have built it yet.</p>
+    <Button href={address.home} arrow>Go to the home page</Button>
+  </section>
+</Base>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    padding-block: var(--space-20);
+    text-align: center;
+  }
+</style>

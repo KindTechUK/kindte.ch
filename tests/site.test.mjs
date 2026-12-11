@@ -1,0 +1,401 @@
+// Tests of the built site, as a browser gets it. Run with: npm test
+// The expected values below are written out from .stitch/SITE.md, .stitch/DESIGN.md and the
+// page words. They are never worked out by the site's own code.
+import { after, before, describe, test } from "node:test";
+import assert from "node:assert/strict";
+import { AxeBuilder } from "@axe-core/playwright";
+import { isBuilt, openBrowser, openPage, serveSite, widths } from "./support.mjs";
+
+/** Each built page: its address and its main heading. */
+const pages = [
+  { address: "/", heading: "Technology for charities and civil society, built in the open." },
+  { address: "/product/evidence/", heading: "Kindtech Evidence" },
+  { address: "/open-tools/", heading: "Open tools" },
+  { address: "/open-tools/uk-open-data/", heading: "UK open data package" },
+  { address: "/open-tools/analects/", heading: "Analects" },
+  { address: "/open-tools/open-foi/", heading: "open-foi" },
+  { address: "/product/", heading: "Product" },
+  { address: "/product/folio/", heading: "Folio" },
+  { address: "/research/", heading: "Research" },
+  { address: "/research/charity-ai-use-cases/", heading: "Charity AI use cases" },
+  { address: "/about/", heading: "About Kindtech" },
+  { address: "/contact/", heading: "Get in touch" },
+  { address: "/contact/sent/", heading: "Message sent" },
+];
+
+/** Shown for any address with no page. Built, so it follows the page rules too. */
+const notFoundPage = { address: "/404.html", heading: "We could not find that page." };
+
+/**
+ * Pages the site links to that are not built yet. Remove an address when its page is built.
+ * This list must be empty before the new site goes live.
+ */
+const notBuiltYet = [
+  "/privacy/",
+];
+
+const smallestText = 14; // px. DESIGN.md: no text under 14px.
+
+let site;
+let browser;
+
+before(async () => {
+  site = await serveSite();
+  browser = await openBrowser();
+});
+
+after(async () => {
+  await browser?.close();
+  await site?.close();
+});
+
+describe("1. Each page is built at its address", () => {
+  for (const { address, heading } of pages) {
+    test(address, async () => {
+      assert.ok(await isBuilt(address), `no file was built for ${address}`);
+      const response = await fetch(site.origin + address);
+      assert.equal(response.status, 200);
+      const { page, close } = await openPage(browser, site.origin + address, widths.desktop);
+      try {
+        assert.equal((await page.locator("h1").innerText()).replace(/\s+/g, " ").trim(), heading);
+      } finally {
+        await close();
+      }
+    });
+  }
+
+  test("an address with no page shows the not-found page", async () => {
+    const response = await fetch(site.origin + "/no-such-page/");
+    assert.equal(response.status, 404);
+    assert.match(await response.text(), /We could not find that page\./);
+  });
+});
+
+describe("2. Every link and picture inside the site leads to a built file", () => {
+  for (const { address } of [...pages, notFoundPage]) {
+    test(address, async () => {
+      const { page, close } = await openPage(browser, site.origin + address, widths.desktop);
+      try {
+        const found = await page.evaluate(() => {
+          const urls = [];
+          const add = (kind, value) => value && urls.push({ kind, value });
+          document.querySelectorAll("a[href]").forEach((a) => add("link", a.getAttribute("href")));
+          document.querySelectorAll("link[href]").forEach((l) => add("file", l.getAttribute("href")));
+          document.querySelectorAll("script[src]").forEach((s) => add("file", s.getAttribute("src")));
+          document.querySelectorAll("img[src]").forEach((i) => add("picture", i.getAttribute("src")));
+          document.querySelectorAll("img[srcset], source[srcset]").forEach((i) =>
+            i
+              .getAttribute("srcset")
+              .split(",")
+              .forEach((part) => add("picture", part.trim().split(/\s+/)[0])),
+          );
+          const ids = [...document.querySelectorAll("[id]")].map((element) => element.id);
+          return { urls, ids };
+        });
+
+        const problems = [];
+        for (const { kind, value } of found.urls) {
+          const url = new URL(value, site.origin + address);
+          if (url.origin !== site.origin) continue; // another site: not checked here
+          if (kind === "link" && url.pathname === new URL(site.origin + address).pathname && url.hash) {
+            if (!found.ids.includes(url.hash.slice(1))) problems.push(`${value}: nothing on the page has that id`);
+            continue;
+          }
+          if (kind !== "file" && notBuiltYet.includes(url.pathname)) continue;
+          if (!(await isBuilt(url.pathname))) problems.push(`${value}: no built file`);
+        }
+        assert.deepEqual(problems, []);
+      } finally {
+        await close();
+      }
+    });
+  }
+
+  test("the list of pages not built yet holds only pages that are not built", async () => {
+    const built = [];
+    for (const address of notBuiltYet) if (await isBuilt(address)) built.push(address);
+    assert.deepEqual(built, [], "these pages are built now: remove them from notBuiltYet");
+  });
+});
+
+describe("3. Page rules", () => {
+  for (const { address } of [...pages, notFoundPage]) {
+    for (const [name, width] of Object.entries(widths)) {
+      test(`${address} at ${name} width (${width})`, async () => {
+        const { page, close } = await openPage(browser, site.origin + address, width);
+        try {
+          const facts = await page.evaluate((minimum) => {
+            const visible = (element) => {
+              if (element.getClientRects().length === 0) return false;
+              const style = getComputedStyle(element);
+              return style.visibility !== "hidden" && style.display !== "none";
+            };
+            const headings = [...document.querySelectorAll("h1, h2, h3, h4, h5, h6")].map((h) => ({
+              level: Number(h.tagName[1]),
+              text: h.textContent.replace(/\s+/g, " ").trim(),
+            }));
+            const picturesWithoutAlt = [...document.querySelectorAll("img")]
+              .filter((img) => !(img.getAttribute("alt") ?? "").trim())
+              .map((img) => img.getAttribute("src"));
+            const drawingsWithoutName = [...document.querySelectorAll("svg")]
+              .filter((svg) => !svg.closest('[aria-hidden="true"]'))
+              .filter((svg) => !(svg.getAttribute("aria-label") || svg.querySelector("title")))
+              .map((svg) => svg.outerHTML.slice(0, 80));
+            const smallText = [];
+            for (const element of document.querySelectorAll("body *")) {
+              const ownText = [...element.childNodes]
+                .filter((node) => node.nodeType === Node.TEXT_NODE)
+                .map((node) => node.textContent.trim())
+                .join(" ")
+                .trim();
+              if (!ownText || !visible(element)) continue;
+              const size = parseFloat(getComputedStyle(element).fontSize);
+              if (size < minimum) smallText.push(`${size}px: "${ownText.slice(0, 40)}"`);
+            }
+            return {
+              language: document.documentElement.getAttribute("lang"),
+              headings,
+              picturesWithoutAlt,
+              drawingsWithoutName,
+              smallText,
+              pageWidth: document.documentElement.scrollWidth,
+              windowWidth: document.documentElement.clientWidth,
+            };
+          }, smallestText);
+
+          assert.equal(facts.language, "en-GB", "the language is British English");
+
+          const mainHeadings = facts.headings.filter((heading) => heading.level === 1);
+          assert.equal(mainHeadings.length, 1, "one main heading");
+          assert.equal(facts.headings[0].level, 1, "the main heading comes first");
+          const skips = facts.headings
+            .map((heading, index) => ({ heading, before: facts.headings[index - 1] }))
+            .filter(({ heading, before }) => before && heading.level > before.level + 1)
+            .map(({ heading, before }) => `h${before.level} "${before.text}" is followed by h${heading.level} "${heading.text}"`);
+          assert.deepEqual(skips, [], "heading levels never skip");
+
+          assert.deepEqual(facts.picturesWithoutAlt, [], "every picture has alt text");
+          assert.deepEqual(facts.drawingsWithoutName, [], "every drawing is named or marked as decoration");
+          assert.deepEqual(facts.smallText, [], `no text is smaller than ${smallestText}px`);
+          assert.ok(facts.pageWidth <= facts.windowWidth, `no sideways scrolling (page ${facts.pageWidth}px, window ${facts.windowWidth}px)`);
+        } finally {
+          await close();
+        }
+      });
+    }
+  }
+});
+
+describe("4. Automated WCAG A and AA checks (axe)", () => {
+  const rules = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+  const failures = (results) =>
+    results.violations.map((violation) => `${violation.id}: ${violation.help} (${violation.nodes.map((node) => node.target.join(" ")).join("; ")})`);
+
+  for (const { address } of [...pages, notFoundPage]) {
+    for (const [name, width] of Object.entries(widths)) {
+      test(`${address} at ${name} width (${width})`, async () => {
+        const { page, close } = await openPage(browser, site.origin + address, width);
+        try {
+          assert.deepEqual(failures(await new AxeBuilder({ page }).withTags(rules).analyze()), []);
+
+          // On a phone the menu folds behind a button: check the page again with the menu open.
+          const menuButton = page.getByRole("button", { name: "Menu" });
+          if (await menuButton.isVisible()) {
+            await menuButton.click();
+            assert.equal(await menuButton.getAttribute("aria-expanded"), "true");
+            assert.deepEqual(failures(await new AxeBuilder({ page }).withTags(rules).analyze()), []);
+          }
+        } finally {
+          await close();
+        }
+      });
+    }
+  }
+});
+
+describe("5. The page holds up under the reader's own settings", () => {
+  const everyPage = [...pages, notFoundPage];
+
+  // WCAG 2.2.2: anything that starts moving by itself stops within five seconds.
+  for (const { address } of everyPage) {
+    test(`${address}: nothing keeps moving for more than five seconds`, async () => {
+      const { page, close } = await openPage(browser, site.origin + address, widths.desktop, {});
+      try {
+        const tooLong = await page.evaluate((limit) =>
+          document
+            .getAnimations()
+            .map((animation) => ({ name: animation.animationName ?? "transition", ends: animation.effect.getComputedTiming().endTime }))
+            .filter(({ ends }) => ends > limit)
+            .map(({ name, ends }) => `${name} runs for ${ends === Infinity ? "ever" : `${ends}ms`}`), 5000);
+        assert.deepEqual(tooLong, []);
+      } finally {
+        await close();
+      }
+    });
+  }
+
+  // WCAG 1.4.4: text can be made twice as large. 16px is the usual size, so 32px is 200%.
+  describe("with the reader's text size at 200%", () => {
+    let bigTextBrowser;
+    before(async () => {
+      bigTextBrowser = await openBrowser({ textSize: 32 });
+    });
+    after(async () => {
+      await bigTextBrowser?.close();
+    });
+
+    // 320 is the narrowest window WCAG asks a page to fit (1.4.10), so large text is checked there too.
+    const bigTextWidths = { ...widths, "small phone": 320 };
+
+    for (const { address } of everyPage) {
+      for (const [name, width] of Object.entries(bigTextWidths)) {
+        test(`${address} at ${name} width (${width}): no sideways scrolling`, async () => {
+          const { page, close } = await openPage(bigTextBrowser, site.origin + address, width);
+          try {
+            const facts = await page.evaluate(() => ({
+              textSize: getComputedStyle(document.documentElement).fontSize,
+              pageWidth: document.documentElement.scrollWidth,
+              windowWidth: document.documentElement.clientWidth,
+            }));
+            assert.equal(facts.textSize, "32px", "the page follows the reader's text size");
+            assert.ok(facts.pageWidth <= facts.windowWidth, `no sideways scrolling (page ${facts.pageWidth}px, window ${facts.windowWidth}px)`);
+          } finally {
+            await close();
+          }
+        });
+      }
+    }
+  });
+
+  // Windows high-contrast mode swaps the page's colours for the reader's own. Most such themes are dark.
+  for (const { address } of everyPage) {
+    test(`${address}: in dark high-contrast mode the Kindtech name is drawn in the text colour`, async () => {
+      const { page, close } = await openPage(browser, site.origin + address, widths.desktop, { forcedColors: "active", colorScheme: "dark" });
+      try {
+        const facts = await page.evaluate(() => ({
+          highContrast: matchMedia("(forced-colors: active)").matches,
+          text: getComputedStyle(document.body).color,
+          name: [...new Set([...document.querySelectorAll("header .brand svg path")].map((shape) => getComputedStyle(shape).fill))],
+        }));
+        assert.ok(facts.highContrast, "the browser is in high-contrast mode");
+        assert.deepEqual(facts.name, [facts.text]);
+      } finally {
+        await close();
+      }
+    });
+  }
+});
+
+// The owner agreed these five checks on 11 December 2026.
+describe("6. The Contact form", () => {
+  const contact = "/contact/";
+  /** Each box a reader can fill in: its label, and whether it must be filled in. */
+  const boxes = [
+    { label: "Your name (needed)", needed: true },
+    { label: "Your email address (needed)", needed: true },
+    { label: "Your organisation (if you have one)", needed: false },
+    { label: "Your message (needed)", needed: true },
+  ];
+  /** The words under a needed box that is left empty. */
+  const errorLines = ["Enter your name.", "Enter an email address, such as name@example.org.", "Enter your message."];
+
+  test("every box has its label, and name, email and message are marked as needed", async () => {
+    const { page, close } = await openPage(browser, site.origin + contact, widths.desktop);
+    try {
+      assert.equal(await page.getByRole("textbox").count(), boxes.length, "the boxes a reader meets");
+      for (const { label, needed } of boxes) {
+        const box = page.getByRole("textbox", { name: label, exact: true });
+        assert.equal(await box.count(), 1, `one box is labelled "${label}"`);
+        assert.equal(await box.evaluate((element) => element.required), needed, `"${label}" needed`);
+      }
+    } finally {
+      await close();
+    }
+  });
+
+  test("pressing Send with the boxes empty shows the three error lines and sends nothing", async () => {
+    const { page, close } = await openPage(browser, site.origin + contact, widths.desktop);
+    try {
+      const sent = [];
+      page.on("request", (request) => request.method() !== "GET" && sent.push(`${request.method()} ${request.url()}`));
+      for (const line of errorLines) assert.equal(await page.getByText(line).isVisible(), false, `"${line}" is hidden at first`);
+
+      await page.getByRole("button", { name: "Send message" }).click();
+
+      for (const line of errorLines) assert.equal(await page.getByText(line).isVisible(), true, `"${line}" is shown`);
+      assert.equal(
+        await page.getByRole("textbox", { name: "Your name (needed)", exact: true }).evaluate((box) => box === document.activeElement),
+        true,
+        "the first box that is wrong is the one the reader lands on",
+      );
+      assert.deepEqual(sent, [], "nothing is sent");
+      assert.equal(new URL(page.url()).pathname, contact, "the reader stays on the page");
+    } finally {
+      await close();
+    }
+  });
+
+  test("the spam trap cannot be reached by keyboard or screen reader", async () => {
+    const { page, close } = await openPage(browser, site.origin + contact, widths.desktop);
+    try {
+      const trap = page.locator('form input[name="_gotcha"]');
+      assert.equal(await trap.count(), 1, "the form has its trap");
+      assert.equal(await trap.inputValue(), "", "the trap starts empty");
+
+      // Screen readers: only what has a role is read out, and the trap has none.
+      assert.equal(await page.getByRole("textbox").count(), boxes.length);
+      assert.equal(await page.getByRole("textbox", { name: "Leave this box empty" }).count(), 0);
+
+      // Keyboard: press Tab through the whole page and note every stop.
+      const stops = [];
+      for (let presses = 0; presses < 60; presses++) {
+        await page.keyboard.press("Tab");
+        const stop = await page.evaluate(() => {
+          const element = document.activeElement;
+          return element === document.body ? null : (element.getAttribute("name") ?? element.textContent.replace(/\s+/g, " ").trim());
+        });
+        if (stop === null) break;
+        stops.push(stop);
+      }
+      assert.ok(stops.includes("fi-text-message"), "Tab does reach the boxes a reader fills in");
+      assert.ok(!stops.includes("_gotcha"), "Tab never stops on the trap");
+    } finally {
+      await close();
+    }
+  });
+
+  test("the form posts to Forminit under the four names Forminit expects", async () => {
+    const { page, close } = await openPage(browser, site.origin + contact, widths.desktop);
+    try {
+      const form = await page.locator("form").evaluate((element) => ({
+        method: element.method,
+        action: element.getAttribute("action"),
+        // What a browser would send: every box with a name, in order.
+        names: [...new FormData(element).keys()],
+      }));
+      assert.equal(form.method, "post");
+      // The id of the owner's Forminit form, given on 11 December 2026.
+      assert.equal(form.action, "https://forminit.com/f/tnol643uucy");
+      // Forminit's own names for a sender's name, email address and organisation, and for a text block.
+      // It turns away a message that carries a name it does not know. "_gotcha" is its spam trap.
+      assert.deepEqual(form.names, ["fi-sender-fullName", "fi-sender-email", "fi-sender-company", "fi-text-message", "_gotcha"]);
+    } finally {
+      await close();
+    }
+  });
+
+  test("the page loads nothing from another site and sets no cookie", async () => {
+    const context = await browser.newContext({ viewport: { width: widths.desktop, height: 900 }, reducedMotion: "reduce" });
+    try {
+      const page = await context.newPage();
+      const fromOtherSites = [];
+      page.on("request", (request) => new URL(request.url()).origin !== site.origin && fromOtherSites.push(request.url()));
+      await page.goto(site.origin + contact, { waitUntil: "networkidle" });
+      await page.evaluate(() => document.fonts.ready);
+      assert.deepEqual(fromOtherSites, []);
+      assert.deepEqual(await context.cookies(), []);
+    } finally {
+      await context.close();
+    }
+  });
+});

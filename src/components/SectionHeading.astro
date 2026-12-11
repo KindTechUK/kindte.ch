@@ -1,0 +1,33 @@
+---
+/* The heading at the top of a section, with an optional lead sentence under it. */
+interface Props {
+  title: string;
+  lead?: string;
+  id?: string;
+  align?: "center" | "start";
+  /** "lg" for the main sections of a page, "md" for sections inside a longer page. */
+  size?: "lg" | "md";
+}
+
+const { title, lead, id, align = "center", size = "lg" } = Astro.props;
+---
+
+<div class:list={["section-heading", `section-heading--${align}`]}>
+  <h2 id={id} class={size === "lg" ? "headline-lg" : "headline-md"}>{title}</h2>
+  {lead && <p class="body-lg soft">{lead}</p>}
+</div>
+
+<style>
+  .section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: var(--width-text);
+  }
+
+  .section-heading--center {
+    margin-inline: auto;
+    text-align: center;
+    align-items: center;
+  }
+</style>

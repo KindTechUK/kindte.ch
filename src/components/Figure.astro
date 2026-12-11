@@ -1,0 +1,70 @@
+---
+/*
+  A picture or chart in a frame, with its caption under it.
+  "notes" say how to read it; "sources" credit the data, as the data licences ask.
+  Rule: the caption says which parts are real and which are invented.
+*/
+interface Props {
+  caption: string;
+  notes?: string;
+  sources?: string;
+  id?: string;
+  /** "plain" for pictures with their own white background. */
+  tone?: "tinted" | "plain";
+}
+
+const { caption, notes, sources, id, tone = "tinted" } = Astro.props;
+---
+
+<figure class="figure" id={id}>
+  <div class:list={["frame", `frame--${tone}`]}>
+    <slot />
+  </div>
+  <figcaption>
+    <p class="caption">{caption}</p>
+    {notes && <p class="small">{notes}</p>}
+    {sources && <p class="small">{sources}</p>}
+  </figcaption>
+</figure>
+
+<style>
+  .figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .frame {
+    padding: var(--space-3);
+    border: 1px solid color-mix(in srgb, var(--color-line) 55%, transparent);
+    border-radius: var(--radius-md);
+  }
+
+  .frame--tinted {
+    background: var(--color-page);
+  }
+
+  .frame--plain {
+    background: var(--color-surface);
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .caption {
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  .small {
+    color: var(--color-ink-soft);
+    font-size: var(--text-label);
+    line-height: 1.5;
+  }
+</style>

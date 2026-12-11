@@ -1,0 +1,96 @@
+---
+/* The frame every page sits in: head, skip link, menu, main, footer. */
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/plus-jakarta-sans/wght.css";
+/* The two font files every page uses, to fetch them early. The same files the two lines above point to. */
+import bodyFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import headingFont from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+interface Props {
+  /** The page's own name. "Kindtech" is added after it, except on the home page. */
+  title: string;
+  /** One or two plain sentences for search results and link previews. */
+  description: string;
+  /** True for a page that search engines should leave out, such as "Message sent". */
+  hidden?: boolean;
+}
+
+const { title, description, hidden = false } = Astro.props;
+const isHome = Astro.url.pathname === "/";
+const fullTitle = isHome ? title : `${title} · Kindtech`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Follow the text size set on the phone or computer. Sizes in this site are in rem, so they all follow. */}
+    <meta name="text-scale" content="scale" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {hidden && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {/* Fetch the fonts while the styles load, so text spends less time in the stand-in font. */}
+    <link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#fff8f0" />
+    <meta name="color-scheme" content="light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kindtech" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the main content</a>
+    <div class="page-glows" aria-hidden="true"></div>
+    <SiteNav />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  /* The soft washes of colour behind the page. Gradients, not blurred shapes, so they are cheap to draw. */
+  .page-glows {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(34rem 34rem at 32% -6%, var(--glow-1), transparent 70%),
+      radial-gradient(30rem 30rem at 86% 26%, var(--glow-2), transparent 70%),
+      radial-gradient(32rem 32rem at -4% 78%, var(--glow-3), transparent 70%),
+      radial-gradient(28rem 28rem at 84% 92%, var(--glow-4), transparent 70%);
+  }
+</style>

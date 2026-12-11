@@ -1,0 +1,45 @@
+---
+/*
+  One section of a project page: a heading, then whatever the page puts under it
+  (a sentence, FeatureCards, Commands, RowList, a link with an arrow).
+  Sits inside the Project layout, which sets the accent colour.
+*/
+interface Props {
+  title: string;
+  /** An id for the heading, when another part names itself by it (Commands does). */
+  id?: string;
+}
+
+const { title, id } = Astro.props;
+---
+
+<section class="container section">
+  <h2 class="headline-md" id={id}>{title}</h2>
+  <slot />
+</section>
+
+<style>
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-top: var(--space-20);
+  }
+
+  .section > :global(p) {
+    max-width: min(var(--width-text), 100%);
+  }
+
+  /* A link is as wide as its words, so the space beside it is not part of the link. */
+  .section > :global(.arrow-link) {
+    align-self: flex-start;
+    max-width: 100%;
+    color: var(--a-link);
+  }
+
+  @media (min-width: 48rem) {
+    .section {
+      padding-top: var(--space-28);
+    }
+  }
+</style>
