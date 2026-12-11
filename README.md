@@ -53,6 +53,8 @@ page, Open tools, the UK open data package, Analects, open-foi, Product,
 Kindtech Evidence, Folio, Research and Charity AI use cases.
 
 - `src/pages/`: one file for each page, holding its words.
+- `src/content/blog/`: the blog's posts, one Markdown file each. They are
+  stand-ins until the first real post.
 - `src/components/` and `src/layouts/`: the parts pages are made of, such as
   the menu, the tiles and the charts.
 - `src/styles/tokens.css`: the colours, type sizes and spacing.

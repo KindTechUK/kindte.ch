@@ -69,6 +69,30 @@ rebuilt from one page into several. Until launch, two sites sit side by side:
 6. The page is done when `npm test` passes, it matches its design side by side
    at 1280 wide, it reads well at 390 wide, and you have tabbed through it.
 
+## Adding a blog post
+
+A post is one Markdown file in `src/content/blog/`. The file's name is the
+post's address: `my-first-post.md` is served at `/blog/my-first-post/`. The
+Blog page, "More posts" and the post's own page are all drawn from that file.
+
+1. At the top of the file give `kind` ("Thinking piece" or "Event recap"),
+   `title`, `summary` (one or two sentences, shown on the post's card), `date`
+   (written as `2026-12-11`) and `author`. The build stops with a plain
+   message when one is missing.
+2. For a photo, put the picture beside the post and give `photo`
+   (`./my-first-post.jpg`) and `photoAlt`, which says what the photo shows.
+   `photoCaption` is the line under it. The photo is cut to three wide by two
+   tall.
+3. Write the post under the details: paragraphs, headings from `##` down,
+   lists, links, quotes and pictures. A quote ends with a line of its own
+   saying who said it. A picture inside the post has alt text.
+4. With the first real post, delete the four `stand-in-*.md` files. Blog then
+   joins the menu and the footer by itself. In `tests/site.test.mjs`, put the
+   real post in `pages` in place of the stand-in, and write "8. The blog" for
+   the real posts, with Blog in the menu after Research.
+5. The post is done when `npm test` passes and you have read it at 1280 and
+   390 wide.
+
 ## Tests
 
 `npm test` builds the site, then checks the built pages as a browser gets
