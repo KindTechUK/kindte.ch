@@ -22,6 +22,7 @@ const pages = [
   { address: "/contact/", heading: "Get in touch" },
   { address: "/contact/sent/", heading: "Message sent" },
   { address: "/blog/", heading: "Blog" },
+  { address: "/blog/stand-in-1/", heading: "Post title to come" },
 ];
 
 /** Shown for any address with no page. Built, so it follows the page rules too. */
@@ -411,6 +412,63 @@ describe("7. Commands on a project page", () => {
       assert.equal(lines[0], 'uv tool install "git+https://github.com/KindTechUK/open-foi"');
     } finally {
       await close();
+    }
+  });
+});
+
+// The owner agreed these three checks on 11 December 2026.
+// Every post is a stand-in until the first real post (.stitch/SITE.md, section 5). When it
+// replaces the stand-ins, the expected values here change with it, and so does the post in `pages`.
+describe("8. The blog", () => {
+  /** The posts, newest first: the files in src/content/blog/. */
+  const posts = ["/blog/stand-in-1/", "/blog/stand-in-2/", "/blog/stand-in-3/", "/blog/stand-in-4/"];
+  /** Where the title of each card in a list of posts leads. */
+  const cardLinks = (within) =>
+    within
+      .getByRole("article")
+      .getByRole("heading")
+      .getByRole("link")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+
+  test("each card on the Blog page opens its post", async () => {
+    const { page, close } = await openPage(browser, site.origin + "/blog/", widths.desktop);
+    try {
+      assert.deepEqual(await cardLinks(page.getByRole("main")), posts);
+    } finally {
+      await close();
+    }
+  });
+
+  test("a post links back to the Blog page, and lists the other posts under \"More posts\"", async () => {
+    const { page, close } = await openPage(browser, site.origin + "/blog/stand-in-1/", widths.desktop);
+    try {
+      const path = await page
+        .getByRole("navigation", { name: "Breadcrumbs" })
+        .getByRole("link")
+        .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+      assert.deepEqual(path, ["/blog/", "/blog/stand-in-1/"]);
+      assert.deepEqual(await cardLinks(page.getByRole("region", { name: "More posts" })), [
+        "/blog/stand-in-2/",
+        "/blog/stand-in-3/",
+        "/blog/stand-in-4/",
+      ]);
+    } finally {
+      await close();
+    }
+  });
+
+  test("while every post is a stand-in, Blog is not in the menu or the footer", async () => {
+    for (const address of ["/", "/blog/", "/blog/stand-in-1/"]) {
+      const { page, close } = await openPage(browser, site.origin + address, widths.desktop);
+      try {
+        const menu = await page.getByRole("navigation", { name: "Main" }).getByRole("listitem").allInnerTexts();
+        assert.deepEqual(menu, ["About", "Open tools", "Product", "Research", "Contact"], `the menu on ${address}`);
+        const footer = await page.getByRole("navigation", { name: "Footer" }).getByRole("link").allInnerTexts();
+        assert.ok(!footer.includes("Blog"), `the footer on ${address} has no Blog link`);
+        assert.ok(footer.includes("Research"), `the footer on ${address} still has its other links`);
+      } finally {
+        await close();
+      }
     }
   });
 });

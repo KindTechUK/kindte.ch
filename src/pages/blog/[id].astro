@@ -1,0 +1,275 @@
+---
+/*
+  One blog post. Design: .stitch/designs/blog-post-desktop.png (the Blog post design, approved
+  11 December 2026: "good to build from"). The rule for the page: "Post page" in section 7 of
+  .stitch/DESIGN.md.
+
+  This file draws a page for every post in src/content/blog/. The post's file gives the words;
+  the address is the file's name. How to add a post: AGENTS.md, "Adding a blog post".
+
+  Stand-ins, to be replaced before launch (rule 4 in AGENTS.md): every post, until the first
+  real one. See src/data/posts.ts.
+
+  Where the page differs from the design, on purpose:
+  - Blog is not in the menu or the footer. It joins both when the first real post exists.
+  - The path, the tag, the line with the date and the author, the caption and the line saying
+    who a quote is from are 14px. The design draws them smaller, under the 14px rule.
+  - The icon in the empty frame is the darker one from the Blog page. The design's is too faint
+    to see (2.5 to 1 against the frame; 3 to 1 is the least).
+*/
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import KindTag from "../../components/KindTag.astro";
+import PhotoFrame from "../../components/PhotoFrame.astro";
+import PostList from "../../components/PostList.astro";
+import { getPosts } from "../../data/posts";
+import type { Post } from "../../data/posts";
+import { address } from "../../data/site";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { id: post.entry.id },
+    /* "More posts": up to three others, newest first. */
+    props: { post, more: posts.filter((other) => other !== post).slice(0, 3) },
+  }));
+}
+
+interface Props {
+  post: Post;
+  more: Post[];
+}
+
+const { post, more } = Astro.props;
+const { Content } = await render(post.entry);
+/* A stand-in shows a plain frame where a photo goes. A real post with no photo has no frame. */
+const framed = post.photo !== undefined || post.standIn;
+---
+
+<Base title={post.title} description={post.summary}>
+  <div class="container">
+    <div class="column">
+      <nav class="path label" aria-label="Breadcrumbs">
+        <ol>
+          <li><a href={address.blog}>Blog</a></li>
+          <li><a href={post.href} aria-current="page">{post.title}</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header class="top">
+          <KindTag kind={post.kind} />
+          <h1 class="headline-lg">{post.title}</h1>
+          <p class="label soft">
+            {post.dateTime ? <time datetime={post.dateTime}>{post.date}</time> : post.date} · {post.author}
+          </p>
+        </header>
+
+        {
+          framed && (
+            <figure class="photo">
+              <PhotoFrame photo={post.photo} sizes="(min-width: 44rem) 42rem, 100vw" first />
+              {post.caption && <figcaption class="label soft">{post.caption}</figcaption>}
+            </figure>
+          )
+        }
+
+        <div class="words">
+          <Content />
+        </div>
+      </article>
+    </div>
+  </div>
+
+  {
+    more.length > 0 && (
+      <section class="container more" aria-labelledby="more-posts">
+        <h2 class="headline-md" id="more-posts">
+          More posts
+        </h2>
+        <PostList posts={more} />
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  /* One column, as wide as a comfortable line of text, in the middle of the page. */
+  .column {
+    max-width: var(--width-text);
+    margin-inline: auto;
+    padding-top: var(--space-10);
+  }
+
+  /* The path: where this page sits. Written as on a project page (src/layouts/Project.astro). */
+  .path ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .path li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  /* The mark between the steps is drawn here, so a screen reader does not read it. */
+  .path li + li::before {
+    content: "›";
+    content: "›" / "";
+    color: var(--color-ink-soft);
+  }
+
+  .path a {
+    padding-block: var(--space-1); /* a target at least 24px tall */
+    color: var(--color-ink-soft);
+    text-decoration: none;
+  }
+
+  .path a:hover {
+    text-decoration: underline;
+  }
+
+  /* On a touch screen each step is at least 44px tall, for a finger. */
+  @media (pointer: coarse) {
+    .path a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      min-inline-size: 2.75rem;
+    }
+  }
+
+  /* The page you are on: darker and heavier, so it is not told apart by colour alone. */
+  .path a[aria-current="page"] {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  /* High-contrast mode gives both steps one colour, so the page you are on is underlined as well. */
+  @media (forced-colors: active) {
+    .path a[aria-current="page"] {
+      text-decoration: underline;
+    }
+  }
+
+  /* The top of the post: its kind, its title, then when it was written and by whom. */
+  .top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .photo {
+    margin-top: var(--space-8);
+  }
+
+  .photo figcaption {
+    margin-top: var(--space-3);
+  }
+
+  /*
+    The post's own words. They come from the post's Markdown file, so the rules name the plain
+    elements Markdown makes: paragraphs, headings, lists, links, quotes and pictures.
+  */
+  .words {
+    margin-top: var(--space-10);
+  }
+
+  .words > :global(* + *) {
+    margin-top: var(--space-6);
+  }
+
+  /* The first paragraph says what the post is about. It is one size larger. */
+  .words > :global(p:first-child) {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+  }
+
+  .words :global(h2) {
+    margin-top: var(--space-12);
+    font-size: var(--text-headline-sm);
+    line-height: var(--leading-headline-sm);
+    letter-spacing: -0.015em;
+    font-weight: 600;
+  }
+
+  .words :global(h3) {
+    margin-top: var(--space-10);
+    font-size: var(--text-title-lg);
+    line-height: var(--leading-title-lg);
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+
+  .words :global(h2 + *),
+  .words :global(h3 + *) {
+    margin-top: var(--space-4);
+  }
+
+  /* Lists keep their bullets and numbers here. The rest of the site takes them off. */
+  .words :global(ul),
+  .words :global(ol) {
+    padding-inline-start: var(--space-6);
+  }
+
+  .words :global(ul) {
+    list-style: disc;
+  }
+
+  .words :global(ol) {
+    list-style: decimal;
+  }
+
+  .words :global(li + li),
+  .words :global(li > ul),
+  .words :global(li > ol) {
+    margin-top: var(--space-2);
+  }
+
+  /* A quote: a line down its left side. Its last paragraph says who said it, smaller and softer. */
+  .words :global(blockquote) {
+    margin-inline: 0;
+    padding-inline-start: var(--space-5);
+    border-inline-start: 3px solid var(--color-primary);
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+  }
+
+  .words :global(blockquote p + p) {
+    margin-top: var(--space-2);
+  }
+
+  .words :global(blockquote p:last-child:not(:first-child)) {
+    color: var(--color-ink-soft);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+  }
+
+  .words :global(img) {
+    border-radius: var(--radius-md);
+  }
+
+  /* More posts, at the full width of the page. */
+  .more {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-16);
+  }
+
+  @media (min-width: 48rem) {
+    .column {
+      padding-top: var(--space-12);
+    }
+
+    .more {
+      padding-top: var(--space-20);
+    }
+  }
+</style>

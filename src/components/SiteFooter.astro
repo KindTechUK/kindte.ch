@@ -1,6 +1,10 @@
 ---
+/* The foot of every page. Blog joins the links, after Research, once the blog has a real post (src/data/posts.ts). */
 import Wordmark from "./Wordmark.astro";
+import { withBlog } from "../data/posts";
 import { address, footerLinks } from "../data/site";
+
+const links = await withBlog(footerLinks);
 ---
 
 <footer class="site-footer">
@@ -15,7 +19,7 @@ import { address, footerLinks } from "../data/site";
     <nav aria-label="Footer">
       <ul>
         {
-          footerLinks.map((item) => (
+          links.map((item) => (
             <li>
               <a href={item.href}>{item.label}</a>
             </li>
@@ -99,6 +103,11 @@ import { address, footerLinks } from "../data/site";
       align-items: center;
       justify-content: space-between;
       padding-block: var(--space-12);
+    }
+
+    /* The links keep to one row. When room is short, the sentence beside the name wraps instead. */
+    nav {
+      flex-shrink: 0;
     }
   }
 </style>
