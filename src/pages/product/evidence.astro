@@ -5,16 +5,24 @@
   The words live here now; .stitch/content/evidence.md is the record of the draft.
 
   Pictures. Nothing here is invented that was not already invented, and said to be,
-  on today's page.
-  - The three maps are cut from today's pictures in assets/ (the map only), so each
-    title, key, note and list of sources is real text on the page:
-      deprivation-map.png   analysis-deprivation-map.png, the box 33,77 to 1407,1161
-      need-map.png          analysis-need-map.png, 33,77 to 1407,1195
-      need-map-close.png    analysis-need-map.png, 372,150 to 1292,886 (no place name cut in half)
-      provision-map.png     analysis-provision-map.png, 272,155 to 1415,1363 (the shapes, no scale bar)
-  - The two charts are rebuilt as text from the figures printed on today's pictures.
-  - The sources under each picture are the ones printed on today's picture. The data
-    licences ask for them, so they stay.
+  on the live page.
+  - The three maps were drawn again on 15 December 2026 by the uk-open-data package,
+    whose map colours are built from this site's orange and blue. Each was saved from
+    Chrome with light colours and cut to the map only, so each title, key, note and
+    list of sources is real text on the page:
+      deprivation-map.png   reach-deprivation, layer "people", at double size, the box 33,77 to 1407,1161
+      need-map.png          need-reach, layer "reach", at double size, 33,77 to 1407,1195
+      need-map-close.png    the same picture, 372,150 to 1292,886 (no place name cut in half)
+      provision-map.png     provision-gap, layer "provision", at three times, 356,188 to 1804,1720
+                            (the shapes, no scale bar)
+    Every area is in the band it had on the live site's picture: the invented counts
+    were chosen to fall in those bands, and a script compared the two pictures.
+    The invented counts and the commands are kept in .stitch/maps/, with how to
+    draw the maps again.
+  - The two charts are rebuilt as text from the figures printed on the live site's pictures.
+  - The sources under maps 1 and 2 are the ones the package prints on each picture. The
+    data licences ask for them, so they stay. Map 3 is on made-up places, so it keeps the
+    words that say so.
 
   Where the page differs from the Stitch design, and why:
   - The labels on map 1 point at "10 to 19", "fewer than 5" and "20 to 49". Stitch
@@ -54,9 +62,10 @@ const evidence = projectById("evidence");
 const skills = projectById("skills");
 const ukOpenData = projectById("uk-open-data");
 
-/* The shading on today's map pictures, read from the pictures themselves. */
-const shade = { palest: "#f3ece6", light: "#f5b596", mid: "#ec8253", dark: "#b04418", darkest: "#7f2d0c" };
-const shadeOfThree = { none: "#f3ece6", lower: "#f19c75", middle: "#c9521f", higher: "#7f2d0c" };
+/* The shading in the map pictures: the steps of the package's orange that each map uses,
+   checked against the pictures themselves. */
+const shade = { palest: "#fcecdd", light: "#ffb383", mid: "#f97316", dark: "#b13c0f", darkest: "#752b12" };
+const shadeOfThree = { none: "#fcecdd", lower: "#ff934d", middle: "#cc4a0e", higher: "#752b12" };
 
 /* The group chart's figures, as printed on assets/analysis-groups-chart.png. Invented figures. */
 const groupRows = [
@@ -247,7 +256,7 @@ const mapSizes = "(min-width: 64rem) 40rem, (min-width: 48rem) calc(100vw - 10.7
           id="need-map"
           caption="People reached for each 100 in need, by local authority. Real boroughs and real need figures; the counts are invented."
           notes="Local authorities with a count that can be shown are in three equal groups. The lowest band holds places with nobody and places with a hidden count. With fewer places than groups, the lowest place is in the lowest group and the highest in the highest."
-          sources="Sources: RM024 - Economic activity status by sex by age (NM_2124_1), Office for National Statistics, through Nomis; TS008 - Sex (NM_2028_1), Office for National Statistics, through Nomis. Boundaries: Office for National Statistics, Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2023."
+          sources="Sources: RM024 - Economic activity status by sex by age (NM_2124_1), Office for National Statistics, through Nomis; Code History Database, with local authority names and codes, Office for National Statistics, Open Geography Portal; TS008 - Sex (NM_2028_1), Office for National Statistics, through Nomis. Boundaries: Office for National Statistics, Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2025."
         >
           <AnnotatedPicture
             src={needMap}
@@ -316,20 +325,20 @@ const mapSizes = "(min-width: 64rem) 40rem, (min-width: 48rem) calc(100vw - 10.7
         </div>
         <Figure
           tone="plain"
-          caption="Provision for each 1,000 people in need, by local authority. Made-up places with invented shapes; the figures are invented."
+          caption="Provision for each 1,000 residents, by local authority. Made-up places with invented shapes; the figures are invented."
           notes="Local authorities where you provide are in three equal groups. The lowest band holds places where you provide nothing."
           sources="Sources: TS008 - Sex (NM_2028_1); Postcode to OA (2021) to LSOA to MSOA to LAD Best Fit Lookup in the UK. Invented places for demonstration. This is not a real map."
         >
           <div class="narrow-picture">
             <AnnotatedPicture
               src={provisionMap}
-              alt="Map of ten made-up local authorities with invented shapes, shaded by what an organisation provides for each 1,000 people in need. Three are shaded as lower, middle and higher provision. The other seven have none."
+              alt="Map of ten made-up local authorities with invented shapes, shaded by what an organisation provides for each 1,000 residents. Three are shaded as lower, middle and higher provision. The other seven have none."
               widths={[480, 720, 1143]}
               sizes="(min-width: 40rem) 30rem, calc(100vw - 6.75rem)"
             />
           </div>
           <Legend
-            title="Provision for each 1,000 people in need"
+            title="Provision for each 1,000 residents"
             items={[
               { label: "None", colour: shadeOfThree.none },
               { label: "Lower provision", colour: shadeOfThree.lower },

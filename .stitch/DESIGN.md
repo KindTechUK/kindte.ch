@@ -184,7 +184,7 @@ The "Sunrise" palette. A warm cream page (`#fff8f0`) with white raised surfaces 
 - **Warm lines:** `#e5d3c0` for borders and dividers, `#8b7662` where a line must be seen (a chart's axis).
 - **Gradient words:** deep orange to orange to rose (`#c2410c`, `#dc4c0a`, `#e11d48`).
 - **Glows:** soft washes of gold (`#ffe2a0`), peach (`#ffd6be`), rose (`#ffcedb`) and apricot (`#ffe0be`) behind the page.
-- **Charts:** two series, in this order: orange `#f97316`, then blue `#335f9f`. Each bar carries its value as text, because the orange alone is under 3 to 1 on white. The shades inside the map pictures belong to the pictures and are not part of this palette.
+- **Charts:** two series, in this order: orange `#f97316`, then blue `#335f9f`. Each bar carries its value as text, because the orange alone is under 3 to 1 on white. The shades inside the map pictures belong to the pictures and are not part of this palette. They are the map colours of the UK open data package, which are built from the two colours above: `#f97316` is the fifth of its ten oranges and `#335f9f` the eighth of its ten blues. A map of a charity's own work is orange and a map of the place is blue.
 
 Each of the three kinds of work keeps one accent wherever it appears: Open tools gold, Product orange, Research rose.
 
