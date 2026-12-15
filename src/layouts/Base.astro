@@ -52,12 +52,31 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <a class="skip-link" href="#main">Skip to the main content</a>
     <div class="page-glows" aria-hidden="true"></div>
     <SiteNav />
-    <main id="main" tabindex="-1">
+    <main id="main">
       <slot />
     </main>
     <SiteFooter />
   </body>
 </html>
+
+<script>
+  /*
+    The skip link puts the keyboard at the start of the main content. The main content can take
+    the keyboard only for that jump. If it could take it at any time, a click anywhere in the
+    page would send the next press of Tab back to the first link of the content.
+    With scripts off the link still jumps there: the browser carries on from the place it jumped to.
+  */
+  const skipLink = document.querySelector<HTMLAnchorElement>(".skip-link");
+  const mainContent = document.getElementById("main");
+
+  if (skipLink && mainContent) {
+    skipLink.addEventListener("click", () => {
+      mainContent.setAttribute("tabindex", "-1");
+      mainContent.focus();
+      mainContent.addEventListener("blur", () => mainContent.removeAttribute("tabindex"), { once: true });
+    });
+  }
+</script>
 
 <style>
   .skip-link {

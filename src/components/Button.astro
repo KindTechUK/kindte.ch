@@ -122,9 +122,9 @@ const classes = ["button", `button--${variant}`, `button--${size}`, className];
     box-shadow: var(--shadow-card);
   }
 
+  /* The edge warms under the pointer. The words keep their colour: they never get lighter on hover. */
   .button--glass:hover {
     border-color: color-mix(in srgb, var(--color-link) 40%, transparent);
-    color: var(--color-link);
   }
 
   .button:focus-visible {

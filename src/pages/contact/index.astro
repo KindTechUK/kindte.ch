@@ -70,7 +70,11 @@ if (!contactFormAction) {
 
       {!contactFormAction && <p class="not-connected">This form is not connected yet, so it cannot send a message.</p>}
 
-      <Button size="lg">Send message</Button>
+      <div class="send">
+        <Button size="lg">Send message</Button>
+        {/* Empty until the message is on its way. A screen reader reads the words out when they appear. */}
+        <p class="soft" role="status" data-sending></p>
+      </div>
     </form>
 
     <div class="ways">
@@ -93,6 +97,52 @@ if (!contactFormAction) {
     </div>
   </div>
 </Base>
+
+<script>
+  /*
+    One press sends one message. The form is a plain post to the form service, so nothing on
+    this page stops a second press while the first message is on its way: this does.
+    It says "Sending…" in words, not with a spinner, which could turn for more than five seconds.
+  */
+  const form = document.querySelector<HTMLFormElement>("form.form");
+  const button = form?.querySelector<HTMLButtonElement>("button");
+  const status = form?.querySelector<HTMLElement>("[data-sending]");
+
+  if (form && button && status) {
+    let giveUp: number | undefined;
+
+    const ready = () => {
+      window.clearTimeout(giveUp);
+      delete form.dataset.sending;
+      button.removeAttribute("aria-disabled");
+      status.textContent = "";
+    };
+
+    // The browser runs this only once every needed box is filled in.
+    form.addEventListener("submit", (event) => {
+      if (form.dataset.sending) {
+        event.preventDefault();
+        return;
+      }
+      form.dataset.sending = "true";
+      button.setAttribute("aria-disabled", "true");
+      status.textContent = "Sending…";
+      // If the reader stops the page before it leaves, the form must work again.
+      giveUp = window.setTimeout(ready, 10000);
+    });
+
+    // Coming back with the Back button shows the page as it was left: make the form ready again.
+    window.addEventListener("pageshow", ready);
+
+    // In the message box Enter starts a new line. Ctrl+Enter, or Cmd+Enter on a Mac, sends.
+    form.querySelector("textarea")?.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        form.requestSubmit(button);
+      }
+    });
+  }
+</script>
 
 <style>
   .opening {
@@ -123,8 +173,16 @@ if (!contactFormAction) {
     border-radius: var(--radius-lg);
   }
 
-  .form > :global(.button) {
-    align-self: flex-start;
+  /* The button, and beside it the word that says the message is on its way. */
+  .send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .send :global(.button[aria-disabled="true"]) {
+    cursor: progress;
   }
 
   /* Off the page, not "display: none": the programs that send spam fill in a box they can find. */

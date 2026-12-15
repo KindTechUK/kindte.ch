@@ -20,6 +20,7 @@
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import KindTag from "../../components/KindTag.astro";
+import Path from "../../components/Path.astro";
 import PhotoFrame from "../../components/PhotoFrame.astro";
 import PostList from "../../components/PostList.astro";
 import { getPosts } from "../../data/posts";
@@ -49,12 +50,12 @@ const framed = post.photo !== undefined || post.standIn;
 <Base title={post.title} description={post.summary}>
   <div class="container">
     <div class="column">
-      <nav class="path label" aria-label="Breadcrumbs">
-        <ol>
-          <li><a href={address.blog}>Blog</a></li>
-          <li><a href={post.href} aria-current="page">{post.title}</a></li>
-        </ol>
-      </nav>
+      <Path
+        steps={[
+          { label: "Blog", href: address.blog },
+          { label: post.title, href: post.href },
+        ]}
+      />
 
       <article>
         <header class="top">
@@ -94,66 +95,11 @@ const framed = post.photo !== undefined || post.standIn;
 </Base>
 
 <style>
-  /* One column, as wide as a comfortable line of text, in the middle of the page. */
+  /* One column, as wide as a line of small text (about 80 characters), in the middle of the page. */
   .column {
-    max-width: var(--width-text);
+    max-width: var(--width-body);
     margin-inline: auto;
     padding-top: var(--space-10);
-  }
-
-  /* The path: where this page sits. Written as on a project page (src/layouts/Project.astro). */
-  .path ol {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-1) var(--space-2);
-  }
-
-  .path li {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-width: 0;
-  }
-
-  /* The mark between the steps is drawn here, so a screen reader does not read it. */
-  .path li + li::before {
-    content: "›";
-    content: "›" / "";
-    color: var(--color-ink-soft);
-  }
-
-  .path a {
-    padding-block: var(--space-1); /* a target at least 24px tall */
-    color: var(--color-ink-soft);
-    text-decoration: none;
-  }
-
-  .path a:hover {
-    text-decoration: underline;
-  }
-
-  /* On a touch screen each step is at least 44px tall, for a finger. */
-  @media (pointer: coarse) {
-    .path a {
-      display: inline-flex;
-      align-items: center;
-      min-block-size: 2.75rem;
-      min-inline-size: 2.75rem;
-    }
-  }
-
-  /* The page you are on: darker and heavier, so it is not told apart by colour alone. */
-  .path a[aria-current="page"] {
-    color: var(--color-ink);
-    font-weight: 600;
-  }
-
-  /* High-contrast mode gives both steps one colour, so the page you are on is underlined as well. */
-  @media (forced-colors: active) {
-    .path a[aria-current="page"] {
-      text-decoration: underline;
-    }
   }
 
   /* The top of the post: its kind, its title, then when it was written and by whom. */
@@ -236,7 +182,7 @@ const framed = post.photo !== undefined || post.standIn;
   .words :global(blockquote) {
     margin-inline: 0;
     padding-inline-start: var(--space-5);
-    border-inline-start: 3px solid var(--color-primary);
+    border-inline-start: 3px solid var(--color-focus); /* the deep orange: 4.9 to 1 on the page, where a mark needs 3 */
     font-size: var(--text-body-lg);
     line-height: var(--leading-body-lg);
   }

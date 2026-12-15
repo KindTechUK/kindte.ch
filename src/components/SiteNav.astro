@@ -8,6 +8,10 @@
   button; the owner chose a normal link on 11 December 2026 (decision 10 in section 6 of
   .stitch/SITE.md).
   Blog joins the links, after Research, once the blog has a real post (src/data/posts.ts).
+
+  The bar stays at the top of the window only when the window has room for it. With large
+  text, a short window, or scripts off on a phone, it would cover a quarter of the screen or
+  more, so there it scrolls away with the page ("Floating navigation bar" in .stitch/DESIGN.md).
 */
 import MenuIcon from "@lucide/astro/icons/menu";
 import CloseIcon from "@lucide/astro/icons/x";
@@ -17,8 +21,8 @@ import { address, menu } from "../data/site";
 
 const links = await withBlog(menu);
 const path = Astro.url.pathname;
-const isThisPage = (href: string) => path === href;
-const isInSection = (href: string) => path !== href && path.startsWith(href);
+/* "page" for the page the reader is on, "true" for the part of the site that page is in. */
+const current = (href: string) => (path === href ? "page" : path.startsWith(href) ? "true" : undefined);
 ---
 
 <header class="site-header" data-site-header>
@@ -38,11 +42,7 @@ const isInSection = (href: string) => path !== href && path.startsWith(href);
         {
           links.map((item) => (
             <li>
-              <a
-                href={item.href}
-                aria-current={isThisPage(item.href) ? "page" : undefined}
-                class:list={{ "is-section": isInSection(item.href) }}
-              >
+              <a href={item.href} aria-current={current(item.href)}>
                 {item.label}
               </a>
             </li>
@@ -74,12 +74,17 @@ const isInSection = (href: string) => path !== href && path.startsWith(href);
         button.focus();
       }
     });
+
+    // When the keyboard moves on to the page, the open menu closes, so it never sits over what has the keyboard.
+    header.addEventListener("focusout", (event) => {
+      if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget)) setOpen(false);
+    });
   }
 </script>
 
 <style>
   .site-header {
-    position: sticky;
+    position: relative; /* drawn 1rem down the page, where it also sits when it sticks */
     top: 1rem;
     z-index: 50;
     max-width: var(--width-nav);
@@ -94,9 +99,10 @@ const isInSection = (href: string) => path !== href && path.startsWith(href);
     justify-content: space-between;
     gap: 0.5rem 1rem;
     padding: 0.625rem 0.75rem 0.625rem 1.25rem;
-    background: color-mix(in srgb, var(--color-surface) 82%, transparent);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    /* The stronger glass: the words keep 4.5 to 1 when a dark picture scrolls under the bar. */
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    backdrop-filter: blur(var(--blur-glass));
     border: 1px solid color-mix(in srgb, var(--color-line) 30%, transparent);
     border-radius: 1.75rem;
     box-shadow: var(--shadow-nav);
@@ -141,13 +147,16 @@ const isInSection = (href: string) => path !== href && path.startsWith(href);
     transition: color 150ms ease;
   }
 
+  /* Under the pointer the words get stronger, never lighter (rule 12 in section 8 of .stitch/DESIGN.md). */
   li a:hover {
-    color: var(--color-link);
+    color: var(--color-ink);
   }
 
-  /* Underlined as well as coloured, so the mark does not rest on colour alone (WCAG 1.4.1). */
-  li a[aria-current="page"],
-  li a.is-section {
+  /*
+    The page the reader is on, and the part of the site it is in. Underlined as well as
+    coloured, so the mark does not rest on colour alone (WCAG 1.4.1).
+  */
+  li a[aria-current] {
     color: var(--color-link);
     font-weight: 600;
     text-decoration: underline;
@@ -188,8 +197,20 @@ const isInSection = (href: string) => path !== href && path.startsWith(href);
     display: inline-flex;
   }
 
+  /* The bar sticks only in a window with room for it, measured in the reader's own text size. */
+  @media (min-width: 20rem) and (min-height: 35rem) {
+    .site-header {
+      position: sticky;
+    }
+  }
+
   /* Phone width with scripts on: the links fold away until "Menu" is pressed. */
   @media (max-width: 47.99rem) {
+    /* With scripts off the links cannot fold, so the bar is tall. It does not stick. */
+    .site-header:not(.has-script) {
+      position: relative;
+    }
+
     .has-script .links {
       display: none;
     }

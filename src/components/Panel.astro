@@ -40,7 +40,7 @@ const { title } = Astro.props;
   }
 
   .panel > :global(p) {
-    max-width: min(var(--width-text), 100%);
+    max-width: min(var(--width-body), 100%); /* a line of small text: about 80 characters */
   }
 
   .panel__links {

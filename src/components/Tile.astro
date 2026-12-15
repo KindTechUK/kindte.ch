@@ -152,6 +152,7 @@ const Heading = `h${level}`;
   }
 
   .tile__text p {
+    max-width: var(--width-body); /* a line of small text: about 80 characters, in a wide tile too */
     color: var(--color-ink-soft);
   }
 
@@ -178,8 +179,9 @@ const Heading = `h${level}`;
     }
   }
 
+  /* Under the pointer the name is underlined. It keeps its colour: words never get lighter on hover. */
   .tile--linked:hover .tile__text a {
-    color: var(--color-link);
+    text-decoration: underline;
   }
 
   @supports selector(:has(a)) {
@@ -187,7 +189,8 @@ const Heading = `h${level}`;
       outline: none;
     }
 
-    .tile:has(a:focus-visible) {
+    /* Only a tile that is itself the link: a card with a link of its own leaves the ring to that link. */
+    .tile--linked:has(a:focus-visible) {
       outline: var(--focus-ring);
       outline-offset: var(--focus-offset);
     }

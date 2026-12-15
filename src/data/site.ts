@@ -217,7 +217,7 @@ export const projects: Project[] = [
     group: "product",
     name: "Kindtech Evidence",
     status: "Opening soon",
-    sentence: "Ready-made analyses that show where you reach people, and where you don't.",
+    sentence: "Ready-made analyses that show where you reach people, and where you don’t.",
     href: address.evidence,
     built: true,
   },

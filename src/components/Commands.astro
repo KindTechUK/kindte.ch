@@ -1,8 +1,15 @@
 ---
 /*
   Lines to type at a command line, shown exactly as given, in the reader's own fixed-width font.
-  A line wider than the block does not wrap: the block scrolls sideways inside itself, and it
-  can be reached and scrolled with the keyboard. It is named by the heading it sits under.
+  A line wider than the block does not wrap: the lines scroll sideways inside the frame, and
+  they can be reached and scrolled with the keyboard. The block is named by the heading it sits
+  under.
+
+  Where there is more to one side, the lines fade out at that edge, so a cut-off command does
+  not read as a whole one. From the "scrollability affordance hints" guide in Modern Web
+  Guidance: a fade, because the frame is see-through. The fade follows the reader's own
+  scrolling and nothing else, so it stays when the reader has asked for less movement. A browser
+  without scroll-driven animations shows the lines with no fade.
 */
 interface Props {
   /** One command to a line. Copy them from the project's README. */
@@ -14,21 +21,82 @@ interface Props {
 const { lines, labelledby } = Astro.props;
 ---
 
-<pre class="commands" role="region" aria-labelledby={labelledby} tabindex="0"><code set:text={lines.join("\n")} /></pre>
+<div class="commands">
+  <pre translate="no" role="region" aria-labelledby={labelledby} tabindex="0"><code set:text={lines.join("\n")} /></pre>
+</div>
 
 <style>
+  /* The frame. The lines scroll inside it, so its edge and tint stay whole. */
   .commands {
     max-width: 100%;
-    margin: 0;
-    padding: var(--space-6);
-    overflow-x: auto;
     border: 1px solid var(--a-frame-line);
     border-radius: var(--radius-lg);
     background: var(--a-frame);
+  }
+
+  pre {
+    margin: 0;
+    padding: var(--space-6);
+    overflow-x: auto;
+    border-radius: inherit;
     color: var(--color-ink);
     font-size: var(--text-body);
     line-height: 1.75;
     white-space: pre;
     tab-size: 2;
+  }
+
+  /* The focus ring follows the frame's corners. */
+  pre:focus-visible {
+    border-radius: inherit;
+  }
+
+  /* How wide each fade is now. Registered as lengths, so they can grow and shrink smoothly. */
+  @property --fade-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @property --fade-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    pre {
+      --fade-size: var(--space-12);
+      /* Everything shows, less a band at each end. The first layer is not clipped, so the focus ring shows too. */
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+      animation-name: reveal-fade-start, hide-fade-end;
+      /*
+        The scrolling is the clock, so any length of time does. It is written out because the
+        build shortens the "animation" shorthand to 0s, and at 0s the fades do not follow the scrolling.
+      */
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(self inline);
+      /* Each fade changes over the first or last stretch of scrolling. */
+      animation-range:
+        0 var(--fade-size),
+        calc(100% - var(--fade-size)) 100%;
+    }
+  }
+
+  @keyframes reveal-fade-start {
+    to {
+      --fade-start: var(--fade-size);
+    }
+  }
+
+  @keyframes hide-fade-end {
+    from {
+      --fade-end: var(--fade-size);
+    }
   }
 </style>

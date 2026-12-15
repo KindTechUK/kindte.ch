@@ -10,7 +10,8 @@ const { title, items } = Astro.props;
 
 <div class="legend">
   <p class="legend__title">{title}</p>
-  <ul>
+  {/* role="list": Safari stops calling it a list once the bullets are taken off. */}
+  <ul role="list">
     {
       items.map((item) => (
         <li>

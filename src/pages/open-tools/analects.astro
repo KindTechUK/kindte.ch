@@ -39,7 +39,7 @@ const does = [
   {
     icon: Landmark,
     title: "Public sources, read politely",
-    text: "Planning portals and appeals in Scotland, England and Wales. The UK and Scottish parliaments. Companies House. The queue to join Great Britain’s electricity grid. Epoch AI’s list of data centres. Each value is quoted from its source.",
+    text: "Planning portals and appeals in Scotland, England and Wales. The UK and Scottish parliaments. Companies House. The queue to join Great Britain’s electricity grid. Epoch\u00a0AI’s list of data centres. Each value is quoted from its source.",
   },
   {
     icon: Users,
@@ -90,7 +90,7 @@ const examples = [
     slot="picture"
     tone="plain"
     caption="What Analects printed when a figure was not in its source. Real output, from the UK data centres example."
-    notes="Every headline reports a £3.9bn investment in the campus. The developer's own page does not say it, so Analects refuses to record it from that page."
+    notes="Every headline reports a £3.9bn investment in the campus. The developer’s own page does not say it, so Analects refuses to record it from that page."
     sources="Source: the Analects README. The example runs on saved copies of the pages."
   >
     <Transcript
@@ -120,8 +120,8 @@ const examples = [
     </p>
     <Commands lines={commands} labelledby="try-it" />
     <p class="soft">
-      Put your own name in place of <code>{"<your-handle>"}</code>. Then connect your assistant. For Claude Code the
-      line is <code>claude mcp add analects -- analects mcp</code>.
+      Put your own name in place of <code translate="no">{"<your-handle>"}</code>. Then connect your assistant. For Claude Code the
+      line is <code translate="no">claude mcp add analects -- analects mcp</code>.
     </p>
     <a class="arrow-link" href={links.firstRun}>
       Read your first research run

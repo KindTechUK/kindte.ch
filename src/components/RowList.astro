@@ -37,8 +37,13 @@ const { rows, numbered } = Astro.props;
 
 <style>
   .rows {
+    --number-room: calc(var(--space-5) + 1.0625rem); /* where a numbered row's number goes */
     width: 100%;
-    max-width: min(56rem, 100%);
+    /*
+      Both kinds of card are one width: a line of small text (about 80 characters, section 3 of
+      .stitch/DESIGN.md), the room for a number and the space round them.
+    */
+    max-width: min(calc(var(--width-body) + var(--number-room) + var(--space-1) + var(--space-5)), 100%);
     margin: 0;
     border-radius: var(--radius-xl);
   }
@@ -66,8 +71,8 @@ const { rows, numbered } = Astro.props;
     The browser's own numbers, so the list is read out as numbered. A number sits outside its
     line, in the margin left for it here, and the words of a long line stay clear of it.
   */
+  /* The numbers start level with the words of a named row. */
   .rows--numbered {
-    --number-room: calc(var(--space-5) + 1.0625rem); /* the numbers start level with the words of a named row */
     list-style: decimal;
   }
 
@@ -97,8 +102,11 @@ const { rows, numbered } = Astro.props;
       gap: var(--space-4);
     }
 
+    /* A name keeps its own width, up to just under half the row. A longer one wraps. */
     .row dt {
       flex-shrink: 0;
+      max-width: 45%;
+      overflow-wrap: anywhere;
     }
   }
 </style>

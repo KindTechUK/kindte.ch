@@ -26,8 +26,9 @@ const { title, id } = Astro.props;
     padding-top: var(--space-20);
   }
 
+  /* A line of small text: about 80 characters (section 3 of .stitch/DESIGN.md). */
   .section > :global(p) {
-    max-width: min(var(--width-text), 100%);
+    max-width: min(var(--width-body), 100%);
   }
 
   /* A link is as wide as its words, so the space beside it is not part of the link. */

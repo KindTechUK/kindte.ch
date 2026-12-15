@@ -32,6 +32,13 @@ import { address, outside, projects } from "../data/site";
 const lead =
   "Kindtech is a collective. We publish open source tools, build products that fit how the third sector works, and research where AI meets social problems.";
 
+/*
+  For search results and link previews. Home uses the lead above, so About has its own, made of
+  this page's three headings and a sentence of its story.
+*/
+const description =
+  "Why Kindtech exists, how we work and the people behind it. We started Kindtech because we share an interest in AI for social good, and in volunteering for charities.";
+
 /* The story below says "eight projects". Stop the build when the list of projects no longer agrees. */
 if (projects.length !== 8) {
   throw new Error(
@@ -65,7 +72,7 @@ const people = [
 ];
 ---
 
-<Base title="About" description={lead}>
+<Base title="About" description={description}>
   <section class="container opening">
     <h1 class="display">About Kindtech</h1>
     <p class="body-lg soft">{lead}</p>
@@ -90,7 +97,7 @@ const people = [
         Kindtech began in 2025 with one Python package of UK open data. Since then it has grown to eight projects: open tools, products
         and research.
       </p>
-      <p class="body-lg soft">Some of our analyses follow work first done by DataKind UK volunteers with charities.</p>
+      <p class="body-lg soft">Some of our analyses follow work first done by DataKind&nbsp;UK volunteers with charities.</p>
     </div>
   </section>
 

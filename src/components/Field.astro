@@ -59,6 +59,7 @@ const errorId = error ? `${id}-error` : undefined;
         type={type}
         required={needed}
         autocomplete={autocomplete}
+        spellcheck={type === "email" ? "false" : undefined}
         aria-describedby={hintId}
         data-error={errorId}
       />
@@ -141,6 +142,15 @@ const errorId = error ? `${id}-error` : undefined;
 
     // Firefox and Safari call an empty needed box wrong from the start. Say it is not, until the reader has used it.
     boxes.forEach((box) => update(box));
+
+    // Spaces at either end of an answer are taken off when the reader leaves the box. Some keyboards
+    // add one after a word, and without this, spaces alone would pass as a name or a message.
+    document.addEventListener("change", (event) => {
+      const box = event.target;
+      if (!(box instanceof HTMLInputElement || box instanceof HTMLTextAreaElement) || !box.closest(".field")) return;
+      const tidy = box.value.trim();
+      if (tidy !== box.value) box.value = tidy;
+    });
 
     document.addEventListener("blur", (event) => isBox(event.target) && update(event.target, true), true);
     document.addEventListener("input", (event) => isBox(event.target) && update(event.target));

@@ -41,6 +41,7 @@ import BarChart from "../../components/BarChart.astro";
 import Button from "../../components/Button.astro";
 import Figure from "../../components/Figure.astro";
 import Legend from "../../components/Legend.astro";
+import Path from "../../components/Path.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import StatusPill from "../../components/StatusPill.astro";
 import { address, outside, projectById } from "../../data/site";
@@ -79,7 +80,8 @@ const distanceRows = [
 ];
 
 const mapWidths = [480, 720, 960, 1374];
-const mapSizes = "(min-width: 64rem) 40rem, 100vw";
+/* How wide a map is drawn: the window less the page margin, the card's padding and the frame's. */
+const mapSizes = "(min-width: 64rem) 40rem, (min-width: 48rem) calc(100vw - 10.75rem), calc(100vw - 6.75rem)";
 ---
 
 <Base
@@ -87,19 +89,19 @@ const mapSizes = "(min-width: 64rem) 40rem, 100vw";
   description="Kindtech Evidence is a set of ready-made analyses. Give one a spreadsheet you already have, or a few totals, and see which places and groups you reach and which you miss."
 >
   <section class="container hero">
-    <nav aria-label="Breadcrumb" class="path label">
-      <ol>
-        <li><a href={address.product}>Product</a></li>
-        <li aria-current="page">Kindtech Evidence</li>
-      </ol>
-    </nav>
+    <Path
+      steps={[
+        { label: "Product", href: address.product },
+        { label: evidence.name, href: evidence.href },
+      ]}
+    />
     <StatusPill status={evidence.status} />
     <h1 class="display">Kindtech Evidence</h1>
     <p class="hero__line headline-md">
-      See where you reach people, <span class="gradient-text">and where you don't.</span>
+      See where you reach people, <span class="gradient-text">and where you don’t.</span>
     </p>
     <p class="hero__lead body-lg soft">
-      Kindtech Evidence is a set of ready-made analyses. You give one a spreadsheet you already have, or a few totals,
+      Kindtech&nbsp;Evidence is a set of ready-made analyses. You give one a spreadsheet you already have, or a few totals,
       and it sets them against UK open data, so you can see which places and groups you reach and which you miss.
     </p>
     <p class="hero__who label">For anyone with a spreadsheet.</p>
@@ -151,7 +153,7 @@ const mapSizes = "(min-width: 64rem) 40rem, 100vw";
 
   <section class="container section" aria-labelledby="what-you-get">
     <SectionHeading id="what-you-get" title="What you get" size="md" />
-    <ul class="gets">
+    <ul class="gets" role="list">
       <li class="get glass">
         <span class="chip chip--1"><Quote size={20} aria-hidden="true" /></span>
         <h3 class="title-md">Figures you can quote</h3>
@@ -180,7 +182,7 @@ const mapSizes = "(min-width: 64rem) 40rem, 100vw";
       id="analyses"
       title="The five analyses"
       size="md"
-      lead="The first two maps are drawn on real places in south-east London, around Lewisham and Greenwich, with an invented charity's counts. The other three pictures use invented figures and made-up places."
+      lead="The first two maps are drawn on real places in south-east London, around Lewisham and Greenwich, with an invented charity’s counts. The other three pictures use invented figures and made-up places."
     />
 
     <div class="analyses">
@@ -277,7 +279,7 @@ const mapSizes = "(min-width: 64rem) 40rem, 100vw";
             <div>
               <dt>You get</dt>
               <dd>
-                Each group's share of the people you helped beside its share of residents in the 2021 Census, and which
+                Each group’s share of the people you helped beside its share of residents in the 2021&nbsp;Census, and which
                 groups you reach less than you would expect.
               </dd>
             </div>
@@ -323,7 +325,7 @@ const mapSizes = "(min-width: 64rem) 40rem, 100vw";
               src={provisionMap}
               alt="Map of ten made-up local authorities with invented shapes, shaded by what an organisation provides for each 1,000 people in need. Three are shaded as lower, middle and higher provision. The other seven have none."
               widths={[480, 720, 1143]}
-              sizes="(min-width: 40rem) 30rem, 100vw"
+              sizes="(min-width: 40rem) 30rem, calc(100vw - 6.75rem)"
             />
           </div>
           <Legend
@@ -376,7 +378,7 @@ const mapSizes = "(min-width: 64rem) 40rem, 100vw";
 
   <section class="container section" aria-labelledby="ways">
     <SectionHeading id="ways" title="Three ways to run them" size="md" />
-    <ul class="ways">
+    <ul class="ways" role="list">
       <li class="way glass">
         <div class="way__top">
           <span class="chip chip--2"><Globe size={20} aria-hidden="true" /></span>
@@ -422,7 +424,7 @@ const mapSizes = "(min-width: 64rem) 40rem, 100vw";
     </ul>
 
     <p class="where soft">
-      These analyses follow work first done by <a href={outside.dataKindUk}>DataKind UK</a> volunteers with charities.
+      These analyses follow work first done by <a href={outside.dataKindUk}>DataKind&nbsp;UK</a> volunteers with charities.
     </p>
   </section>
 
@@ -443,49 +445,11 @@ const mapSizes = "(min-width: 64rem) 40rem, 100vw";
     align-items: center;
     padding-top: var(--space-10);
     text-align: center;
+    --path-justify: center; /* the path sits in the middle, like the rest (src/components/Path.astro) */
   }
 
-  .path {
+  .hero > :global(.path) {
     margin-bottom: var(--space-4);
-    color: var(--color-ink-soft);
-  }
-
-  .path ol {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2);
-  }
-
-  .path li {
-    display: flex;
-    align-items: center;
-  }
-
-  .path li + li::before {
-    content: "›";
-    margin-right: var(--space-2);
-  }
-
-  .path a {
-    display: inline-block;
-    padding-block: 0.375rem;
-    color: inherit;
-  }
-
-  .path a:hover {
-    color: var(--color-link);
-  }
-
-  /* On a touch screen each step is at least 44px tall, for a finger. */
-  @media (pointer: coarse) {
-    .path a {
-      display: inline-flex;
-      align-items: center;
-      min-block-size: 2.75rem;
-      min-inline-size: 2.75rem;
-    }
   }
 
   .hero h1 {
@@ -575,7 +539,7 @@ const mapSizes = "(min-width: 64rem) 40rem, 100vw";
   }
 
   .stack figcaption {
-    max-width: var(--width-text);
+    max-width: var(--width-body);
     margin: var(--space-6) auto 0;
   }
 
@@ -660,6 +624,17 @@ const mapSizes = "(min-width: 64rem) 40rem, 100vw";
 
   .mini--2 {
     background: var(--chart-2);
+  }
+
+  /*
+    High-contrast mode takes background colours away, and these two drawings are made of nothing
+    else. They keep their own colours, as a picture does and as the bars of the charts do.
+  */
+  @media (forced-colors: active) {
+    .sheet,
+    .mini {
+      forced-color-adjust: none;
+    }
   }
 
   /* Sections */
@@ -791,7 +766,7 @@ const mapSizes = "(min-width: 64rem) 40rem, 100vw";
   }
 
   .where {
-    max-width: 48rem;
+    max-width: var(--width-body);
     margin: var(--space-8) auto 0;
     text-align: center;
   }

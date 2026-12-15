@@ -86,8 +86,9 @@ const Heading = `h${level}`;
     box-shadow: var(--shadow-card-raised);
   }
 
+  /* Under the pointer the title is underlined. It keeps its colour: words never get lighter on hover. */
   .post:hover .title a {
-    color: var(--color-link);
+    text-decoration: underline;
   }
 
   @media (prefers-reduced-motion: no-preference) {

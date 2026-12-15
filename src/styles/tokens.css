@@ -180,7 +180,8 @@
   /* Page width */
   --width-page: 80rem; /* 1280px */
   --width-nav: 64rem; /* 1024px */
-  --width-text: 42rem; /* a comfortable line of text */
+  --width-text: 42rem; /* a comfortable line of lead text (18px) */
+  --width-body: 37.5rem; /* 600px: a line of small text (15px, 16px), about 80 characters */
   --gutter: 1.5rem;
   --margin-page: 2rem;
   --margin-page-phone: 1rem;
@@ -203,4 +204,18 @@
 
   /* Phone width starts below this. Kept here as a note: CSS cannot use it in a media query. */
   --breakpoint-phone: 48rem; /* 768px */
+}
+
+/*
+  More contrast when the reader's device asks for it (rule 13 in section 8 of .stitch/DESIGN.md).
+  The faint edges of cards, panels and boxes take the strong line colour, 4.3 to 1 on white.
+*/
+@media (prefers-contrast: more) {
+  :root {
+    --color-line: var(--color-line-strong);
+    --color-line-soft: var(--color-line-strong);
+    --accent-1-frame-line: var(--color-line-strong);
+    --accent-2-frame-line: var(--color-line-strong);
+    --accent-3-frame-line: var(--color-line-strong);
+  }
 }

@@ -44,7 +44,8 @@ function ready(entry: CollectionEntry<"blog">): Post {
     kind,
     title,
     summary,
-    date: date ? inWords.format(date) : "Date to come",
+    /* Non-breaking spaces, so the date stays on one line (rule 2 in section 8 of .stitch/DESIGN.md). */
+    date: date ? inWords.format(date).replaceAll(" ", "\u00a0") : "Date to come",
     dateTime: date?.toISOString().slice(0, 10),
     author: author ?? "Author to come",
     photo: photo && photoAlt ? { src: photo, alt: photoAlt } : undefined,

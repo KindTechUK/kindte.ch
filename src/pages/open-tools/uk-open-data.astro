@@ -83,7 +83,7 @@ const caseStudies = [
   id="uk-open-data"
   lead="UK public data in one Python package. Load it, join it to your own data, and get figures you can check."
 >
-  <p slot="who" class="soft">For people who code. It is called <code>uk-open-data</code>.</p>
+  <p slot="who" class="soft">For people who code. It is called <code translate="no">uk-open-data</code>.</p>
   <Fragment slot="actions">
     <Button href={links.docs}>Read the docs</Button>
     <Button href={links.code} variant="glass">See the code on GitHub</Button>
@@ -97,7 +97,7 @@ const caseStudies = [
       src={reachMap}
       alt="Map of the neighbourhoods of Lewisham and Greenwich in London, shaded in five bands by how many people an invented charity reached in each, with the boroughs around them in grey and the Thames to the north."
       widths={[480, 720, 960, 1374]}
-      sizes="(min-width: 64rem) 36rem, 100vw"
+      sizes="(min-width: 64rem) 36rem, (min-width: 48rem) calc(100vw - 7.75rem), calc(100vw - 5.75rem)"
       loading="eager"
       fetchpriority="high"
     />
@@ -115,7 +115,7 @@ const caseStudies = [
     </p>
     <Commands lines={commands} labelledby="try-it" />
     <p class="soft">
-      Put your own file in place of <code>clients.csv</code>. The third line fetches a table of postcodes once, so they
+      Put your own file in place of <code translate="no">clients.csv</code>. The third line fetches a table of postcodes once, so they
       are looked up on your computer and none are sent out.
     </p>
     <a class="arrow-link" href={links.guide}>
@@ -126,7 +126,7 @@ const caseStudies = [
 
   <ProjectSection title="See it used">
     <p class="soft">
-      Five worked case studies follow projects that DataKind UK volunteers did with charities. Each runs in the browser
+      Five worked case studies follow projects that DataKind&nbsp;UK volunteers did with charities. Each runs in the browser
       with nothing to install.
     </p>
     <RowList rows={caseStudies} />
