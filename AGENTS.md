@@ -57,8 +57,12 @@ rebuilt from one page into several. Until launch, two sites sit side by side:
    `src/components/`.
 2. Before writing a layout, a menu, a form or a script, read its guide:
    `npx -y modern-web-guidance@latest search "<what it does>"`, then
-   `retrieve "<id>"`. `.stitch/DESIGN.md` wins where a guide differs from it:
-   the site is light only and its colours are fixed.
+   `retrieve "<id>"`. When the page is written, check it against the rules in
+   `AGENTS.md` of the
+   [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines).
+   `.stitch/DESIGN.md` wins where either differs from it: the site is light
+   only and its colours are fixed. Decision 11 in section 6 of
+   `.stitch/SITE.md` lists what the site does its own way.
 3. Take every colour, size and space from `src/styles/tokens.css`. A value
    that is missing goes into `.stitch/DESIGN.md` first, then into the tokens.
 4. Put the page in `src/pages/` at its address from `.stitch/SITE.md`. From
@@ -113,12 +117,17 @@ and adding `reducedMotion` to the same page stops them being replaced.
 
 The site uses Astro 7. Read its current documentation before changing
 `astro.config.mjs` or adding an integration: version 7 differs from older
-versions in ways that are easy to get wrong from memory. Two that have
+versions in ways that are easy to get wrong from memory. Three that have
 already mattered:
 
 - The compiler stops on an unclosed tag. Older versions repaired it quietly.
 - `npm run preview` keeps running in the background when it is not started
   from a terminal. Stop it with `npx astro preview stop`.
+- The build rewrites the `animation` shorthand with a length of `0s`, and at
+  `0s` an animation that follows scrolling (`animation-timeline`) does
+  nothing. Write `animation-name`, `animation-duration: 1ms` and the rest one
+  by one, as `src/components/Commands.astro` does. The dev server leaves the
+  shorthand alone, so check on the built page.
 
 ## Commits and pull requests
 
