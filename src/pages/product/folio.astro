@@ -5,13 +5,23 @@
   draft. Every step and claim is from the Folio README and docs as published.
 
   Where the page differs from the Project design, and why:
-  - The picture is the drawing from the Home tile, as a stand-in, until there is a screenshot.
   - "Try it" has numbered steps where other project pages have commands: Folio is an app.
   - "How it keeps a recording private" takes the place of "See it used".
   - The first button goes to the install guide, not the download, which is a page of nine
     files on GitHub. The guide says which to pick.
   The owner agreed to the draft on 8 December 2026 ("okay sounds good").
+
+  The picture is a screenshot of Folio, taken on a Mac on 17 December 2026 from a build of
+  Folio's newest code (commit 7975cb9 on `main`, newer than release 0.2.1). The transcript in
+  it is Folio's own, with nothing corrected. The conversation is invented: ten short turns
+  about a Saturday session, read aloud by two of the Mac's own voices. Speaker labels are off,
+  as they are when Folio starts. The speech model was Parakeet TDT 0.6b v2 (int8), but not
+  the copy in Folio's model pack: the files' checksums differ from Folio's list, so a word
+  or two may differ from what the download gives. "Product screenshots" in .stitch/SITE.md
+  says how it was taken, and that a retake with the pack's own model is planned. After the
+  retake, or when a release catches up, put the sources line right.
 */
+import { Image } from "astro:assets";
 import ArrowRight from "@lucide/astro/icons/arrow-right";
 import AudioLines from "@lucide/astro/icons/audio-lines";
 import FileDown from "@lucide/astro/icons/file-down";
@@ -20,11 +30,12 @@ import Users from "@lucide/astro/icons/users";
 import Project from "../../layouts/Project.astro";
 import Button from "../../components/Button.astro";
 import FeatureCards from "../../components/FeatureCards.astro";
+import Figure from "../../components/Figure.astro";
 import Panel from "../../components/Panel.astro";
-import ProjectArt from "../../components/ProjectArt.astro";
 import ProjectSection from "../../components/ProjectSection.astro";
 import RowList from "../../components/RowList.astro";
 import { outside } from "../../data/site";
+import transcript from "../../assets/folio/transcript.png";
 
 const links = outside.folio;
 
@@ -84,7 +95,21 @@ const steps = [
     <Button href={links.install}>Read the install guide</Button>
     <Button href={links.downloads} variant="glass">See the downloads on GitHub</Button>
   </Fragment>
-  <ProjectArt slot="picture" id="folio" />
+  <Figure
+    slot="picture"
+    caption="Folio with the transcript it made of a 50-second recording. The transcript is Folio’s own, with nothing corrected. The conversation is invented, and two computer voices read it aloud."
+    notes="One speaker said “Six new.” Folio wrote “6 New,”. That is the kind of slip you check for."
+    sources={"Taken on a Mac on 17\u00a0December\u00a02026, from Folio’s newest code. The code and its speech model are not the exact ones on the downloads page."}
+  >
+    <Image
+      src={transcript}
+      alt="Folio’s window, open on a transcript called Saturday session catch-up. A notice says it is a machine-generated draft to check against the recording. Under it are three paragraphs of a conversation about a busy morning session, with the first word lit up. Along the bottom is a bar for playing the recording."
+      widths={[480, 720, 960, 1440, 2100]}
+      sizes="(min-width: 64rem) 36rem, (min-width: 48rem) calc(100vw - 7.75rem), calc(100vw - 5.75rem)"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </Figure>
 
   <ProjectSection title="What it does">
     <FeatureCards items={does} />
