@@ -2,6 +2,8 @@
 
 Status: first draft by Claude, 10 December 2026. The owner answered two of its gaps on 11 December (who started Kindtech and why, and who the people are), then approved the design the same day: "About is good but don't say things like start from UK since we are focusing on the UK atm with no promise of international expansion". Built that day as `src/pages/about.astro`, which holds the words from now on. This file is the record of the draft.
 
+On 17 December the owner chose to launch as "we", a community, naming no individuals (decision 13 in section 6 of `.stitch/SITE.md`). The section about the people and the sentence that named them came off the page, and the names came out of this record.
+
 The owner chose "I draft, you correct" on 9 December. So this draft marks its own weak points:
 
 - **[check]** means Claude worked the line out from something public, or put the owner's words into a sentence. Say if it is wrong.
@@ -12,12 +14,11 @@ Every other line is taken from words Kindtech has already published.
 Design: About (`.stitch/designs/about-desktop.png`, approved 11 December). The picture still shows "Starting with the UK", "Name to come" and "under the Apache-2.0 licence"; the built page does not.
 Sources: the vision in the owner's words (7 December 2026, in `home.md`), the owner's answer of 11 December (below), the organisation profile as published on 10 December 2026, today's live page (`index.html`), the `uk-open-data` README, and the dates of the first commits in the public repositories.
 
-The owner's answer, 11 December 2026, in the owner's words: "There are two ppl one is me Yanhong(Billy) Zhao and the other is Luis Chaves Rodriguez we started it based on mutual interest in advancing ai for social good space and voluntering for charities".
+The owner's answer, 11 December 2026: two people started Kindtech, whom the owner named, and in the owner's words "we started it based on mutual interest in advancing ai for social good space and voluntering for charities".
 
 Still for the owner to settle:
 - **The story in section 2 ("Why Kindtech exists").** The owner read the first draft on 11 December and said it did not "capture what we are about", and: "you can leave this copy to me as I will aim to sharpen it later". Later that day the owner asked Claude to work on it and answered four questions. The second draft, made from those answers, is on the built page for the owner to correct.
-- **Each person's introduction and photo.** The owner asked on 9 December for a name, a short introduction and a photo for each person, with stand-ins for now. The names are in. The introductions and photos are stand-ins, and must be replaced before launch (rule 4 in `AGENTS.md`).
-- **Each person agrees to appear.** The owner named both people. Luis's own yes is still needed before the page goes live.
+- **The people.** Settled on 17 December: the page names nobody, so no introduction, photo or agreement to appear is needed. Before that, the owner had asked for a name, a short introduction and a photo for each person, with stand-ins for now.
 - **The two lines marked [check] in section 2** (that Kindtech began in 2025 with the UK open data package, and the count of eight projects). Both were in the design the owner approved on 11 December, and the owner changed neither. Claude reads that as agreement; the owner did not speak of them by name.
 - **DataKind UK.** Kindtech's pages already say the analyses follow work first done by DataKind UK volunteers. The draft repeats that line and no more. Say if the link is closer than that.
 - **How Kindtech is paid for.** The owner took "How it is paid for" off the public site, so this page does not mention money.
@@ -47,7 +48,7 @@ Second draft, 11 December 2026, for the owner to correct. The owner said the fir
 3. What to say about AI (two picked of four): "AI for social good. We want AI put to work on social problems, not only on commercial ones." and "Learning in the open. Nobody yet knows what works. We research where AI meets social problems and share what we find, including what failed." Not picked: AI as the way in for staff who do not code; AI with care.
 4. The voice: personal, "told as the two of you speaking".
 
-We are Yanhong (Billy) Zhao and Luis Chaves Rodriguez. We started Kindtech because we share an interest in AI for social good, and in volunteering for charities. **[check]** The owner's words of 11 December, now in the first person. Say if a name should be written another way.
+We started Kindtech because we share an interest in AI for social good, and in volunteering for charities. **[check]** The owner's words of 11 December, now in the first person. Until 17 December a sentence before this one named the two people.
 
 Volunteering, we kept seeing the same problems solved once and then lost. So we set out to build the answers once, in the open, for everyone. **[check]** From answer 2.
 
@@ -82,17 +83,7 @@ You do not need to write code to help. Charity staff add examples, ask questions
 
 ## 4. The people
 
-**Heading:** The people behind Kindtech
-
-A card for each person: a photo, the name, and a short introduction of one or two sentences (what they do at Kindtech, and what they did before). Two cards.
-
-### Yanhong (Billy) Zhao
-- Photo: a stand-in, a plain shape with no face drawn on it. **[from you]**
-- Introduction: "A short introduction to come." **[from you]**
-
-### Luis Chaves Rodriguez
-- Photo: a stand-in, a plain shape with no face drawn on it. **[from you]**
-- Introduction: "A short introduction to come." **[from you]**
+Taken off the page on 17 December. It was headed "The people behind Kindtech", with a card for each of the two people: a photo, the name, and a short introduction of one or two sentences. The photos and introductions were stand-ins to the end.
 
 ## 5. Work with us
 

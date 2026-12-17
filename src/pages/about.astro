@@ -4,8 +4,11 @@
   "About is good"). Words: drafted in .stitch/content/about.md. This page holds them now.
 
   Where the page differs from the design, on purpose:
-  - The design has no names: its cards read "Name to come" and its story says "two people",
-    because the request to Stitch, an outside service, left the names out. The page has both.
+  - The page names nobody and has no section about people. The design has "The people behind
+    Kindtech", with two cards, and a story that starts with "two people". The owner, 17 December
+    2026: "let's launch as a 'we' as a community rather than naming individuals and about
+    focuses on the mission of kindtech". So Kindtech speaks as "we" here. Do not add a name, a
+    photo or a line about one person (decision 13 in section 6 of .stitch/SITE.md).
   - "Focused on the UK" takes the place of the design's "Starting with the UK". The owner,
     11 December 2026: Kindtech is focused on the UK, with no promise of going wider. Do not
     write "starting with the UK", or anything else that hints at other countries to come.
@@ -14,16 +17,14 @@
     github". A project's own page names its licence; this page speaks for all of them, so it
     says only that each project names its own (decision 9 in section 6 of .stitch/SITE.md).
 
-  Stand-ins, to be replaced before launch (rule 4 in AGENTS.md): each person's introduction
-  and photo. Each person must agree to appear before the page goes live.
-
   The story under "Why Kindtech exists" is a second draft, for the owner to correct. The owner
   said the first did not capture "what we are about" (11 December 2026), then answered four
   questions the same day: it was too much about data, AI was missing, it started in the wrong
   place and its tone was flat; Kindtech began because volunteering showed the same problems
   solved once and then lost; AI's part is AI for social good and learning in the open; and the
-  voice is personal, the two of them speaking. The first three paragraphs are made from those
-  answers. The last two are kept from the first draft.
+  voice is personal. The first three paragraphs are made from those answers. The last two are
+  kept from the first draft. On 17 December 2026 the sentence that named the two who began
+  Kindtech came out, and the rest was left as it was.
 */
 import Base from "../layouts/Base.astro";
 import Button from "../components/Button.astro";
@@ -34,10 +35,10 @@ const lead =
 
 /*
   For search results and link previews. Home uses the lead above, so About has its own, made of
-  this page's three headings and a sentence of its story.
+  this page's first two headings and a sentence of its story.
 */
 const description =
-  "Why Kindtech exists, how we work and the people behind it. We started Kindtech because we share an interest in AI for social good, and in volunteering for charities.";
+  "Why Kindtech exists and how we work. We started Kindtech because we share an interest in AI for social good, and in volunteering for charities.";
 
 /* The story below says "eight projects". Stop the build when the list of projects no longer agrees. */
 if (projects.length !== 8) {
@@ -60,16 +61,6 @@ const ways = [
     text: "You do not need to write code to help. Charity staff add examples, ask questions and tell us what is missing.",
   },
 ];
-
-/*
-  The people, in the order the owner gave them. Each introduction is a stand-in until the owner
-  supplies the real one, and so is the plain shape where the photo goes. A real photo is an
-  Image with alt text that names the person.
-*/
-const people = [
-  { name: "Yanhong (Billy) Zhao", introduction: "A short introduction to come." },
-  { name: "Luis Chaves Rodriguez", introduction: "A short introduction to come." },
-];
 ---
 
 <Base title="About" description={description}>
@@ -82,8 +73,7 @@ const people = [
     <h2 class="headline-md">Why Kindtech exists</h2>
     <div class="story">
       <p class="body-lg soft">
-        We are Yanhong (Billy) Zhao and Luis Chaves Rodriguez. We started Kindtech because we share an interest in AI for social good,
-        and in volunteering for charities.
+        We started Kindtech because we share an interest in AI for social good, and in volunteering for charities.
       </p>
       <p class="body-lg soft">
         Volunteering, we kept seeing the same problems solved once and then lost. So we set out to build the answers once, in the open,
@@ -110,23 +100,6 @@ const people = [
           <li class="way glass">
             <h3 class="headline-sm">{title}</h3>
             <p class="soft">{text}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="container section">
-    <h2 class="headline-md">The people behind Kindtech</h2>
-    <ul class="people" role="list">
-      {
-        people.map(({ name, introduction }) => (
-          <li class="person glass">
-            <span class="person__photo" aria-hidden="true" />
-            <div class="person__words">
-              <h3 class="headline-sm">{name}</h3>
-              <p class="soft">{introduction}</p>
-            </div>
           </li>
         ))
       }
@@ -175,8 +148,7 @@ const people = [
   }
 
   /* How we work: three cards */
-  .ways,
-  .people {
+  .ways {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--gutter);
@@ -188,32 +160,6 @@ const people = [
     gap: var(--space-2);
     padding: var(--space-6);
     border-radius: var(--radius-lg);
-  }
-
-  /* The people: a card each, with the photo beside the words */
-  .person {
-    display: flex;
-    align-items: center;
-    gap: var(--space-5);
-    padding: var(--space-6);
-    border-radius: var(--radius-lg);
-  }
-
-  /* Where the photo goes. A plain shape with no face, until there is a real photo. */
-  .person__photo {
-    flex: none;
-    width: var(--space-16);
-    height: var(--space-16);
-    border: 1px solid var(--color-line); /* an edge, so the shape is still there in high-contrast mode */
-    border-radius: var(--radius-pill);
-    background: var(--color-surface-mid);
-  }
-
-  .person__words {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    min-width: 0; /* a long name wraps before it pushes the card wider */
   }
 
   /* The closing panel, as on the pillar pages */
@@ -263,19 +209,6 @@ const people = [
 
     .section {
       padding-top: var(--space-28);
-    }
-
-    .people {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .person {
-      gap: var(--space-6);
-    }
-
-    .person__photo {
-      width: var(--space-20);
-      height: var(--space-20);
     }
 
     .closing {
