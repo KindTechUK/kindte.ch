@@ -1,0 +1,51 @@
+---
+/*
+  Posts as a list of cards: one to a row, then three to a row once each has room for its words.
+  With "wideFirst" the first post, the newest, has a row of its own and shows its photo.
+*/
+import PostCard from "./PostCard.astro";
+import type { Post } from "../data/posts";
+
+interface Props {
+  posts: Post[];
+  wideFirst?: boolean;
+  /** The heading level of each title. The list sits under a heading such as "Latest posts", so 3. */
+  level?: 2 | 3;
+}
+
+const { posts, wideFirst = false, level = 3 } = Astro.props;
+---
+
+{/* role="list": Safari stops calling it a list once the bullets are taken off. */}
+<ul class="posts" role="list">
+  {
+    posts.map((post, place) => {
+      const wide = wideFirst && place === 0;
+      return (
+        <li class={wide ? "wide" : undefined}>
+          <PostCard post={post} wide={wide} level={level} />
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .posts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gutter);
+  }
+
+  /* The wide card reads its own width from here (PostCard.astro). */
+  .wide {
+    grid-column: 1 / -1;
+    container-type: inline-size;
+  }
+
+  @media (min-width: 60rem) {
+    .posts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

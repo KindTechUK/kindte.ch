@@ -1,0 +1,112 @@
+---
+/*
+  A glass card of rows with a line between them. Give it one of:
+    rows      named rows, each a name and a line about it (case studies, examples)
+    numbered  lines that come in order, numbered by the browser (rules, steps)
+*/
+interface Props {
+  rows?: { name: string; text: string }[];
+  numbered?: string[];
+}
+
+const { rows, numbered } = Astro.props;
+---
+
+{
+  rows && (
+    <dl class="rows glass">
+      {rows.map(({ name, text }) => (
+        <div class="row">
+          <dt class="title-md">{name}</dt>
+          <dd class="soft">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+{
+  numbered && (
+    <ol class="rows rows--numbered glass">
+      {numbered.map((line) => (
+        <li>{line}</li>
+      ))}
+    </ol>
+  )
+}
+
+<style>
+  .rows {
+    --number-room: calc(var(--space-5) + 1.0625rem); /* where a numbered row's number goes */
+    width: 100%;
+    /*
+      Both kinds of card are one width: a line of small text (about 80 characters, section 3 of
+      .stitch/DESIGN.md), the room for a number and the space round them.
+    */
+    max-width: min(calc(var(--width-body) + var(--number-room) + var(--space-1) + var(--space-5)), 100%);
+    margin: 0;
+    border-radius: var(--radius-xl);
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-5);
+  }
+
+  .row + .row {
+    border-top: 1px solid var(--color-line-soft);
+  }
+
+  .row dt {
+    color: var(--color-ink);
+  }
+
+  .row dd {
+    margin: 0;
+  }
+
+  /*
+    The browser's own numbers, so the list is read out as numbered. A number sits outside its
+    line, in the margin left for it here, and the words of a long line stay clear of it.
+  */
+  /* The numbers start level with the words of a named row. */
+  .rows--numbered {
+    list-style: decimal;
+  }
+
+  .rows--numbered li {
+    position: relative;
+    margin-inline-start: var(--number-room);
+    padding: var(--space-5) var(--space-5) var(--space-5) var(--space-1);
+  }
+
+  .rows--numbered li::marker {
+    font-weight: 600;
+  }
+
+  /* The line between rows runs the full width of the card, under the numbers too. */
+  .rows--numbered li + li::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: calc(-1 * var(--number-room)) 0;
+    border-top: 1px solid var(--color-line-soft);
+  }
+
+  @media (min-width: 40rem) {
+    .row {
+      flex-direction: row;
+      align-items: baseline;
+      gap: var(--space-4);
+    }
+
+    /* A name keeps its own width, up to just under half the row. A longer one wraps. */
+    .row dt {
+      flex-shrink: 0;
+      max-width: 45%;
+      overflow-wrap: anywhere;
+    }
+  }
+</style>

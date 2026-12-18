@@ -1,0 +1,54 @@
+---
+/* Says what is live. The four tags are fixed: DESIGN.md rule 8. */
+import type { Status } from "../data/site";
+
+interface Props {
+  status: Status;
+}
+
+const { status } = Astro.props;
+
+const tone: Record<Status, string> = {
+  "Use it today": "live",
+  "Early version": "early",
+  "Opening soon": "soon",
+  "For people who code": "plain",
+};
+---
+
+<span class:list={["pill", `pill--${tone[status]}`]}>{status}</span>
+
+<style>
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 500;
+    max-width: 100%; /* with very large text the words wrap inside the tag */
+  }
+
+  /* Colours: the --pill-* values in tokens.css. */
+  .pill--live {
+    background: var(--pill-live-bg);
+    color: var(--pill-live-ink);
+  }
+
+  .pill--early {
+    background: var(--pill-early-bg);
+    color: var(--pill-early-ink);
+  }
+
+  .pill--soon {
+    background: var(--pill-soon-bg);
+    color: var(--pill-soon-ink);
+  }
+
+  .pill--plain {
+    background: var(--pill-plain-bg);
+    color: var(--pill-plain-ink);
+  }
+</style>

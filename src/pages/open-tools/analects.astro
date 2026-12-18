@@ -1,0 +1,157 @@
+---
+/*
+  Analects. Design: .stitch/designs/project-desktop.png (the Project design, approved
+  8 December 2026). The words live here now; .stitch/content/analects.md is the record of
+  the draft. Every command, rule, example and link is from the Analects README and docs.
+
+  Where the page differs from the Project design, and why:
+  - The picture is what Analects printed in the UK data centres example, as text, in place
+    of the design's stand-in drawing. The command, its output and the two sentences under it
+    are copied from the top of the Analects README (as published on 30 November 2026). Keep
+    them word for word, and change them only when the README changes.
+  - "The rules it keeps" is a section the design does not have. The owner agreed to it.
+  - The three datasets built with Analects are left out until they are published.
+*/
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import Landmark from "@lucide/astro/icons/landmark";
+import NotebookPen from "@lucide/astro/icons/notebook-pen";
+import Share2 from "@lucide/astro/icons/share-2";
+import Users from "@lucide/astro/icons/users";
+import Project from "../../layouts/Project.astro";
+import Button from "../../components/Button.astro";
+import Commands from "../../components/Commands.astro";
+import FeatureCards from "../../components/FeatureCards.astro";
+import Panel from "../../components/Panel.astro";
+import Figure from "../../components/Figure.astro";
+import ProjectSection from "../../components/ProjectSection.astro";
+import RowList from "../../components/RowList.astro";
+import Transcript from "../../components/Transcript.astro";
+import { outside } from "../../data/site";
+
+const links = outside.analects;
+
+const does = [
+  {
+    icon: NotebookPen,
+    title: "A memory for your research",
+    text: "It tells you what is known, unchecked, disputed, out of date or missing. Your assistant researches that and writes back under the same rules, for you to review.",
+  },
+  {
+    icon: Landmark,
+    title: "Public sources, read politely",
+    text: "Planning portals and appeals in Scotland, England and Wales. The UK and Scottish parliaments. Companies House. The queue to join Great Britain’s electricity grid. Epoch\u00a0AI’s list of data centres. Each value is quoted from its source.",
+  },
+  {
+    icon: Users,
+    title: "Whole groups, not samples",
+    text: "You say who belongs in a set. Analects finds who is missing from it, and the gaps in what you hold.",
+  },
+  {
+    icon: Share2,
+    title: "Shared and published",
+    text: "Anyone can rebuild a shared dataset from its record. A set can be published as a website, and a hosted copy lets people sign in and work together.",
+  },
+];
+
+const rules = [
+  "Every value cites a source, the place in it, and the exact words.",
+  "The words must be in the saved copy of the source, or the entry is refused.",
+  "Nothing is overwritten. A correction is a new entry.",
+  "A name is not an identity. An uncertain match is a question for a person.",
+  "Every change waits for review, and is merged under your rules.",
+  "A conclusion is labelled as a conclusion, never stored as evidence.",
+];
+
+/* As in the Analects docs (getting started, install). */
+const commands = [
+  'uv tool install "git+https://github.com/KindTechUK/analects"',
+  "analects init --me <your-handle>",
+  "analects schema test",
+];
+
+const examples = [
+  { name: "UK data centres", text: "A £3.9bn AI campus, checked against four primary sources." },
+  { name: "An MP’s interests", text: "One MP, five official sources." },
+];
+---
+
+<Project
+  id="analects"
+  lead="A research tool that keeps a source for every fact it records. Nothing is written from memory, and nothing is overwritten."
+>
+  <p slot="who" class="soft">
+    For researchers and policy teams. It runs from the command line and connects to an AI assistant.
+  </p>
+  <Fragment slot="actions">
+    <Button href={links.docs}>Read the docs</Button>
+    <Button href={links.code} variant="glass">See the code on GitHub</Button>
+  </Fragment>
+  <Figure
+    slot="picture"
+    tone="plain"
+    caption="What Analects printed when a figure was not in its source. Real output, from the UK data centres example."
+    notes="Every headline reports a £3.9bn investment in the campus. The developer’s own page does not say it, so Analects refuses to record it from that page."
+    sources="Source: the Analects README. The example runs on saved copies of the pages."
+  >
+    <Transcript
+      command="analects check sources/apatura/ravenscraig-the-project.txt --source https://consult.apatura.energy/ravenscraig/the-project ..."
+      output={[
+        "check https://consult.apatura.energy/ravenscraig/the-project  [management_statement]  refused 1  new 2",
+        "",
+        "refused — not staged — the document does not support this",
+        "  Ravenscraig capex=GBP 3.9bn",
+        "      this quote is not in the document. Re-read it and copy the exact words, or drop the claim.",
+      ]}
+    />
+  </Figure>
+
+  <ProjectSection title="What it does">
+    <FeatureCards items={does} />
+  </ProjectSection>
+
+  <ProjectSection title="The rules it keeps">
+    <RowList numbered={rules} />
+  </ProjectSection>
+
+  <ProjectSection title="Try it" id="try-it">
+    <p class="soft">
+      You need a tool called uv, and Python 3.11 or newer. These lines install Analects, set it up under your name and
+      check that its parts load.
+    </p>
+    <Commands lines={commands} labelledby="try-it" />
+    <p class="soft">
+      Put your own name in place of <code translate="no">{"<your-handle>"}</code>. Then connect your assistant. For Claude Code the
+      line is <code translate="no">claude mcp add analects -- analects mcp</code>.
+    </p>
+    <a class="arrow-link" href={links.firstRun}>
+      Read your first research run
+      <ArrowRight size={18} aria-hidden="true" />
+    </a>
+  </ProjectSection>
+
+  <ProjectSection title="See it used">
+    <p class="soft">Two worked investigations come with the code.</p>
+    <RowList rows={examples} />
+    <a class="arrow-link" href={links.examples}>
+      See the examples on GitHub
+      <ArrowRight size={18} aria-hidden="true" />
+    </a>
+  </ProjectSection>
+
+  <Panel title="Help build it">
+    <p class="soft">
+      Use it and tell us what broke: that is the most useful thing there is. The next most useful is a new source, such
+      as a register, a planning portal or a parliament’s open data. The licence is Apache-2.0.
+    </p>
+    <Fragment slot="links">
+      <a class="arrow-link" href={links.contributing}>
+        Read the contributing guide
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+      <a class="arrow-link" href={links.withAssistant}>
+        How to research with an assistant
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+    </Fragment>
+  </Panel>
+</Project>

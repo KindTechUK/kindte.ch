@@ -1,0 +1,343 @@
+/* Base styles shared by every page. Values come from tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 6rem; /* room for the floating menu when jumping to a section */
+  scroll-padding-bottom: 2rem; /* and for the focus ring at the bottom of the window */
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--color-primary) 30%, transparent); /* the flash under a finger, in the site's orange */
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  overflow-wrap: break-word; /* a very long word breaks before the page scrolls sideways */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--color-ink);
+  text-wrap: balance;
+  max-width: 100%; /* in a centred column a heading would otherwise be as wide as its longest word */
+}
+
+/* Running text avoids a last line of one word. */
+p,
+li,
+dd,
+blockquote,
+figcaption {
+  text-wrap: pretty;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: var(--color-link);
+  text-underline-offset: 0.2em;
+}
+
+/* A tap acts at once: the browser does not wait to see if it is the first of a double tap. Pinch zoom stays on. */
+a,
+button,
+input,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--color-primary-tint);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-sm);
+}
+
+/* Commands and code, in a sentence or in a block */
+code {
+  font-family: var(--font-code);
+  font-size: 1em; /* the size of the words around it, never smaller: browsers shrink code by default */
+}
+
+/* Type styles, named as in DESIGN.md */
+.display {
+  font-size: var(--text-display-phone);
+  line-height: var(--leading-display-phone);
+  letter-spacing: var(--tracking-display-phone);
+  font-weight: 700;
+}
+
+.headline-lg {
+  font-size: var(--text-headline-lg-phone);
+  line-height: var(--leading-headline-lg-phone);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.headline-md {
+  font-size: 1.625rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.headline-sm {
+  font-size: var(--text-headline-sm);
+  line-height: var(--leading-headline-sm);
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.title-lg {
+  font-size: var(--text-title-lg);
+  line-height: var(--leading-title-lg);
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.title-md {
+  font-family: var(--font-body);
+  font-size: var(--text-title-md);
+  line-height: var(--leading-title-md);
+  letter-spacing: -0.005em;
+  font-weight: 600;
+}
+
+.body-lg {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.label {
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+  letter-spacing: 0.01em;
+  font-weight: 500;
+}
+
+.soft {
+  color: var(--color-ink-soft);
+}
+
+@media (min-width: 48rem) {
+  .display {
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .headline-lg {
+    font-size: var(--text-headline-lg);
+    line-height: var(--leading-headline-lg);
+    letter-spacing: -0.025em;
+  }
+
+  .headline-md {
+    font-size: var(--text-headline-md);
+    line-height: var(--leading-headline-md);
+  }
+
+  .body-lg {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+  }
+}
+
+/* A few words of a large headline may carry the gradient: DESIGN.md rule 5.
+   Each colour in --gradient-text passes 3 to 1 against the page. */
+.gradient-text {
+  color: var(--color-link); /* shown if the gradient cannot be drawn */
+  background-image: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (forced-colors: active) {
+  .gradient-text {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* Page width */
+.container {
+  width: 100%;
+  max-width: var(--width-page);
+  margin-inline: auto;
+  padding-inline: var(--margin-page-phone);
+}
+
+@media (min-width: 48rem) {
+  .container {
+    padding-inline: var(--margin-page);
+  }
+}
+
+.center {
+  text-align: center;
+  margin-inline: auto;
+}
+
+/* Glass surface used by cards, tiles and panels */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid var(--color-line-soft);
+  box-shadow: var(--shadow-card);
+}
+
+/*
+  The three accents: gold for open tools, orange for products, rose for research.
+  A tile or a project page wears one of these and its parts read --a-*.
+  The values are the --accent-* ones in tokens.css. Their fills are never text.
+*/
+.accent-1 {
+  --a-tint: var(--accent-1-tint);
+  --a-tint-strong: var(--accent-1-tint-strong);
+  --a-mid: var(--accent-1-mid);
+  --a-solid: var(--accent-1-solid);
+  --a-deep: var(--accent-1-deep);
+  --a-chip: var(--accent-1-chip);
+  --a-chip-ink: var(--accent-1-chip-ink);
+  --a-frame: var(--accent-1-frame);
+  --a-frame-line: var(--accent-1-frame-line);
+  --a-glow: var(--accent-1-glow);
+  --a-glow-soft: var(--accent-1-glow-soft);
+  --a-link: var(--accent-1-link);
+}
+
+.accent-2 {
+  --a-tint: var(--accent-2-tint);
+  --a-tint-strong: var(--accent-2-tint-strong);
+  --a-mid: var(--accent-2-mid);
+  --a-solid: var(--accent-2-solid);
+  --a-deep: var(--accent-2-deep);
+  --a-chip: var(--accent-2-chip);
+  --a-chip-ink: var(--accent-2-chip-ink);
+  --a-frame: var(--accent-2-frame);
+  --a-frame-line: var(--accent-2-frame-line);
+  --a-glow: var(--accent-2-glow);
+  --a-glow-soft: var(--accent-2-glow-soft);
+  --a-link: var(--accent-2-link);
+}
+
+.accent-3 {
+  --a-tint: var(--accent-3-tint);
+  --a-tint-strong: var(--accent-3-tint-strong);
+  --a-mid: var(--accent-3-mid);
+  --a-solid: var(--accent-3-solid);
+  --a-deep: var(--accent-3-deep);
+  --a-chip: var(--accent-3-chip);
+  --a-chip-ink: var(--accent-3-chip-ink);
+  --a-frame: var(--accent-3-frame);
+  --a-frame-line: var(--accent-3-frame-line);
+  --a-glow: var(--accent-3-glow);
+  --a-glow-soft: var(--accent-3-glow-soft);
+  --a-link: var(--accent-3-link);
+}
+
+/* Text link with an arrow, used at the end of groups and panels */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  padding-block: 0.375rem;
+}
+
+.arrow-link:hover {
+  text-decoration: underline;
+}
+
+/*
+  On a touch screen a finger is less exact than a mouse pointer, so a link that stands on its own
+  is at least 44px tall there. A link inside a sentence keeps the height of its line.
+*/
+@media (pointer: coarse) {
+  .arrow-link {
+    min-block-size: 2.75rem;
+  }
+}
+
+/*
+  Movement is only for readers who have not asked their device to reduce it. Each moving part
+  opts in here or in its own component. Changes of colour are not movement and stay on.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .arrow-link svg {
+    transition: transform 150ms ease;
+  }
+
+  .arrow-link:hover svg {
+    transform: translateX(2px);
+  }
+}
+
+/* For screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

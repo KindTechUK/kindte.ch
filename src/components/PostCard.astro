@@ -1,0 +1,160 @@
+---
+/*
+  One post, as a glass card: a tag for its kind, the title, a small line with the date and the
+  author, then one or two sentences. Designs: .stitch/designs/blog-index-desktop.png and
+  blog-post-desktop.png.
+
+  The title is the link to the post, and the whole card is its target, as on Tile.astro.
+
+  "wide" is the newest post on the Blog page. It shows the post's photo, three wide to two
+  tall. When the card is wide enough the photo goes beside the words. The card's width is
+  read from the element around it, which must be a size container (see PostList.astro).
+  A stand-in post shows a plain frame there; a real post with no photo shows no frame.
+*/
+import KindTag from "./KindTag.astro";
+import PhotoFrame from "./PhotoFrame.astro";
+import type { Post } from "../data/posts";
+
+interface Props {
+  post: Post;
+  wide?: boolean;
+  /** The heading level of the title. It sits under a heading such as "Latest posts", so 3. */
+  level?: 2 | 3;
+}
+
+const { post, wide = false, level = 3 } = Astro.props;
+const framed = wide && (post.photo !== undefined || post.standIn);
+const Heading = `h${level}`;
+---
+
+<article class:list={["post", "glass", { "post--framed": framed }]}>
+  {
+    framed && (
+      <div class="media">
+        <PhotoFrame photo={post.photo} sizes="(min-width: 60rem) 36rem, 100vw" first />
+      </div>
+    )
+  }
+  <header>
+    <KindTag kind={post.kind} />
+    <Heading class="title headline-sm"><a href={post.href}>{post.title}</a></Heading>
+    <p class="byline">
+      {post.dateTime ? <time datetime={post.dateTime}>{post.date}</time> : post.date} · {post.author}
+    </p>
+  </header>
+  <p class="summary">{post.summary}</p>
+</article>
+
+<style>
+  .post {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-3);
+    height: 100%; /* cards in one row are as tall as the tallest */
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    transition: box-shadow 300ms ease;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .title {
+    margin-top: var(--space-1);
+  }
+
+  .title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* The whole card is the link's target. */
+  .title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .post:hover {
+    box-shadow: var(--shadow-card-raised);
+  }
+
+  /* Under the pointer the title is underlined. It keeps its colour: words never get lighter on hover. */
+  .post:hover .title a {
+    text-decoration: underline;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .post {
+      transition:
+        box-shadow 300ms ease,
+        transform 300ms ease;
+    }
+
+    .post:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* The focus ring goes round the card, since the card is what the link covers. */
+  @supports selector(:has(a)) {
+    .title a:focus-visible {
+      outline: none;
+    }
+
+    .post:has(a:focus-visible) {
+      outline: var(--focus-ring);
+      outline-offset: var(--focus-offset);
+    }
+  }
+
+  .byline {
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+  }
+
+  .summary {
+    color: var(--color-ink-soft);
+  }
+
+  .media {
+    margin-bottom: var(--space-3);
+  }
+
+  /*
+    The wide card with room: the photo on the left, the words beside it and level with its middle.
+    Sized by the card's own width, not the window's, so it holds wherever the card is put.
+  */
+  @container (min-width: 44rem) {
+    .post--framed {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: 1fr auto auto 1fr;
+      column-gap: var(--space-8);
+      padding: var(--space-8);
+    }
+
+    .post--framed .media {
+      grid-column: 1;
+      grid-row: 1 / -1;
+      align-self: center;
+      margin-bottom: 0;
+    }
+
+    .post--framed header {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .post--framed .summary {
+      grid-column: 2;
+      grid-row: 3;
+    }
+  }
+</style>

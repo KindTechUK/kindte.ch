@@ -1,0 +1,36 @@
+---
+/*
+  Says what kind of post this is. The same shape as a status tag (StatusPill.astro).
+  The words say the kind; the tint only helps the eye. Colours: the --kind-* values in tokens.css.
+*/
+interface Props {
+  kind: "Thinking piece" | "Event recap";
+}
+
+const { kind } = Astro.props;
+const tone = kind === "Event recap" ? "event" : "thinking";
+---
+
+<span class:list={["kind", `kind--${tone}`]}>{kind}</span>
+
+<style>
+  .kind {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%; /* with very large text the words wrap inside the tag */
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    color: var(--color-ink);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 500;
+  }
+
+  .kind--event {
+    background: var(--kind-event-bg);
+  }
+
+  .kind--thinking {
+    background: var(--kind-thinking-bg);
+  }
+</style>

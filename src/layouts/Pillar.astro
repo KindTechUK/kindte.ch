@@ -1,0 +1,223 @@
+---
+/*
+  The frame of a pillar page: Open tools, Product and Research. Design:
+  .stitch/designs/pillar-desktop.png (the Pillar design, approved 8 December 2026).
+
+  It draws the opening, one card for each project in the group, and the closing panel.
+  The page hands in the words:
+    slot "panel"    the sentences of the closing panel
+    slot "actions"  its one or two buttons
+
+  A pillar page keeps to its own subject (the owner's cuts on Open tools, 8 December 2026).
+  The name and status of each project, and the group's name and accent colour, come from
+  src/data/site.ts.
+*/
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import Base from "./Base.astro";
+import Tile from "../components/Tile.astro";
+import { groups, projectsIn } from "../data/site";
+import type { GroupId } from "../data/site";
+
+interface Props {
+  group: GroupId;
+  /** The sentence under the heading. */
+  lead: string;
+  /** The small line under the lead. */
+  note: string;
+  /** The heading over the cards, such as "Four tools so far". */
+  listTitle: string;
+  /**
+    What each card says, by project id. "link" names the link to the project's own page.
+    A project whose page is not built gives "until" as well: somewhere a visitor can open
+    today, shown until the page is built.
+  */
+  words: Record<string, { about: string; who: string; link: string; until?: { label: string; href: string } }>;
+  /** The heading of the closing panel. */
+  panelTitle: string;
+}
+
+const { group: groupId, lead, note, listTitle, words, panelTitle } = Astro.props;
+const group = groups.find((item) => item.id === groupId);
+if (!group) throw new Error(`No group with the id "${groupId}" in src/data/site.ts`);
+
+const cards = projectsIn(groupId).map((project) => {
+  const said = words[project.id];
+  if (!said) {
+    throw new Error(`The ${group.name} page has no words for "${project.id}". Add them to the page's "words".`);
+  }
+  const goesTo = project.built ? { label: said.link, href: project.href } : said.until;
+  if (!goesTo) {
+    throw new Error(
+      `The page for "${project.id}" is not built, and its card has nowhere else to link. Add "until" to its words on the ${group.name} page.`,
+    );
+  }
+  return { project, about: said.about, who: said.who, goesTo };
+});
+
+/* How the cards sit on a wide screen: one runs the full width, three go three to a row, any other number two to a row. */
+const count = cards.length === 1 ? "one" : cards.length === 3 ? "three" : "pairs";
+---
+
+<Base title={group.name} description={`${lead} ${note}`}>
+  <section class="container opening">
+    <h1 class="display">{group.name}</h1>
+    <p class="opening__lead body-lg">{lead}</p>
+    <p class="opening__note label soft">{note}</p>
+  </section>
+
+  <section class="container cards">
+    <h2 class="headline-md">{listTitle}</h2>
+    {/* role="list": Safari stops calling it a list once the bullets are taken off. */}
+    <ul class:list={["cards__list", `cards__list--${count}`]} role="list">
+      {
+        cards.map(({ project, about, who, goesTo }) => (
+          <li>
+            <Tile
+              project={project}
+              accent={group.accent}
+              layout={count === "one" ? "card-wide" : "card"}
+              level={3}
+              text={about}
+              link={false}
+            >
+              <p class="who label">{who}</p>
+              <a class="arrow-link about" href={goesTo.href}>
+                {goesTo.label}
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            </Tile>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container closing">
+    <div class="closing__panel">
+      <h2 class="headline-md">{panelTitle}</h2>
+      <slot name="panel" />
+      <div class="closing__actions">
+        <slot name="actions" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Opening */
+  .opening {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: var(--space-16);
+    text-align: center;
+  }
+
+  .opening__lead {
+    max-width: var(--width-text);
+    margin-top: var(--space-6);
+  }
+
+  .opening__note {
+    max-width: var(--width-body);
+    margin-top: var(--space-4);
+  }
+
+  /* The cards */
+  .cards {
+    padding-top: var(--space-20);
+  }
+
+  .cards__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gutter);
+    margin-top: var(--space-8);
+  }
+
+  /* Each card fills its place in the grid, so a row of cards is one height. */
+  .cards__list li {
+    display: grid;
+  }
+
+  /* A card on its own reads its own width to decide where its picture goes (Tile, "card-wide"). */
+  .cards__list--one li {
+    container-type: inline-size;
+  }
+
+  .who {
+    color: var(--color-ink-soft);
+  }
+
+  /* The link sits at the foot of the card however short the words above it. */
+  .about {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: var(--space-4);
+    font-size: var(--text-title-md);
+    line-height: var(--leading-title-md);
+    color: var(--a-link);
+  }
+
+  /* The closing panel */
+  .closing {
+    padding-top: var(--space-20);
+  }
+
+  .closing__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-8) var(--space-6);
+    border: 1px solid var(--color-line-soft);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(20rem 16rem at 100% 0%, var(--accent-2-glow-soft), transparent 70%),
+      var(--glass);
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    backdrop-filter: blur(var(--blur-glass));
+    box-shadow: var(--shadow-card);
+  }
+
+  .closing__panel :global(p) {
+    max-width: var(--width-body); /* a line of small text: about 80 characters */
+  }
+
+  .closing__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  @media (min-width: 48rem) {
+    .opening {
+      padding-top: var(--space-20);
+    }
+
+    .cards {
+      padding-top: var(--space-28);
+    }
+
+    .cards__list--pairs,
+    .cards__list--three {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .closing {
+      padding-top: var(--space-28);
+    }
+
+    .closing__panel {
+      padding: var(--space-12);
+    }
+  }
+
+  /* Three cards fill one row, so none is left on a row of its own. */
+  @media (min-width: 64rem) {
+    .cards__list--three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

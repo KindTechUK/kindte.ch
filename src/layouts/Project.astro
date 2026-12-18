@@ -1,0 +1,122 @@
+---
+/*
+  The frame of a project page. Design: .stitch/designs/project-desktop.png (the Project design,
+  approved 8 December 2026).
+
+  It draws the opening: the path, the status, the name and the lead, then what the page hands in:
+    slot "who"      one line on who the project is for
+    slot "actions"  one or two buttons
+    slot "picture"  a real picture in a Figure, or ProjectArt until there is one
+  The page's sections go in after these, built from ProjectSection and Panel.
+
+  The name, status, address and group come from src/data/site.ts. The group sets the accent
+  colour that every part of the page reads as --a-*.
+*/
+import Base from "./Base.astro";
+import Path from "../components/Path.astro";
+import StatusPill from "../components/StatusPill.astro";
+import { groups, projectById } from "../data/site";
+
+interface Props {
+  /** The project's id in src/data/site.ts. */
+  id: string;
+  /** The sentence or two under the name. Search results and link previews show it too. */
+  lead: string;
+}
+
+const { id, lead } = Astro.props;
+const project = projectById(id);
+const group = groups.find((item) => item.id === project.group);
+if (!group) throw new Error(`No group with the id "${project.group}" in src/data/site.ts`);
+---
+
+<Base title={project.name} description={lead}>
+  <div class={`accent-${group.accent}`}>
+    <section class="container opening">
+      <div class="opening__text">
+        <Path
+          steps={[
+            { label: group.name, href: group.href },
+            { label: project.name, href: project.href },
+          ]}
+        />
+        <StatusPill status={project.status} />
+        <h1 class="headline-lg">{project.name}</h1>
+        <p class="body-lg">{lead}</p>
+        <slot name="who" />
+        <div class="opening__actions">
+          <slot name="actions" />
+        </div>
+      </div>
+
+      <div class="opening__picture glass">
+        <slot name="picture" />
+      </div>
+    </section>
+
+    <slot />
+  </div>
+</Base>
+
+<style>
+  /* Opening: the words, then the picture. Side by side on a wide screen. */
+  .opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+    align-items: start;
+    padding-top: var(--space-12);
+  }
+
+  .opening__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+    min-width: 0;
+  }
+
+  /*
+    In a column that hugs its content, a part is as wide as its longest word.
+    Capping it at the column's width lets a very long word break instead.
+  */
+  .opening__text > :global(*) {
+    max-width: 100%;
+  }
+
+  .opening__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+  }
+
+  .opening__picture {
+    min-width: 0;
+    padding: var(--space-4);
+    border-radius: var(--radius-xl);
+  }
+
+  .opening__picture :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+
+  /*
+    Side by side, the words start level with the top of the picture. Centred against a tall
+    picture they left a wide gap under the menu (the owner, 8 December 2026).
+  */
+  @media (min-width: 64rem) {
+    .opening {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-12);
+      padding-top: var(--space-16);
+    }
+
+    .opening__text {
+      padding-top: var(--space-4); /* level with the picture inside its card */
+    }
+  }
+</style>

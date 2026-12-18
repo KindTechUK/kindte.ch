@@ -1,0 +1,225 @@
+---
+/*
+  About. Design: .stitch/designs/about-desktop.png (the About design, approved 11 December 2026:
+  "About is good"). Words: drafted in .stitch/content/about.md. This page holds them now.
+
+  Where the page differs from the design, on purpose:
+  - The page names nobody and has no section about people. The design has "The people behind
+    Kindtech", with two cards, and a story that starts with "two people". The owner, 17 December
+    2026: "let's launch as a 'we' as a community rather than naming individuals and about
+    focuses on the mission of kindtech". So Kindtech speaks as "we" here. Do not add a name, a
+    photo or a line about one person (decision 13 in section 6 of .stitch/SITE.md).
+  - "Focused on the UK" takes the place of the design's "Starting with the UK". The owner,
+    11 December 2026: Kindtech is focused on the UK, with no promise of going wider. Do not
+    write "starting with the UK", or anything else that hints at other countries to come.
+  - "In the open" names no licence. The design says "Everything we make is open source, under
+    the Apache-2.0 licence". The owner, 11 December 2026: "we use a mixture of licenses in our
+    github". A project's own page names its licence; this page speaks for all of them, so it
+    says only that each project names its own (decision 9 in section 6 of .stitch/SITE.md).
+
+  The story under "Why Kindtech exists" is a second draft, for the owner to correct. The owner
+  said the first did not capture "what we are about" (11 December 2026), then answered four
+  questions the same day: it was too much about data, AI was missing, it started in the wrong
+  place and its tone was flat; Kindtech began because volunteering showed the same problems
+  solved once and then lost; AI's part is AI for social good and learning in the open; and the
+  voice is personal. The first three paragraphs are made from those answers. The last two are
+  kept from the first draft. On 17 December 2026 the sentence that named the two who began
+  Kindtech came out, and the rest was left as it was.
+*/
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import { address, outside, projects } from "../data/site";
+
+const lead =
+  "Kindtech is a collective. We publish open source tools, build products that fit how the third sector works, and research where AI meets social problems.";
+
+/*
+  For search results and link previews. Home uses the lead above, so About has its own, made of
+  this page's first two headings and a sentence of its story.
+*/
+const description =
+  "Why Kindtech exists and how we work. We started Kindtech because we share an interest in AI for social good, and in volunteering for charities.";
+
+/* The story below says "eight projects". Stop the build when the list of projects no longer agrees. */
+if (projects.length !== 8) {
+  throw new Error(
+    `The About page says Kindtech has grown to eight projects, but src/data/site.ts lists ${projects.length}. Change the sentence in src/pages/about.astro, then this check.`,
+  );
+}
+
+const ways = [
+  {
+    title: "In the open",
+    text: "We publish our work as open source, and each project says which licence it uses. Anyone can read it, check it and build on it.",
+  },
+  {
+    title: "Focused on the UK",
+    text: "Our data and our examples are about the UK: its boundaries, its statistics and its charities.",
+  },
+  {
+    title: "With the people who use it",
+    text: "You do not need to write code to help. Charity staff add examples, ask questions and tell us what is missing.",
+  },
+];
+---
+
+<Base title="About" description={description}>
+  <section class="container opening">
+    <h1 class="display">About Kindtech</h1>
+    <p class="body-lg soft">{lead}</p>
+  </section>
+
+  <section class="container section">
+    <h2 class="headline-md">Why Kindtech exists</h2>
+    <div class="story">
+      <p class="body-lg soft">
+        We started Kindtech because we share an interest in AI for social good, and in volunteering for charities.
+      </p>
+      <p class="body-lg soft">
+        Volunteering, we kept seeing the same problems solved once and then lost. So we set out to build the answers once, in the open,
+        for everyone.
+      </p>
+      <p class="body-lg soft">
+        We want AI put to work on social problems, not only on commercial ones. Nobody yet knows what works, so we research where AI
+        meets social problems and share what we find, including what failed.
+      </p>
+      <p class="body-lg soft">
+        Kindtech began in 2025 with one Python package of UK open data. Since then it has grown to eight projects: open tools, products
+        and research.
+      </p>
+      <p class="body-lg soft">Some of our analyses follow work first done by DataKind&nbsp;UK volunteers with charities.</p>
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2 class="headline-md">How we work</h2>
+    {/* role="list": Safari stops calling it a list once the bullets are taken off. */}
+    <ul class="ways" role="list">
+      {
+        ways.map(({ title, text }) => (
+          <li class="way glass">
+            <h3 class="headline-sm">{title}</h3>
+            <p class="soft">{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container section">
+    <div class="closing">
+      <h2 class="headline-md">Work with us</h2>
+      <p class="body-lg soft">Tell us the question you cannot answer today, or the task that takes too long.</p>
+      <div class="closing__actions">
+        <Button href={address.contact}>Get in touch</Button>
+        <a class="closing__link" href={outside.github}>See the code on GitHub</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Opening */
+  .opening {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-top: var(--space-12);
+  }
+
+  .opening p {
+    max-width: var(--width-text);
+  }
+
+  /* Each section: its heading, then what goes under it */
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-20);
+  }
+
+  /* The story is one column, no wider than a comfortable line of text. */
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: var(--width-text);
+  }
+
+  /* How we work: three cards */
+  .ways {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gutter);
+  }
+
+  .way {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+
+  /* The closing panel, as on the pillar pages */
+  .closing {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-8) var(--space-6);
+    border: 1px solid var(--color-line-soft);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(20rem 16rem at 100% 0%, var(--accent-2-glow-soft), transparent 70%),
+      var(--glass);
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    backdrop-filter: blur(var(--blur-glass));
+    box-shadow: var(--shadow-card);
+  }
+
+  .closing p {
+    max-width: var(--width-text);
+  }
+
+  .closing__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-4);
+  }
+
+  /* As tall as the button beside it, so it is as easy to press. */
+  .closing__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  @media (min-width: 48rem) {
+    .opening {
+      padding-top: var(--space-16);
+    }
+
+    .section {
+      padding-top: var(--space-28);
+    }
+
+    .closing {
+      padding: var(--space-12);
+    }
+  }
+
+  /* Three cards side by side once each has room for its words. */
+  @media (min-width: 60rem) {
+    .ways {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

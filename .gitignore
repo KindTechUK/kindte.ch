@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+test-results/
+.DS_Store
+
+# Kept on the owner's computer, out of the repository (section 6 of .stitch/SITE.md):
+# the assistant's skills, Stitch's HTML, and the designs that were turned down.
+.claude/
+.stitch/designs/*.html
+.stitch/designs/round-*/
+.stitch/designs/home-and-evidence-desktop.png
+.stitch/brand/round-*/

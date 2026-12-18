@@ -1,0 +1,269 @@
+---
+/*
+  The floating pill menu at the top of every page.
+  On a phone the links fold behind a "Menu" button. If scripts are off, the
+  links simply show under the name, so the menu always works.
+
+  Every item is a plain link, Contact among them. The designs draw Contact as an orange
+  button; the owner chose a normal link on 11 December 2026 (decision 10 in section 6 of
+  .stitch/SITE.md).
+  Blog joins the links, after Research, once the blog has a real post (src/data/posts.ts).
+
+  The bar stays at the top of the window only when the window has room for it. With large
+  text, a short window, or scripts off on a phone, it would cover a quarter of the screen or
+  more, so there it scrolls away with the page ("Floating navigation bar" in .stitch/DESIGN.md).
+*/
+import MenuIcon from "@lucide/astro/icons/menu";
+import CloseIcon from "@lucide/astro/icons/x";
+import Wordmark from "./Wordmark.astro";
+import { withBlog } from "../data/posts";
+import { address, menu } from "../data/site";
+
+const links = await withBlog(menu);
+const path = Astro.url.pathname;
+/* "page" for the page the reader is on, "true" for the part of the site that page is in. */
+const current = (href: string) => (path === href ? "page" : path.startsWith(href) ? "true" : undefined);
+---
+
+<header class="site-header" data-site-header>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href={address.home} aria-label="Kindtech home">
+      <Wordmark height={1.75} />
+    </a>
+
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-links" hidden>
+      <span class="menu-button__open"><MenuIcon size={20} aria-hidden="true" /></span>
+      <span class="menu-button__close"><CloseIcon size={20} aria-hidden="true" /></span>
+      <span>Menu</span>
+    </button>
+
+    <div class="links" id="menu-links">
+      <ul>
+        {
+          links.map((item) => (
+            <li>
+              <a href={item.href} aria-current={current(item.href)}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  const button = header?.querySelector<HTMLButtonElement>(".menu-button");
+
+  if (header && button) {
+    header.classList.add("has-script");
+    button.hidden = false;
+
+    const setOpen = (open: boolean) => {
+      header.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+    };
+
+    button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
+
+    header.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    // When the keyboard moves on to the page, the open menu closes, so it never sits over what has the keyboard.
+    header.addEventListener("focusout", (event) => {
+      if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget)) setOpen(false);
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: relative; /* drawn 1rem down the page, where it also sits when it sticks */
+    top: 1rem;
+    z-index: 50;
+    max-width: var(--width-nav);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.625rem 0.75rem 0.625rem 1.25rem;
+    /* The stronger glass: the words keep 4.5 to 1 when a dark picture scrolls under the bar. */
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    backdrop-filter: blur(var(--blur-glass));
+    border: 1px solid color-mix(in srgb, var(--color-line) 30%, transparent);
+    border-radius: 1.75rem;
+    box-shadow: var(--shadow-nav);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: none;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    width: 100%;
+    padding-bottom: 0.25rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.25rem;
+    flex: 1;
+  }
+
+  li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-pill);
+    color: var(--color-ink-soft);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  /* Under the pointer the words get stronger, never lighter (rule 12 in section 8 of .stitch/DESIGN.md). */
+  li a:hover {
+    color: var(--color-ink);
+  }
+
+  /*
+    The page the reader is on, and the part of the site it is in. Underlined as well as
+    coloured, so the mark does not rest on colour alone (WCAG 1.4.1).
+  */
+  li a[aria-current] {
+    color: var(--color-link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-label);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .menu-button[hidden] {
+    display: none;
+  }
+
+  .menu-button__close,
+  .is-open .menu-button__open {
+    display: none;
+  }
+
+  .is-open .menu-button__close {
+    display: inline-flex;
+  }
+
+  .menu-button__open {
+    display: inline-flex;
+  }
+
+  /* The bar sticks only in a window with room for it, measured in the reader's own text size. */
+  @media (min-width: 20rem) and (min-height: 35rem) {
+    .site-header {
+      position: sticky;
+    }
+  }
+
+  /* Phone width with scripts on: the links fold away until "Menu" is pressed. */
+  @media (max-width: 47.99rem) {
+    /* With scripts off the links cannot fold, so the bar is tall. It does not stick. */
+    .site-header:not(.has-script) {
+      position: relative;
+    }
+
+    .has-script .links {
+      display: none;
+    }
+
+    .has-script.is-open .links {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0.25rem 0.25rem 0.5rem 0;
+    }
+
+    .has-script.is-open ul {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .has-script.is-open li a {
+      display: flex;
+      padding-inline: 0.25rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    /* The last link has 0.75rem of padding of its own, so its words end as far from the edge as the name starts. */
+    .nav {
+      flex-wrap: nowrap;
+      padding: 0.75rem 0.75rem 0.75rem 1.5rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .links {
+      width: auto;
+      flex: 1;
+      flex-wrap: nowrap;
+      padding-bottom: 0;
+    }
+
+    /* The name on the left, the links on the right. */
+    ul {
+      justify-content: flex-end;
+      gap: 0 0.5rem;
+    }
+
+    li a {
+      min-height: 2.5rem;
+    }
+
+    .brand {
+      min-height: 2.5rem;
+    }
+
+    .menu-button {
+      display: none;
+    }
+  }
+</style>

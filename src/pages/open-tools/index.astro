@@ -1,0 +1,59 @@
+---
+/*
+  Open tools. Design: .stitch/designs/pillar-desktop.png (the Pillar design, approved 8 December 2026).
+  The words live here now; .stitch/content/open-tools.md is the record of the draft.
+  This page is about the tools only. The owner cut every mention of the products.
+*/
+import Pillar from "../../layouts/Pillar.astro";
+import Button from "../../components/Button.astro";
+import { address, outside } from "../../data/site";
+
+/* What each card says. The name and the status of each tool come from src/data/site.ts. */
+const words = {
+  "uk-open-data": {
+    about:
+      "Area boundaries, official statistics, postcodes and deprivation indices for all four nations, in one Python package. It includes worked charity case studies you can run in the browser.",
+    who: "For people who code. It is called uk-open-data.",
+    link: "About the UK open data package",
+  },
+  analects: {
+    about:
+      "A research tool that keeps a source for every fact it records, so a finding can always be traced back to where it came from. It runs from the command line and connects to an AI assistant.",
+    who: "For researchers and policy teams.",
+    link: "About Analects",
+  },
+  skills: {
+    about:
+      "Skills that bring UK charity know-how and UK open data into the assistant you already use. Each one is tested against the assistant alone. The first helps write the evidence of local need for a grant application.",
+    who: "For anyone who uses an AI assistant.",
+    link: "About the skills",
+    /* The owner is holding the skills page back until there is more to show (8 December 2026). */
+    until: { label: "See the skills on GitHub", href: outside.plugins.code },
+  },
+  "open-foi": {
+    about:
+      "Search Freedom of Information requests on WhatDoTheyKnow from the command line, and save what you find.",
+    who: "For researchers and campaigners who code.",
+    link: "About open-foi",
+  },
+};
+---
+
+<Pillar
+  group="open-tools"
+  lead="Free tools that anyone can use, read and build on."
+  note="Most of these need some code or a command line."
+  listTitle="Four tools so far"
+  words={words}
+  panelTitle="Help build them"
+>
+  <p slot="panel" class="soft">
+    Everything here is on GitHub under an open source licence. The most useful first contributions are a new data source
+    or a worked analysis. You do not need to write code to help: if you work at a charity, tell us a task you wish your
+    tools did better.
+  </p>
+  <Fragment slot="actions">
+    <Button href={outside.contributing}>Read the contributing guide</Button>
+    <Button href={address.contact} variant="glass">Get in touch</Button>
+  </Fragment>
+</Pillar>

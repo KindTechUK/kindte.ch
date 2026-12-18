@@ -1,0 +1,205 @@
+---
+/*
+  The small drawing on each project tile. Decoration only: no words, no numbers,
+  hidden from screen readers. Colours come from the tile's accent (see Tile.astro).
+  A real screenshot replaces a drawing when there is one to show.
+*/
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+{
+  id === "uk-open-data" && (
+    <svg class="art art--large" viewBox="0 0 610 290" aria-hidden="true" focusable="false">
+      <g stroke-width="4" stroke-linejoin="round">
+        <path class="f-tint s-strong" d="M12 62 167 22 277 100 200 240 42 210Z" />
+        <path class="f-strong s-mid" d="M167 22 382 12 452 140 277 100Z" />
+        <path class="f-tint s-strong" d="M382 12 590 62 598 200 452 140Z" />
+        <path class="f-between s-mid" d="M277 100 452 140 530 258 307 278 200 240Z" />
+      </g>
+      <circle class="f-strong" cx="140" cy="130" r="27" />
+      <circle class="f-deep" cx="140" cy="130" r="13" />
+      <circle class="f-solid" cx="247" cy="71" r="10" />
+      <circle class="f-deep" cx="491" cy="100" r="12" />
+      <circle class="f-solid" cx="354" cy="180" r="12" />
+    </svg>
+  )
+}
+
+{
+  id === "analects" && (
+    <svg class="art" viewBox="0 0 164 72" aria-hidden="true" focusable="false">
+      <g class="f-white s-deep" stroke-width="2">
+        <rect x="6" y="5" width="64" height="27" rx="5" />
+        <rect x="6" y="40" width="64" height="27" rx="5" />
+      </g>
+      <g class="s-strong" stroke-width="3.5" stroke-linecap="round">
+        <path d="M15 14h34M15 23h22M15 49h40M15 58h26" />
+      </g>
+      <g class="s-deep" stroke-width="1.5" stroke-dasharray="2 3" fill="none">
+        <path d="M70 18h60M70 53l60-17" />
+      </g>
+      <circle class="f-deep" cx="134" cy="18" r="7" />
+      <circle class="f-mid" cx="134" cy="36" r="7" />
+      <circle class="f-strong" cx="155" cy="55" r="5" />
+    </svg>
+  )
+}
+
+{
+  id === "skills" && (
+    <svg class="art" viewBox="0 0 142 72" aria-hidden="true" focusable="false">
+      <path
+        class="f-white s-deep"
+        stroke-width="2"
+        stroke-linejoin="round"
+        d="M14 10h92a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H44L26 68V56H14a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8Z"
+      />
+      <path class="s-strong" stroke-width="4" stroke-linecap="round" d="M20 28h48" />
+      <path class="s-tint" stroke-width="4" stroke-linecap="round" d="M20 40h32" />
+      <path
+        class="f-deep s-white"
+        stroke-width="2"
+        d="M122 3c1.5 8.5 4 12 14 15-10 3-12.5 6.5-14 15-1.5-8.5-4-12-14-15 10-3 12.5-6.5 14-15Z"
+      />
+    </svg>
+  )
+}
+
+{
+  id === "open-foi" && (
+    <svg class="art" viewBox="0 0 200 92" aria-hidden="true" focusable="false">
+      <rect class="f-white s-solid" x="1.5" y="1.5" width="197" height="89" rx="8" stroke-width="2" />
+      <g class="f-strong">
+        <circle cx="16" cy="15" r="3" />
+        <circle cx="27" cy="15" r="3" />
+        <circle cx="38" cy="15" r="3" />
+      </g>
+      <rect class="f-tint" x="12" y="26" width="176" height="18" rx="4" />
+      <circle class="s-deep" cx="23" cy="34.5" r="4" stroke-width="2" fill="none" />
+      <path class="s-deep" stroke-width="2" stroke-linecap="round" d="m26.2 37.7 3 3" />
+      <path class="s-mid" stroke-width="3" stroke-linecap="round" d="M36 35h66" />
+      <g stroke-width="4" stroke-linecap="round">
+        <path class="s-line" d="M13 56h126" />
+        <path class="s-tint" d="M13 67h158M13 78h100" />
+      </g>
+    </svg>
+  )
+}
+
+{
+  id === "evidence" && (
+    <svg class="art art--large" viewBox="0 0 600 280" aria-hidden="true" focusable="false">
+      <g stroke-width="4" stroke-linejoin="round">
+        <path class="f-tint s-strong" d="M12 44 172 12 262 82 207 252 42 232Z" />
+        <path class="f-tint s-strong" d="M172 12 322 48 352 202 207 252 262 82Z" />
+      </g>
+      <circle class="f-deep" cx="192" cy="58" r="11" />
+      <circle class="f-deep" cx="122" cy="152" r="12" />
+      <circle class="f-solid" cx="247" cy="174" r="12" />
+      <rect class="f-strong" x="408" y="180" width="44" height="92" rx="6" />
+      <rect class="f-solid" x="472" y="116" width="44" height="156" rx="6" />
+      <rect class="f-deep" x="536" y="40" width="44" height="232" rx="6" />
+    </svg>
+  )
+}
+
+{
+  id === "folio" && (
+    <svg class="art" viewBox="0 0 250 80" aria-hidden="true" focusable="false">
+      <rect class="f-solid" x="4" y="29" width="8" height="22" rx="4" />
+      <rect class="f-deep" x="20" y="13" width="8" height="54" rx="4" />
+      <rect class="f-solid" x="36" y="2" width="8" height="76" rx="4" />
+      <rect class="f-strong" x="52" y="18" width="8" height="44" rx="4" />
+      <rect class="f-deep" x="68" y="8" width="8" height="64" rx="4" />
+      <rect class="f-solid" x="84" y="24" width="8" height="32" rx="4" />
+      <g stroke-width="10" stroke-linecap="round">
+        <path class="s-deep" opacity="0.8" d="M130 16h106" />
+        <path class="s-mid" d="M130 40h84" />
+        <path class="s-strong" d="M130 64h114" />
+      </g>
+    </svg>
+  )
+}
+
+{
+  id === "plugins" && (
+    <svg class="art" viewBox="0 0 164 68" aria-hidden="true" focusable="false">
+      <g stroke-width="4" stroke-linejoin="round">
+        <path class="f-mid s-mid" d="M4 4h62v20a10 10 0 1 1 0 20v20H4Z" />
+        <path class="f-deep s-deep" opacity="0.85" d="M98 4h62v60H98V44a10 10 0 1 0 0-20Z" />
+      </g>
+    </svg>
+  )
+}
+
+{
+  id === "charity-ai-use-cases" && (
+    <svg class="art" viewBox="0 0 186 96" aria-hidden="true" focusable="false">
+      <rect class="f-strong s-solid" x="3" y="14" width="110" height="68" rx="8" stroke-width="2" />
+      <rect class="f-solid s-mid" x="32" y="8" width="110" height="78" rx="8" stroke-width="2" />
+      <rect class="f-white s-deep" x="62" y="2" width="120" height="92" rx="10" stroke-width="2.5" />
+      <g stroke-linecap="round">
+        <path class="s-deep" stroke-width="7" d="M80 28h48" />
+        <path class="s-solid" stroke-width="5" d="M80 46h82M80 60h66" />
+      </g>
+    </svg>
+  )
+}
+
+<style>
+  /* The frame around a drawing sets its size: --art-height, or --art-width with a height of auto. */
+  .art {
+    width: var(--art-width, auto);
+    height: var(--art-height, 4.5rem);
+    max-width: 100%;
+    overflow: visible;
+  }
+
+  .f-white {
+    fill: var(--color-surface);
+  }
+  .f-tint {
+    fill: var(--a-tint);
+  }
+  .f-strong {
+    fill: var(--a-tint-strong);
+  }
+  .f-between {
+    fill: color-mix(in srgb, var(--a-tint) 45%, var(--a-tint-strong));
+  }
+  .f-mid {
+    fill: var(--a-mid);
+  }
+  .f-solid {
+    fill: var(--a-solid);
+  }
+  .f-deep {
+    fill: var(--a-deep);
+  }
+
+  .s-white {
+    stroke: var(--color-surface);
+  }
+  .s-tint {
+    stroke: var(--a-tint);
+  }
+  .s-strong {
+    stroke: var(--a-tint-strong);
+  }
+  .s-mid {
+    stroke: var(--a-mid);
+  }
+  .s-solid {
+    stroke: var(--a-solid);
+  }
+  .s-deep {
+    stroke: var(--a-deep);
+  }
+  .s-line {
+    stroke: var(--color-line);
+  }
+</style>

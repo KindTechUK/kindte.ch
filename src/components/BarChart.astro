@@ -1,0 +1,322 @@
+---
+/*
+  A horizontal bar chart made of real text, so it stays sharp at any size and a
+  screen reader reads it as a table: one row for each group, one column for each series.
+
+  - Every bar has its value printed at its tip, so nothing depends on colour or on hovering.
+  - With two or more series the column headings are shown as the legend.
+  - In a narrow space the row names move above the bars and the axis is left out.
+  - Ticks must start at 0 and be evenly spaced.
+*/
+interface Series {
+  name: string;
+  /** Which chart colour in tokens.css: 1 or 2. A series keeps its colour wherever it appears. */
+  colour: 1 | 2;
+}
+
+interface Row {
+  label: string;
+  /** One value for each series, in the same order. */
+  values: number[];
+  /** A short remark drawn beside the row, such as "Reached less than their share". */
+  note?: string;
+}
+
+interface Props {
+  /** The table's name. Read by screen readers; not shown, because the caption under the figure says it. */
+  caption: string;
+  /** The heading of the first column: what each row is, such as "Group". */
+  rowHeading: string;
+  series: Series[];
+  rows: Row[];
+  /** The value at the right-hand end of the plot. Leave room after the longest bar for its label. */
+  max: number;
+  ticks: number[];
+  format: "percent" | "number";
+}
+
+const { caption, rowHeading, series, rows, max, ticks, format } = Astro.props;
+
+const show = (value: number) => (format === "percent" ? `${value}%` : value.toLocaleString("en-GB"));
+const step = ticks.length > 1 ? ticks[1] - ticks[0] : max;
+const single = series.length === 1;
+---
+
+<div class="chart" style={`--max: ${max}; --step: ${step}; --n: ${series.length}`}>
+  <table role="table">
+    <caption class="visually-hidden">{caption}</caption>
+    <thead role="rowgroup">
+      <tr role="row" class:list={["legend", { "visually-hidden": single }]}>
+        <th role="columnheader" scope="col" class="visually-hidden">{rowHeading}</th>
+        {
+          series.map((item) => (
+            <th role="columnheader" scope="col">
+              <span class:list={["swatch", `fill-${item.colour}`]} aria-hidden="true" />
+              {item.name}
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {
+        rows.map((row) => (
+          <tr role="row" class="row" style={row.note ? `--note-at: ${Math.max(...row.values)}` : undefined}>
+            <th role="rowheader" scope="row">
+              <span class="row__name">{row.label}</span>
+              {row.note && <span class="note">{row.note}</span>}
+            </th>
+            {row.values.map((value, index) => (
+              <td role="cell">
+                <span class:list={["bar", `fill-${series[index].colour}`]} style={`--v: ${value}`} aria-hidden="true" />
+                <span class="value">{show(value)}</span>
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <div class:list={["ticks", { "ticks--long": format === "number" }]} aria-hidden="true">
+    {
+      ticks.map((tick, index) => (
+        <span style={`--t: ${tick}`} class:list={{ "tick--odd": index % 2 === 1 }}>
+          {show(tick)}
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .chart {
+    container-type: inline-size;
+    --label-col: 6.5rem;
+    --row-pad: 0.75rem;
+    --grid: color-mix(in srgb, var(--color-line-strong) 22%, transparent);
+  }
+
+  table,
+  thead,
+  tbody {
+    display: block;
+    width: 100%;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 0;
+    font-weight: inherit;
+    text-align: left;
+  }
+
+  /* Legend: the column headings, each with a swatch of its bar colour */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-bottom: var(--space-4);
+  }
+
+  .legend th {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-title-md);
+    line-height: var(--leading-title-md);
+    font-weight: 500;
+  }
+
+  .swatch {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 0.25rem;
+    flex-shrink: 0;
+  }
+
+  .fill-1 {
+    background: var(--chart-1);
+  }
+
+  .fill-2 {
+    background: var(--chart-2);
+  }
+
+  /* Rows. Narrow: the name sits above its bars. */
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--row-pad);
+  }
+
+  .row th {
+    grid-row: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-3);
+    padding-bottom: var(--space-1);
+  }
+
+  .row__name {
+    font-size: var(--text-title-md);
+    line-height: var(--leading-title-md);
+    font-weight: 600;
+  }
+
+  .note {
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .note::before {
+    content: "";
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: var(--space-2);
+    border-radius: 50%;
+    background: var(--color-ink);
+    vertical-align: 0.05em;
+  }
+
+  .row td {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .row td:nth-of-type(1) {
+    grid-row: 2;
+  }
+
+  .row td:nth-of-type(2) {
+    grid-row: 3;
+    margin-top: 2px; /* the gap between touching bars */
+  }
+
+  .bar {
+    flex: 0 0 calc(var(--v) / var(--max) * 100%);
+    min-width: 2px;
+    height: 1rem;
+    border-radius: 0 0.25rem 0.25rem 0; /* square at the baseline, rounded at the value end */
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .value {
+    font-size: var(--text-label);
+    line-height: 1;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums; /* every digit as wide as the next, so the figures compare down the chart */
+    white-space: nowrap;
+  }
+
+  .ticks {
+    display: none;
+  }
+
+  /* Wide: names in a column on the left, hairline grid behind the bars, axis labels under them. */
+  @container (min-width: 27rem) {
+    .row {
+      grid-template-columns: var(--label-col) minmax(0, 1fr);
+    }
+
+    .row::before {
+      content: "";
+      grid-column: 2;
+      grid-row: 1 / span var(--n);
+      margin-block: calc(-1 * var(--row-pad));
+      border-left: 1px solid var(--color-line-strong);
+      background: linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / calc(var(--step) / var(--max) * 100%)
+        100% repeat-x;
+    }
+
+    .row th {
+      grid-column: 1;
+      grid-row: 1 / span var(--n);
+      align-self: center;
+      justify-content: flex-end;
+      padding: 0 var(--space-4) 0 0;
+      text-align: right;
+    }
+
+    .row td {
+      grid-column: 2;
+    }
+
+    .row td:nth-of-type(1) {
+      grid-row: 1;
+    }
+
+    .row td:nth-of-type(2) {
+      grid-row: 2;
+    }
+
+    /* The remark sits to the right of the row's longest bar, joined to it by a short line. */
+    .note {
+      position: absolute;
+      top: 50%;
+      left: calc(var(--label-col) + (100% - var(--label-col)) * var(--note-at) / var(--max) + 3.25rem);
+      right: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      transform: translateY(-50%);
+      text-align: left;
+    }
+
+    /* a dot at the bar's end of the line, then the line */
+    .note::before {
+      flex: 0 0 2.5rem;
+      width: 2.5rem;
+      height: 0.4375rem;
+      margin: 0;
+      border-radius: 0;
+      background:
+        radial-gradient(circle at 0.21875rem 50%, var(--color-ink) 0.2rem, transparent 0.22rem),
+        linear-gradient(var(--color-ink), var(--color-ink)) 0 50% / 100% 1px no-repeat;
+    }
+
+    .ticks {
+      position: relative;
+      display: block;
+      height: 2.25rem;
+      margin-left: var(--label-col);
+    }
+
+    .ticks span {
+      position: absolute;
+      top: var(--space-3);
+      left: calc(var(--t) / var(--max) * 100%);
+      transform: translateX(-50%);
+      color: var(--color-ink-soft);
+      font-size: var(--text-label);
+      line-height: var(--leading-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  }
+
+  /* Long axis labels (such as 20,000): where there is little room, show every other one. */
+  @container (min-width: 27rem) and (max-width: 34rem) {
+    .ticks--long .tick--odd {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bar,
+    .swatch {
+      forced-color-adjust: none;
+    }
+  }
+</style>
