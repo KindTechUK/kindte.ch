@@ -11,15 +11,15 @@
     files on GitHub. The guide says which to pick.
   The owner agreed to the draft on 8 December 2026 ("okay sounds good").
 
-  The picture is a screenshot of Folio, taken on a Mac on 17 December 2026 from a build of
-  Folio's newest code (commit 7975cb9 on `main`, newer than release 0.2.1). The transcript in
-  it is Folio's own, with nothing corrected. The conversation is invented: ten short turns
-  about a Saturday session, read aloud by two of the Mac's own voices. Speaker labels are off,
-  as they are when Folio starts. The speech model was Parakeet TDT 0.6b v2 (int8), but not
-  the copy in Folio's model pack: the files' checksums differ from Folio's list, so a word
-  or two may differ from what the download gives. "Product screenshots" in .stitch/SITE.md
-  says how it was taken, and that a retake with the pack's own model is planned. After the
-  retake, or when a release catches up, put the sources line right.
+  The picture is a screenshot of Folio, taken on a Mac on 18 December 2026 from a build of
+  commit 7975cb9 on Folio's `main` (newer than release 0.2.1). The window is 840 by 700
+  points, small enough that the transcript reads at the size the page shows it. The
+  transcript is Folio's own, with nothing corrected. The conversation is invented: ten short
+  turns about a Saturday session, read aloud by two of the Mac's own voices. Speaker labels
+  are off, as they are when Folio starts. The speech model is the one Folio's model pack
+  pins: the files' checksums match Folio's list. "Product screenshots" in .stitch/SITE.md
+  says how it was taken. When a release catches up with the picture, the sources line can
+  lose its second half.
 */
 import { Image } from "astro:assets";
 import ArrowRight from "@lucide/astro/icons/arrow-right";
@@ -99,12 +99,12 @@ const steps = [
     slot="picture"
     caption="Folio with the transcript it made of a 50-second recording. The transcript is Folio’s own, with nothing corrected. The conversation is invented, and two computer voices read it aloud."
     notes="One speaker said “Six new.” Folio wrote “6 New,”. That is the kind of slip you check for."
-    sources={"Taken on a Mac on 17\u00a0December\u00a02026, from Folio’s newest code. The code and its speech model are not the exact ones on the downloads page."}
+    sources={"Taken on a Mac on 18\u00a0December\u00a02026, from a newer version of Folio than the one on the downloads page."}
   >
     <Image
       src={transcript}
-      alt="Folio’s window, open on a transcript called Saturday session catch-up. A notice says it is a machine-generated draft to check against the recording. Under it are three paragraphs of a conversation about a busy morning session, with the first word lit up. Along the bottom is a bar for playing the recording."
-      widths={[480, 720, 960, 1440, 2100]}
+      alt="Folio’s window, open on a transcript called Saturday session catch-up. A notice says it is a machine-generated draft to check against the recording. Under it are the first paragraphs of a conversation about a busy morning session, with the first word lit up. Along the bottom is a bar for playing the recording."
+      widths={[480, 720, 960, 1440, 1680]}
       sizes="(min-width: 64rem) 36rem, (min-width: 48rem) calc(100vw - 7.75rem), calc(100vw - 5.75rem)"
       loading="eager"
       fetchpriority="high"
